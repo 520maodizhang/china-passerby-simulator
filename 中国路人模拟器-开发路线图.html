@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国路人模拟器 · 开发路线图</title>
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#1e1933; --muted:#59556d; --border:#dedbe9; --paper:#fff;
+    --page:#f0eff7; --purple:#4c37ad; --purple-deep:#38258b;
+    --purple-soft:#efebff; --gold-bg:#fff3d1; --gold-ink:#693d04; --gold-edge:#c07a22;
+    --green:#22764e; --green-soft:#e6f4ec;
+    --font:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;background:var(--page);color:var(--ink);font:16px/1.75 var(--font)}
+  a{color:var(--purple);text-decoration:none}
+
+  /* ===== 页头 ===== */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1100px 520px at 82% -12%,rgba(124,92,232,.28),transparent 62%),
+      radial-gradient(760px 460px at 8% 118%,rgba(76,55,173,.18),transparent 60%),
+      linear-gradient(135deg,#3a2790 0%,#4c37ad 48%,#5b45c4 100%);
+    color:#fff;padding:76px 24px 66px;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;opacity:.10;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+    background-size:46px 46px;
+    mask-image:linear-gradient(180deg,#000,transparent 88%);
+  }
+  .hero-inner{position:relative;max-width:1040px;margin:0 auto}
+  .eyebrow{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;opacity:.82;font-weight:600}
+  .hero h1{font-size:clamp(2rem,5vw,3.15rem);line-height:1.18;margin:12px 0 10px;font-weight:800;letter-spacing:-.01em}
+  .hero h1 span{color:#ffe6a8}
+  .hero .sub{font-size:1.06rem;opacity:.92;max-width:640px;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .meta .chip{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    padding:6px 14px;border-radius:999px;font-size:.82rem;backdrop-filter:blur(4px)
+  }
+  .meta .chip b{color:#ffe6a8;font-weight:700}
+  .hero-link{display:inline-flex;align-items:center;gap:7px;margin-top:22px;color:#fff;
+    border-bottom:1px dashed rgba(255,255,255,.6);padding-bottom:2px;font-size:.9rem}
+  .hero-link:hover{color:#ffe6a8}
+
+  /* ===== 容器 ===== */
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  section{padding:52px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+  .sec-head .no{font-size:.8rem;font-weight:800;color:var(--purple);background:var(--purple-soft);
+    border-radius:8px;padding:3px 10px;letter-spacing:.08em}
+  .sec-head h2{font-size:1.6rem;font-weight:800;letter-spacing:-.01em;margin:0}
+  .sec-head .desc{color:var(--muted);font-size:.92rem;margin-left:auto}
+
+  /* ===== 数字概览 ===== */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:-30px;position:relative;z-index:2}
+  .stat{background:var(--paper);border:1px solid var(--border);border-radius:15px;padding:18px 20px;
+    box-shadow:0 8px 26px rgba(46,34,94,.08)}
+  .stat .n{font-size:1.9rem;font-weight:800;color:var(--purple);line-height:1.1}
+  .stat .n small{font-size:.9rem;font-weight:600}
+  .stat .l{font-size:.82rem;color:var(--muted);margin-top:5px}
+
+  /* ===== 已完成 · 时间线 ===== */
+  .timeline{position:relative;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(var(--purple),var(--border))}
+  .ms{position:relative;margin-bottom:20px}
+  .ms::before{content:"";position:absolute;left:-28px;top:20px;width:13px;height:13px;border-radius:50%;
+    background:var(--paper);border:3px solid var(--purple);box-shadow:0 0 0 4px var(--page)}
+  .ms.done::before{background:var(--purple)}
+  .card{background:var(--paper);border:1px solid var(--border);border-radius:15px;padding:20px 22px;
+    box-shadow:0 3px 14px rgba(46,34,94,.045)}
+  .ms-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .ms-top h3{font-size:1.1rem;font-weight:800;margin:0}
+  .tag{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:6px}
+  .tag.done{background:var(--green-soft);color:var(--green)}
+  .tag.milestone{background:var(--gold-bg);color:var(--gold-ink);border:1px solid var(--gold-edge)}
+  .ms-list{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}
+  .ms-list li{position:relative;padding-left:22px;font-size:.925rem;color:#3b3552}
+  .ms-list li::before{content:"";position:absolute;left:3px;top:.62em;width:8px;height:8px;border-radius:2px;
+    background:var(--purple);opacity:.75}
+  .ms-list li b{color:var(--ink)}
+
+  /* 政权小表 */
+  .regime-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}
+  .rg{background:var(--purple-soft);border-radius:10px;padding:11px 13px;font-size:.83rem}
+  .rg .k{font-weight:800;color:var(--purple-deep);display:block;margin-bottom:3px}
+  .rg .v{color:#514a6b;line-height:1.55}
+
+  /* ===== 未来计划 ===== */
+  .phase{display:grid;grid-template-columns:118px 1fr;gap:18px;margin-bottom:16px;align-items:start}
+  .phase-label{border-radius:14px;padding:16px 14px;color:#fff;text-align:center;position:sticky;top:16px}
+  .phase-label.p0{background:linear-gradient(150deg,#b1375c,#d35472)}
+  .phase-label.p1{background:linear-gradient(150deg,#4c37ad,#6a54cf)}
+  .phase-label.p2{background:linear-gradient(150deg,#22764e,#3a9b6e)}
+  .phase-label .big{font-size:1.5rem;font-weight:800;line-height:1}
+  .phase-label .t{font-size:.8rem;opacity:.9;margin-top:6px}
+  .plan-list{display:grid;gap:12px}
+  .plan{background:var(--paper);border:1px solid var(--border);border-left:4px solid var(--purple);
+    border-radius:12px;padding:16px 18px}
+  .plan h4{margin:0 0 5px;font-size:1rem;font-weight:800}
+  .plan p{margin:0;font-size:.9rem;color:var(--muted)}
+  .plan .pill{display:inline-block;font-size:.7rem;font-weight:700;color:var(--purple);
+    background:var(--purple-soft);border-radius:5px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+
+  .note{background:var(--gold-bg);border:1px solid var(--gold-edge);border-radius:12px;
+    padding:14px 18px;color:var(--gold-ink);font-size:.88rem;margin-top:18px}
+
+  footer{margin-top:52px;padding:28px 24px 40px;text-align:center;color:var(--muted);font-size:.84rem}
+  footer b{color:var(--purple-deep)}
+  footer .line{width:44px;height:3px;border-radius:2px;background:var(--gold-edge);margin:0 auto 14px}
+
+  @media(max-width:720px){
+    .hero{padding:54px 20px 56px}
+    section{padding-top:40px}
+    .phase{grid-template-columns:1fr;gap:10px}
+    .phase-label{position:static;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px}
+    .phase-label .t{margin:0}
+    .sec-head .desc{margin-left:0;width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Flashover · Project Roadmap</div>
+    <h1>中国路人模拟器<br><span>开发路线图</span></h1>
+    <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
+    <div class="meta">
+      <span class="chip">当前版本 <b>v1.1</b></span>
+      <span class="chip">更新于 <b>2026-12-20</b></span>
+      <span class="chip">形态 <b>单文件 HTML</b></span>
+      <span class="chip">制作者 <b>Flashover</b></span>
+    </div>
+    <a class="hero-link" href="https://www.workbuddy.cn/space/d/SC65E5cSHM6NAvzHESDW3C" target="_blank" rel="noopener">打开模拟器成品 →</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="stats">
+    <div class="stat"><div class="n">389</div><div class="l">座地级市 · 可投胎坐标</div></div>
+    <div class="stat"><div class="n">20<small> 段</small></div><div class="l">朝代 · 远粗近细</div></div>
+    <div class="stat"><div class="n">3<small> 大</small></div><div class="l">分裂期 · 地理判定</div></div>
+    <div class="stat"><div class="n">60<small>+</small></div><div class="l">割据政权 / 军阀派系</div></div>
+    <div class="stat"><div class="n">2<small> 步</small></div><div class="l">投胎：城市 → 年代</div></div>
+  </div>
+
+  <!-- 已做 -->
+  <section id="done">
+    <div class="sec-head">
+      <span class="no">01 / DONE</span>
+      <h2>已经做完的事</h2>
+      <span class="desc">六个里程碑，从换一张地图到完整的推演手感</span>
+    </div>
+
+    <div class="timeline">
+
+      <div class="ms done">
+        <div class="card">
+          <div class="ms-top"><h3>框架重建 · 从日本到中国</h3><span class="tag done">已完成</span><span class="tag milestone">M1</span></div>
+          <ul class="ms-list">
+            <li>把原始日本 NPC 模拟器改造成<b>中国版</b>，替换为真实中国地图。</li>
+            <li>将 <b>389 个地级市</b>全部落点，去掉「·地点」后缀。</li>
+            <li>清除全部日漫内容，但<b>保留 engine / interface 函数骨架与接口</b>，底层可直接续写。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ms done">
+        <div class="card">
+          <div class="ms-top"><h3>城市世界 · 风景与文案体系</h3><span class="tag done">已完成</span><span class="tag milestone">M2</span></div>
+          <ul class="ms-list">
+            <li>为 389 座城市各建一个「世界」（后统一改称<b>城市 / 房间</b>），每城写<b>自然风景名胜 + 人文风景名胜</b>，刻意排除现代 CBD。</li>
+            <li>投胎坐标页取消景点卡片，城市名下文案改为「<b>你将活出怎样的人生</b>」。</li>
+            <li>全站可见文案「世界」→「城市」，内部英文标识符保持不变。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ms done">
+        <div class="card">
+          <div class="ms-top"><h3>地图交互 · 视觉与缩放</h3><span class="tag done">已完成</span><span class="tag milestone">M3</span></div>
+          <ul class="ms-list">
+            <li>多轮调校数字透明度与编号布局，抽城市时数字快跑、城市名上下飞切。</li>
+            <li><b>整体缩放</b>：地图与标注框一起缩放，按钮 / 滚轮 / 拖拽 / 双指捏合统一走同一套 transform 状态。</li>
+            <li>随机抽取修复，从「只抽到黄山市」恢复为 389 城均匀可抽。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ms done">
+        <div class="card">
+          <div class="ms-top"><h3>年代推演 · 双滚轮老虎机</h3><span class="tag done">已完成</span><span class="tag milestone">M4</span></div>
+          <ul class="ms-list">
+            <li>时间从古至今、<b>远粗近细</b>；正视历史疤痕，不做回避式叙事。</li>
+            <li>视觉反复迭代：游标轨道 → 回弹游标 → 最终定为<b>双滚轮老虎机</b>，左轮先停、右轮后停，带回弹手感。</li>
+            <li>朝代从 16 段<b>拆成 20 段</b>，夏商周秦汉隋唐全部独立成轮。</li>
+            <li>纪年分三档：史前用「距今」，夏商周用「约公元前」，<b>信史一律公元纪年</b>——「距今」不再出现在有纪年的时代。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ms done">
+        <div class="card">
+          <div class="ms-top"><h3>地理政权 · 同一年代，不同命运</h3><span class="tag done">已完成</span><span class="tag milestone">M5</span></div>
+          <ul class="ms-list">
+            <li>统一王朝不判定；三大分裂期按<b>投胎城市的地理位置 + 抽中年份</b>共同判定当地政权。</li>
+            <li>结果贯通<b>左轮定格签 / 结果条代号 / 揭晓页标题</b>三处，副行附「你降生的成都，其时属蜀汉」的地理提示。</li>
+            <li>无政权覆盖区（如台湾、高原缝隙）不硬套，回退为朝代名，避免张冠李戴。</li>
+          </ul>
+          <div class="regime-grid">
+            <div class="rg"><span class="k">魏晋南北朝</span><span class="v">曹魏 / 蜀汉 / 东吴 / 西晋 / 东晋 / 十六国 / 南朝 / 北朝</span></div>
+            <div class="rg"><span class="k">五代十国</span><span class="v">五代 / 前蜀 / 后蜀 / 吴 / 南唐 / 吴越 / 闽 / 楚 / 南汉 / 荆南 / 北汉 / 吐蕃</span></div>
+            <div class="rg"><span class="k">宋 · 辽金夏并立</span><span class="v">北宋 / 南宋 / 辽 / 金 / 西夏 / 大理 / 吐蕃</span></div>
+            <div class="rg"><span class="k">民国 · 军阀</span><span class="v">晋系 / 奉系 / 皖系 / 直系 / 西北军 / 桂系 / 滇系 / 川系 / 粤系 / 湘系 / 马家军 / 新疆 / 北洋 / 国府</span></div>
+          </div>
+          <ul class="ms-list" style="margin-top:14px">
+            <li>民国改用<b>省份代码</b>判定（更贴合军阀地盘），并做年代切换：重庆 1935→川系、1937 起→陪都。</li>
+            <li>港澳台按史实标注特殊时期（日据 / 港英 / 澳葡），note 中明确主权归属，正视历史不丢立场。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ms done">
+        <div class="card">
+          <div class="ms-top"><h3>品牌与开场 · 版本化交付</h3><span class="tag done">已完成</span><span class="tag milestone">M6</span></div>
+          <ul class="ms-list">
+            <li>补上更新日志与版本号，升至 <b>v1.1</b>，首页版本行与弹窗同步。</li>
+            <li>首页第一行换成<b>随机古人名言</b>（兰亭集序、苏轼、曹操、李白、庄子等 13 句），每次刷新换一句并标出处。</li>
+            <li>署名改为「<b>官方人生模拟 · 制作者 · Flashover</b>」。</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 未来 -->
+  <section id="todo">
+    <div class="sec-head">
+      <span class="no">02 / NEXT</span>
+      <h2>未来开发计划</h2>
+      <span class="desc">按优先级分三阶段，核心是补上「活出怎样的人生」</span>
+    </div>
+
+    <div class="phase">
+      <div class="phase-label p0"><div class="big">P0</div><div class="t">核心缺口</div></div>
+      <div class="plan-list">
+        <div class="plan"><h4>城市专属剧情 <span class="pill">内容</span></h4><p>现在每城事件还是通用的「平凡的一年」占位。把 389 城已写好的自然 / 人文风景，变成真正可触发的本地事件——在黄山看云海、在泉州赶海、在西安城墙下听秦腔。</p></div>
+        <div class="plan"><h4>朝代专属事件 <span class="pill">系统</span></h4><p>按年代与政权触发不同人生：科举与徭役、乱世逃荒与屯田、工厂与下乡、高考与下岗、买房与打工潮。同一座城，生在唐代和生在 1990 年应是两种人生。</p></div>
+        <div class="plan"><h4>身份与特质池 <span class="pill">系统</span></h4><p>把每城 gacha_pools 从占位的「本地居民 / 平凡之人」扩成真实身份与特质池，让开局抽身份这件事真正影响后续事件分支。</p></div>
+        <div class="plan"><h4>结局与墓志铭 <span class="pill">内容</span></h4><p>endings 目前是模板。按城市 × 时代写多条结局与墓志铭，和评级、图鉴形成闭环，让每一次人生都有可回看的落点。</p></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-label p1"><div class="big">P1</div><div class="t">体验深化</div></div>
+      <div class="plan-list">
+        <div class="plan"><h4>当代地域标签 <span class="pill">地理</span></h4><p>把地理判定延伸到改革开放后的当代：按省份触发深圳特区、浦东开发、乡镇企业、国企改制、打工潮等地域标签，让「近处更细」延续到当下。</p></div>
+        <div class="plan"><h4>补全小政权与割据年代 <span class="pill">地理</span></h4><p>十六国、十国、辽金西夏等继续细分；把「无政权覆盖区」的回退也做成有内容的边缘叙事，而不是空档。</p></div>
+        <div class="plan"><h4>名言贯穿全流程 <span class="pill">文案</span></h4><p>随机古人名言目前只在首页。延伸到「开始投胎」的瞬间与揭晓页收尾，用一句古人感悟给每段人生开场合上。</p></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-label p2"><div class="big">P2</div><div class="t">系统完善</div></div>
+      <div class="plan-list">
+        <div class="plan"><h4>图鉴与成就 <span class="pill">收集</span></h4><p>围绕「389 城 × 20 年代」的组合做收集册，记录走过的地方、遇见的政权、活出的人生，给重复游玩一个长期目标。</p></div>
+        <div class="plan"><h4>存档与人生简历分享 <span class="pill">分享</span></h4><p>把一局结果导出成可分享的「人生简历」卡片：出生地、年代、政权、关键事件、结局与评级，一键保存或分享。</p></div>
+        <div class="plan"><h4>移动端与可访问性 <span class="pill">体验</span></h4><p>竖屏布局与触屏手感继续打磨；补键盘操作与读屏友好标记，让双滚轮抽奖在不同设备上都顺手。</p></div>
+      </div>
+    </div>
+
+    <div class="note">
+      说明：以上为规划方向，非排期承诺。优先级会随实际开发节奏调整；P0 的三项彼此耦合，通常一起推进。
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="line"></div>
+  <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
+  <div style="margin-top:6px">当前版本 v1.1 · 开发路线图更新于 2026-12-20</div>
+</footer>
+
+</body>
+</html>
