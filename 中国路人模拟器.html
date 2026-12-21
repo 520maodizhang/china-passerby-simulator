@@ -79,15 +79,23 @@
     .version-line button { padding: 0; border: 0; background: none; font: inherit; color: var(--purple-deep);
       text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
     .version-line button:hover { color: var(--purple); }
-    #changelog { width: min(520px, calc(100% - 24px)); max-height: 86vh; margin: auto; padding: 16px;
+    #changelog { width: 520px; max-width: calc(100% - 24px); height: 560px; max-height: 92vh; margin: auto; padding: 16px;
       overflow: auto; border: 1px solid var(--border); border-radius: 16px; background: #faf9fd; color: var(--ink); }
     #changelog::backdrop { background: #21163fa6; }
-    .changelog-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-    .changelog-list > li { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: white; }
-    .changelog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .changelog-head strong { font-size: .9375rem; }
-    .changelog-list > li > ul { margin: 6px 0 0; padding-left: 18px; }
-    .changelog-list > li > ul > li { margin-top: 3px; font-size: .875rem; line-height: 1.55; }
+    .changelog-list { display: grid; gap: 10px; margin: 0; padding: 0 2px 0 0; list-style: none; }
+    .changelog-list > li { padding: 0; border: 1px solid var(--border); border-radius: 10px; background: white; overflow: hidden; }
+    .changelog-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      width: 100%; padding: 10px 12px; cursor: pointer; border: 0; background: none; text-align: left; color: inherit; font: inherit; }
+    .changelog-head:hover { background: var(--purple-soft); }
+    .changelog-head strong { font-size: .9rem; }
+    .changelog-head .cl-date { font-size: .8rem; white-space: nowrap; }
+    .changelog-body { padding: 0 12px 10px; }
+    .changelog-body ul { margin: 0; padding-left: 18px; }
+    .changelog-body ul > li { margin-top: 3px; font-size: .84rem; line-height: 1.5; }
+    .cl-caret { display: inline-block; font-size: .7rem; color: var(--purple); transition: transform .15s; margin-left: 6px; }
+    .changelog-list details[open] .cl-caret { transform: rotate(90deg); }
+    .changelog-list details { list-style: none; }
+    .changelog-list summary::-webkit-details-marker { display: none; }
     #pick-world { width: min(520px, calc(100% - 24px)); max-height: 86vh; margin: auto; padding: 16px;
       overflow: auto; border: 1px solid var(--border); border-radius: 16px; background: #faf9fd; color: var(--ink); }
     #pick-world::backdrop { background: #21163fa6; }
@@ -1417,7 +1425,9 @@ const mapRegions = [
       if (r.abd) s += " · " + r.abd;
       return s;
     }
-    function localEventsFor(point, year) {
+    function localEventsFor(point, year, era) {
+      // 史前（远古/新石器）没有确切城市文明，不套本地事件
+      if (era && (era.id === 'paleo' || era.id === 'neolithic')) return null;
       if (!point) return null;
       const D = (typeof LOCAL_EVENTS !== "undefined") ? LOCAL_EVENTS : null;
       if (!D) return null;
@@ -1438,6 +1448,12 @@ const mapRegions = [
       const fy = y => y < 0 ? "前" + Math.abs(y) : String(y);
       let out = '<div class="card draw era-archive"><p class="eyebrow">时代档案 · 你降生这一年</p>' +
         '<h2>' + text(be.era.name) + ' · ' + text(be.label) + '</h2>';
+      const prehistoric = (be.era.id === 'paleo' || be.era.id === 'neolithic');
+      if (prehistoric) {
+        out += '<div class="archive-block"><p class="archive-lead muted">史前时代，无确切纪年与城邦记载</p>' +
+          '<p class="archive-sub">此时的先民尚无文字，事迹只留存于传说与考古之中。</p></div>';
+        return out + '</div>';
+      }
       out += '<div class="archive-block"><p class="archive-title">' + (h.monarch ? '在位君主' : '领导人与时期') + '</p>';
       if (h.monarch) {
         out += '<p class="archive-lead">' + text(reignText(h.ruler)) + '</p>';
@@ -1456,7 +1472,7 @@ const mapRegions = [
         }
       }
       out += '</div>';
-      const local = localEventsFor(be.point, be.year);
+      const local = localEventsFor(be.point, be.year, be.era);
       if (local) {
         out += '<div class="archive-block"><p class="archive-title">此地往事 · ' + text(local.scope) + '</p><ul class="event-list">' +
           local.events.map(e => '<li' + (e.y === local.nearYear ? ' class="near"' : '') + '>' +
@@ -2170,10 +2186,12 @@ const mapRegions = [
       const build = document.querySelector("script[data-game-build]")?.dataset.gameBuild ?? "";
       buildLabel.textContent = "当前版本 " + (CHANGELOG[0]?.version ?? "未知") +
         (build ? " · 构建 " + build.slice(0, 8) : "");
-      list.innerHTML = CHANGELOG.map((entry) =>
-        '<li><div class="changelog-head"><strong>' + text(entry.version) + ' · ' + text(entry.title) +
-        '</strong><span class="small muted">' + text(entry.date) + '</span></div><ul>' +
-        entry.points.map((point) => '<li>' + text(point) + '</li>').join("") + '</ul></li>').join("");
+      list.innerHTML = CHANGELOG.map((entry, i) =>
+        '<li' + (i === 0 ? ' open' : '') + '><details' + (i === 0 ? ' open' : '') + '>' +
+        '<summary class="changelog-head"><strong>' + text(entry.version) + ' · ' + text(entry.title) +
+        '</strong><span><span class="cl-date">' + text(entry.date) + '</span><span class="cl-caret">▶</span></span></summary>' +
+        '<div class="changelog-body"><ul>' +
+        entry.points.map((point) => '<li>' + text(point) + '</li>').join("") + '</ul></div></details></li>').join("");
     }
 
     function button(action, label, primary = false) {
@@ -2249,7 +2267,7 @@ const mapRegions = [
       return brandbar() + '<section class="inset page stack" aria-labelledby="view-title">' +
         '<div class="card world-card rounded-2xl shadow-sm"><p class="eyebrow">投胎揭晓</p>' +
         '<h1 class="heading" id="view-title" tabindex="-1">你的人生开始了</h1></div>' +
-        (birthEra ? '<div class="card draw era-reveal"><p class="eyebrow">出生年代 · ' + text(birthEra.granularity) + '</p><h2>' + text(formatEraTitle(birthEra)) + '</h2>' + (birthEra.placeHint ? '<p class="small">' + text(birthEra.placeHint) + '</p>' : '') + '<p class="small muted">' + text(birthEra.note) + '</p></div>' : '') +
+        (birthEra ? '<div class="card draw era-reveal"><p class="eyebrow">出生年代</p><h2>' + text(formatEraTitle(birthEra)) + '</h2>' + (birthEra.placeHint ? '<p class="small">' + text(birthEra.placeHint) + '</p>' : '') + '<p class="small muted">' + text(birthEra.note) + '</p></div>' : '') +
         (birthEra ? renderEraArchive(birthEra) : '') +
         '<div class="card draw"><p class="eyebrow">初始身份 · ' + ages(game.playerState.age) + '</p><h2>' + text(game.identity.blind_name ?? game.identity.name) + '</h2></div>' +
         '<div class="card draw' + (game.trait.rarity === "SSR" ? ' ssr' : '') + '">' +
