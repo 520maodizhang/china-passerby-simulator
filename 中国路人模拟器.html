@@ -151,6 +151,7 @@
       border-radius: 8px; background: white; color: var(--purple-deep); }
     .feed li { padding: 6px 0 6px 11px; border-left: 2px solid #d4cdea; }
     .feed .fate-log { background: #f7f1ff; border-left-color: #7455b6; border-radius: 5px; }
+    .feed .history-log { background: #fdf6ec; border-left-color: #b3761f; border-radius: 5px; }
     .feed .fresh-log { animation: trace-log 1.1s ease-out; }
     @keyframes trace-log { from { box-shadow: inset 0 0 0 2px #7455b6; } to { box-shadow: inset 0 0 0 2px transparent; } }
     .fate-ending { border-color: #ae304a; background: #fff1f3; }
@@ -524,6 +525,7 @@
     [data-theme="dark"] .metric, [data-theme="dark"] .tag, [data-theme="dark"] .age,
     [data-theme="dark"] .latest, [data-theme="dark"] .feed .fate-log,
     [data-theme="dark"] .danger > div { color: #f0e7fc; background: #352749; border-color: #5c4773; }
+    [data-theme="dark"] .feed .history-log { color: #f6e6c9; background: #3a2f1c; border-left-color: #d09a45; }
     [data-theme="dark"] .stars, [data-theme="dark"] .danger > div:last-child .stars { color: #ffd494; }
     [data-theme="dark"] .track { background: #615571; }
     [data-theme="dark"] .fate-ending { background: #392133; border-color: #764756; }
@@ -636,6 +638,15 @@
     const BASE_STATS = Object.freeze({ health: 5, will: 5, wealth: 5, looks: 5, learning: 0 });
     const STAT_CAPS = Object.freeze({ health: 10, will: 10, wealth: 10, looks: 10, learning: 10 });
     const TERMINAL_IDS = Object.freeze({ hp: "end_hp_zero", age: "end_normal_life" });
+    // 历史事件类型 → 数值冲击（骨架版：确定性、不掷骰；近地选项/身份分档见路线图）
+    const HISTORY_IMPACT = Object.freeze({
+      "战争": { health: -1, will: -1 },
+      "天灾": { health: -1, wealth: -1 },
+      "起义": { will: -1, wealth: -1 },
+      "政变": { will: -1 },
+      "其他": {}
+    });
+    const historyYearText = (y) => y < 0 ? "前" + Math.abs(y) : String(y);
     const WORLD_STORAGE_KEY = "life-npc.world-manager.v1";
     const AUTHOR_MODE = false;
     const DEFAULT_ENDINGS = [
@@ -938,6 +949,16 @@
         this.seenDaily = new Set();
         this.endingById = new Map();
         this.eventById = new Map();
+        // 历史事件系统骨架：由界面注入，benchmark 不注入则行为不变
+        this.historyCtx = null;        // { eras, history, birthYear, eraId }
+        this.lastHistoryEraId = null;  // 上一次播报的时代，用于跨朝代播报
+        this.firedHistoryYears = new Set(); // 已触发的历史事件键（eraId:year），回放可复现
+      }
+
+      setHistoryContext(ctx) {
+        this.historyCtx = ctx || null;
+        this.lastHistoryEraId = null;
+        this.firedHistoryYears = new Set();
       }
 
       rollBirth(seedWorld = null, seedValue = null) {
@@ -1087,11 +1108,54 @@
         this.resolveOption(pool[Math.floor(this.random() * pool.length)], true);
       }
 
+      // 逐年查历史轨道：跨朝代播报 + 该年历史事件。返回 null 表示本年无历史节点，交给个人事件。
+      historyMoment(age) {
+        const ctx = this.historyCtx;
+        if (!ctx || !ctx.history || !ctx.eras || !Number.isFinite(ctx.birthYear)) return null;
+        const year = ctx.birthYear + age;
+        const era = ctx.eras.find(e => year >= e.min && year <= e.max) || null;
+        const eraId = era ? era.id : null;
+        if (!eraId) return null;
+        const h = ctx.history[eraId] || {};
+        // 跨朝代 / 开局：挂靠时代轨道播报一次（皇帝、时期），不改数值
+        if (eraId !== this.lastHistoryEraId) {
+          this.lastHistoryEraId = eraId;
+          const ruler = (h.rulers || []).find(r => year >= r.start && year <= r.end);
+          const leader = (h.leaders || []).find(l => year >= l.start && year <= l.end);
+          const period = (h.periods || []).find(p => year >= p.start && year <= p.end);
+          const who = ruler ? ruler.name : (leader ? leader.name : (period ? period.name : ""));
+          const tail = who ? "，其时" + who : "";
+          return { title: "时代轨道", log: historyYearText(year) + "年，进入" + era.name + tail + "。", stat_mod: {} };
+        }
+        // 该年确有其事：命中即触发，确定性冲击
+        const key = eraId + ":" + year;
+        if (!this.firedHistoryYears.has(key)) {
+          const ev = (h.events || []).find(e => e.y === year);
+          if (ev) {
+            this.firedHistoryYears.add(key);
+            return { title: "史 · " + ev.t, log: historyYearText(year) + "年，" + ev.x, stat_mod: HISTORY_IMPACT[ev.t] || {} };
+          }
+        }
+        return null;
+      }
+
+      settleHistory(hm) {
+        const state = this.playerState;
+        const changes = statChanges(state.stats, hm.stat_mod);
+        this.record({ age: state.age, title: hm.title, log: hm.log, statChanges: changes, addedTags: [], kind: "history" });
+        if (this.checkTerminal()) return;
+        state.age++;
+        if (this.checkTerminal()) return;
+        this.deferPlayback(1500, () => this.nextYear());
+      }
+
       nextYear() {
         if (this.phase !== "playing" || this.currentEvent) return;
         const state = this.playerState;
         while (!this.checkTerminal()) {
           const { age } = state;
+          const hm = this.historyMoment(age);
+          if (hm) { this.settleHistory(hm); return; }
           const anchor = this.world.events.find((event) => event.type === "anchor" &&
             event.trigger_age === age && this.isEligible(event));
           if (anchor) {
@@ -1226,6 +1290,18 @@
     // 更新日志：新版本写在最前面，CHANGELOG[0] 即首页显示的当前版本。
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
+      {
+        version: "v1.8",
+        date: "2026-12-21",
+        title: "历史为骨 · 时代入局",
+        points: [
+          "历史事件系统骨架落地：历史从「揭晓页展板」变成推演主轴——引擎按出生绝对年份逐年推进，跨朝代时挂靠「时代轨道」播报（进入某朝、其时君主/时期），该年确有其事则触发历史事件。",
+          "三层轨道分工：时代轨道（皇帝/天灾/大事，确定播报）+ 历史事件（按真实年份触发，确定性冲击）+ 个人事件（随机演进填空闲年份）。历史是骨架，个人是血肉。",
+          "事件冲击按类型给数值：战争体魄/心志−1，天灾体魄/家资−1，起义心志/家资−1，政变心志−1；不掷骰、确定性，实测 755 安史之乱、890→908→961 跨朝代播报均正确。",
+          "存档兼容：出生年份/时代写入存档，回放时重注入，固定种子两次历史日志逐条一致、checkpoint 匹配；无历史字段的旧档回放行为不变，benchmark 路径不受影响。",
+          "近地给选项、身份分档参与政变/皇位争夺（平民被裹挟／士人进言／权臣宗室争夺）、历史事件地点补全与选项库——本期不开发，写入路线图。"
+        ]
+      },
       {
         version: "v1.7",
         date: "2026-12-21",
@@ -1755,6 +1831,7 @@ const mapRegions = [
       skipBirthMapMotion = null;
       // 进入第二步：抽出生年代
       birthEra = pickBirthEra();
+      game.setHistoryContext({ eras: ERAS, history: HISTORY, birthYear: birthEra.year, eraId: birthEra.era.id });
       eraActive = true;
       render();
       playEraRoll();
@@ -2093,7 +2170,8 @@ const mapRegions = [
         const latest = readLife();
         if (latest && latest.id !== lifeSaveId && latest.id !== savedLife?.id) return;
         const save = { version: 1, id: lifeSaveId, seed: game.seed, actions: lifeActions,
-          checkpoint: lifeCheckpoint(game), ranked: globalThis.Rankings?.saveRun() ?? null };
+          checkpoint: lifeCheckpoint(game), ranked: globalThis.Rankings?.saveRun() ?? null,
+          history: game.historyCtx ? { birthYear: game.historyCtx.birthYear, eraId: game.historyCtx.eraId } : null };
         localStorage.setItem(lifeSaveKey, JSON.stringify(save));
         savedLife = save;
       } catch {}
@@ -2106,7 +2184,14 @@ const mapRegions = [
         const seed = readWorldSeed(save.seed);
         const world = mergeWorlds(worldSettings.custom).find(item => item.world_id === seed.worldId);
         const restored = new LifeEngine(game.worlds, game.random, game.schedule);
-        if (!world || !restored.rollBirth(world, seed.value) ||
+        const birthOk = world && restored.rollBirth(world, seed.value);
+        if (birthOk && save.history && typeof save.history.birthYear === "number") {
+          restored.setHistoryContext({
+            eras: ERAS, history: HISTORY,
+            birthYear: save.history.birthYear, eraId: save.history.eraId
+          });
+        }
+        if (!birthOk ||
           !save.actions.every(action => applyLifeAction(restored, action)) ||
           lifeCheckpoint(restored) !== save.checkpoint) {
           throw new Error("这份存档和当前剧情版本不兼容。");
@@ -2337,9 +2422,9 @@ const mapRegions = [
     }
 
     function historyItem(item, fresh = false) {
-      const style = [item.kind === "fate" ? "fate-log" : "", fresh ? "fresh-log" : ""].filter(Boolean).join(" ");
+      const style = [item.kind === "fate" ? "fate-log" : "", item.kind === "history" ? "history-log" : "", fresh ? "fresh-log" : ""].filter(Boolean).join(" ");
       return '<li class="' + style + '"><b>' + ages(item.age, item.throughAge) + ' · ' +
-        (item.kind === "fate" ? "【命运事件】" : "") + text(displayEventTitle(item.title)) + '</b>' +
+        (item.kind === "fate" ? "【命运事件】" : item.kind === "history" ? "【史】" : "") + text(displayEventTitle(item.title)) + '</b>' +
         (item.choice ? '<p class="small">选择：' + text(item.choice) + '</p>' : '') +
         '<p class="small muted">' + text(item.log) + '</p>' +
         (logChanges(item) ? '<p class="small muted">' + text(logChanges(item)) + '</p>' : '') + '</li>';
@@ -2376,7 +2461,7 @@ const mapRegions = [
           '<button type="button" data-action="choose" data-choice="' + i + '" class="choice rounded-xl">' +
           text(optionLabel(option)) + '</button>').join("");
       const kicker = latest?.kind === "auto" ? "经过的一年" :
-        latest?.kind === "fate" ? "命运事件" : "刚才发生";
+        latest?.kind === "fate" ? "命运事件" : latest?.kind === "history" ? "历史此刻" : "刚才发生";
       const waitingCard = latest ?
         '<section class="card event-card rounded-2xl shadow-sm" aria-labelledby="view-title"><div class="event-head">' +
         '<p class="event-kicker">' + kicker + ' · ' + ages(latest.age, latest.throughAge) + '</p>' +
