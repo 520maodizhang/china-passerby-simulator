@@ -336,6 +336,16 @@
             <li>回归：拆流后投胎确定性、历史零骰子、同年多日志、存档回放、benchmark 320 局、无 pageerror 全部验证通过。</li>
           </ul>
         </div>
+        <div class="card">
+          <div class="ms-top"><h3>落地到县 · 出生证明</h3><span class="tag done">已完成</span><span class="tag milestone">M14</span></div>
+          <ul class="ms-list">
+            <li><b>区县抽取</b>：投胎新增第二步——抽中城市后，在该城市下属区县里再抽一个落地地，模仿城市抽取的地图飞切动效，区县点位按经纬度动态铺开、高亮定格。</li>
+            <li><b>迁徙地理底座</b>：每个区县带经纬度（lat/lon），随出生区县写入存档的 <code>county</code> 字段，为下一步迁徙系统留好初始坐标；港澳台无行政区划数据源的以城市自身占位（仍带经纬度）。</li>
+            <li><b>独立随机流</b>：区县抽取走独立 <code>countyRandom</code> 流，不扰动投胎流与推演流——固定种子下身份/词条/属性/人生走向完全不变，存档回放逐字节一致。</li>
+            <li><b>出生证明</b>：开始人生页把「投胎揭晓 / 初始身份 / 初始词条」合并为一张出生证明卡，出生地（含区县）、年代、身份、词条一屏看全。</li>
+            <li>数据：区县取自公开行政区划数据源，按 389 城归组共 2900+ 区县，内嵌约 150KB；回归：不同种子抽不同县、同种子可复现、存档 county 往返、checkpoint 匹配、benchmark 320 局、无 pageerror 全过。</li>
+          </ul>
+        </div>
       </div>
 
     </div>
@@ -557,7 +567,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.13 · 开发路线图更新于 2026-12-21</div>
+  <div style="margin-top:6px">当前版本 v1.14 · 开发路线图更新于 2026-12-21</div>
 </footer>
 
 </body>
