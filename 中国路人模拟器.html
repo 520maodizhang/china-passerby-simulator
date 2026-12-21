@@ -1150,13 +1150,20 @@
         const out = [];
         // 跨朝代 / 开局：挂靠时代轨道播报一次（皇帝、时期），不改数值
         if (eraId !== this.lastHistoryEraId) {
+          // 开局首年是「出生」，不是从外面「进入」某朝；跨年换代才说改朝。措辞一律不用「进入」。
+          // 注意：必须在下面重置 lastHistoryEraId 之前判断，否则永远读不到初始的 null。
+          const firstMoment = this.lastHistoryEraId === null;
           this.lastHistoryEraId = eraId;
           const ruler = (h.rulers || []).find(r => year >= r.start && year <= r.end);
           const leader = (h.leaders || []).find(l => year >= l.start && year <= l.end);
           const period = (h.periods || []).find(p => year >= p.start && year <= p.end);
           const who = ruler ? ruler.name : (leader ? leader.name : (period ? period.name : ""));
           const tail = who ? "，其时" + who : "";
-          out.push({ title: "进入" + era.name, log: historyYearText(year) + "年，进入" + era.name + tail + "。", stat_mod: {} });
+          const titleText = firstMoment ? "生于" + era.name : era.name;
+          const logText = firstMoment
+            ? historyYearText(year) + "年，你生于" + era.name + tail + "。"
+            : historyYearText(year) + "年，是为" + era.name + tail + "。";
+          out.push({ title: titleText, log: logText, stat_mod: {} });
         }
         // 该年确有其事：与「进入时代」同年也可并存，不再被播报吞掉
         const key = eraId + ":" + year;
@@ -1325,6 +1332,15 @@
     // 更新日志：新版本写在最前面，CHANGELOG[0] 即首页显示的当前版本。
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
+      {
+        version: "v1.13",
+        date: "2026-12-21",
+        title: "历史先行 · 生于其时",
+        points: [
+          "同一年若历史轨与日常轨同时出现，显示顺序定死为「历史在前、日常在后」，用稳定排序保证任何情况都一致，不改推演与存档。",
+          "开局第一句不再说「进入某朝」——你是投胎出生在此，改为「你生于某朝」；跨年换代用「是为某朝」，均为纪年体口吻，去掉别扭的「进入」。"
+        ]
+      },
       {
         version: "v1.12",
         date: "2026-12-21",
@@ -2531,6 +2547,13 @@ const mapRegions = [
         const last = groups[groups.length - 1];
         if (last && last.age === item.age) last.items.push(item);
         else groups.push({ age: item.age, throughAge: item.throughAge, items: [item] });
+      }
+      // 定死同年顺序：历史轨(history)永远在前，日常轨(fate/choice/auto)随后；同级稳定保序。
+      const kindRank = { history: 0, fate: 1, choice: 1, auto: 1 };
+      for (const g of groups) {
+        g.items = g.items.map((item, i) => ({ item, i }))
+          .sort((a, b) => (kindRank[a.item.kind] ?? 1) - (kindRank[b.item.kind] ?? 1) || a.i - b.i)
+          .map(x => x.item);
       }
       return groups.map(g => {
         const ageText = ages(g.age, g.throughAge);
