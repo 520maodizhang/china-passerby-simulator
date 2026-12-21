@@ -382,9 +382,17 @@
           <div class="ms-top"><h3>补齐县级单元自身地图 · 高亮与名字对齐</h3><span class="tag done">已完成</span><span class="tag milestone">M19</span></div>
           <ul class="ms-list">
             <li><b>34 个县级单元落点补齐自身边界</b>：仙桃/潜江/天门/东莞/中山/济源/海南各县/新疆兵团市/神农架等本身即完整县级单元、无下属区县，此前只画出空框；现从省级 <code>_full.json</code> 提取其自身轮廓作为一块多边形绘制、高亮并显名。</li>
-            <li><b>5 个多区县落点补边界</b>：南平/漳州/潮州/贺州/南通从市级 full 补齐真实区县边界，按名字与抽签点位严格配对；澎湖因点位数据历史错位继续回退。boundary 覆盖 333→388 城。</li>
+            <li><b>5 个多区县落点补边界</b>：南平/漳州/潮州/贺州/南通从市级 full 补齐真实区县边界，按名字与抽签点位严格配对。boundary 覆盖 333→388 城。</li>
             <li><b>坐标对齐</b>：SVG 以 <code>xMidYMid meet</code> 居中绘制正方形 viewBox，而标签按长方形容器百分比定位，横向偏移约 10px；现按实际绘制区换算锚点，名字精确落在选中县（偏差 0）；小城区标签上移 17px、高亮描边加粗发光、过渡缩到 .05s，避免遮盖高亮块。</li>
             <li><b>回归</b>：388 城配对一致、6 代表落点端到端（边界/高亮/显名/对齐）、完整动画、确定性、存档、benchmark 12.4 万次采样、无 pageerror 全过。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="ms-top"><h3>单区县免飞切 · 澎湖真实边界</h3><span class="tag done">已完成</span><span class="tag milestone">M20</span></div>
+          <ul class="ms-list">
+            <li><b>免飞切</b>：单区县落点（仙桃/东莞/济源等 34 个自身即完整县级单元）只有自己一个，去掉区县层飞切抽签动画——市定格后直接定格显示唯一区县与名字，不再“蹦来蹦去”；多区县落点仍保留飞切。</li>
+            <li><b>澎湖修正</b>：slot_381 原区县点位误用泉州（鲤城/丰泽/洛江等），现用 g0v/twgeojson 澎湖 6 乡镇（马公市/湖西乡/白沙乡/西屿乡/望安乡/七美乡）重建点位与真实边界，配对生成、高亮显名一致；boundary 覆盖 388→389 城，全部落点均有真实边界。</li>
+            <li><b>回归</b>：389 城配对一致、澎湖/仙桃/高雄端到端（边界/高亮/显名/免飞切）、确定性、benchmark 12.4 万次采样、无 pageerror 全过。</li>
           </ul>
         </div>
       </div>
@@ -608,7 +616,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.19 · 开发路线图更新于 2026-12-22</div>
+  <div style="margin-top:6px">当前版本 v1.20 · 开发路线图更新于 2026-12-22</div>
 </footer>
 
 </body>
