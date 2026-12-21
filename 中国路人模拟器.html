@@ -1140,7 +1140,7 @@
           const period = (h.periods || []).find(p => year >= p.start && year <= p.end);
           const who = ruler ? ruler.name : (leader ? leader.name : (period ? period.name : ""));
           const tail = who ? "，其时" + who : "";
-          out.push({ title: "时代轨道", log: historyYearText(year) + "年，进入" + era.name + tail + "。", stat_mod: {} });
+          out.push({ title: "进入" + era.name, log: historyYearText(year) + "年，进入" + era.name + tail + "。", stat_mod: {} });
         }
         // 该年确有其事：与「进入时代」同年也可并存，不再被播报吞掉
         const key = eraId + ":" + year;
@@ -1148,7 +1148,7 @@
           const ev = (h.events || []).find(e => e.y === year);
           if (ev) {
             this.firedHistoryYears.add(key);
-            out.push({ title: "史 · " + ev.t, log: historyYearText(year) + "年，" + ev.x, stat_mod: HISTORY_IMPACT[ev.t] || {} });
+            out.push({ title: ev.t, log: historyYearText(year) + "年，" + ev.x, stat_mod: HISTORY_IMPACT[ev.t] || {} });
           }
         }
         return out.length ? out : null;
@@ -1307,6 +1307,16 @@
     // 更新日志：新版本写在最前面，CHANGELOG[0] 即首页显示的当前版本。
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
+      {
+        version: "v1.11",
+        date: "2026-12-21",
+        title: "去轨显事 · 双轨定策",
+        points: [
+          "人生履历里去掉【史】【命运事件】这类轨道标签，几岁几几年之后直接写事件本身，读起来是连续的人生叙述而不是轨道分类。",
+          "历史播报标题「时代轨道」改为「进入某朝」，不再出现轨道字眼。",
+          "人生事件轨与历史事件轨的双轨汇流设计已写入开发路线图，参考 remake-life-simulator 的账本汇流 / 独立随机流 / 单一真相源方法论，作为下一阶段引擎重构依据。"
+        ]
+      },
       {
         version: "v1.10",
         date: "2026-12-21",
@@ -2477,8 +2487,9 @@ const mapRegions = [
 
     function historyItem(item, fresh = false) {
       const style = [item.kind === "fate" ? "fate-log" : "", item.kind === "history" ? "history-log" : "", fresh ? "fresh-log" : ""].filter(Boolean).join(" ");
+      // 年龄与年份之后直接写事件本身，不再标注它是哪条轨道（【史】/【命运事件】）
       return '<li class="' + style + '"><b>' + ageYear(item.age, item.throughAge) + ' · ' +
-        (item.kind === "fate" ? "【命运事件】" : item.kind === "history" ? "【史】" : "") + text(displayEventTitle(item.title)) + '</b>' +
+        text(displayEventTitle(item.title)) + '</b>' +
         (item.choice ? '<p class="small">选择：' + text(item.choice) + '</p>' : '') +
         '<p class="small muted">' + text(item.log) + '</p>' +
         (logChanges(item) ? '<p class="small muted">' + text(logChanges(item)) + '</p>' : '') + '</li>';
