@@ -497,6 +497,13 @@
       </div>
     </div>
     <div class="mech">
+      <h3>v1.10 已修 · 边界归位与当年不漏</h3>
+      <div class="mech-warn">
+        <b>边界年份归属</b>：新增统一函数 <code>eraForYear</code>，半开区间 [min, next.min)，改朝换代当年归新朝（1368 明、907 五代、1912 民国、1644 清）。抽卡与推演共用，抽卡显示与播报不再各判各的。<br>
+        <b>出生当年事件被吞</b>：<code>historyMoment</code> 改为返回一组日志，「进入时代」与「当年事件」同年并存、年龄只推进一次——755 出生当年即命中安史之乱。
+      </div>
+    </div>
+    <div class="mech">
       <h3>接下来要对它动手（本期不开发，见 P0）</h3>
       <ol class="mech-flow">
         <li><b>近地给选项、远地只冲击</b>：离事件发生地近时，像人生重开模拟器那样给玩家选项走分支；离得远只做数值冲击 + 日志。要落地需先给历史事件补<b>发生地坐标</b>。</li>
@@ -512,7 +519,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.9 · 开发路线图更新于 2026-12-21</div>
+  <div style="margin-top:6px">当前版本 v1.10 · 开发路线图更新于 2026-12-21</div>
 </footer>
 
 </body>
