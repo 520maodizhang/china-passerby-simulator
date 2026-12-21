@@ -108,9 +108,45 @@
   .plan p{margin:0;font-size:.9rem;color:var(--muted)}
   .plan .pill{display:inline-block;font-size:.7rem;font-weight:700;color:var(--purple);
     background:var(--purple-soft);border-radius:5px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+  .plan code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84em;
+    background:var(--purple-soft);color:var(--purple-deep);padding:1px 5px;border-radius:4px}
 
   .note{background:var(--gold-bg);border:1px solid var(--gold-edge);border-radius:12px;
     padding:14px 18px;color:var(--gold-ink);font-size:.88rem;margin-top:18px}
+
+  /* ===== 词条机制 ===== */
+  .mech{background:var(--paper);border:1px solid var(--border);border-radius:15px;padding:20px 22px;
+    box-shadow:0 3px 14px rgba(46,34,94,.045);margin-bottom:16px}
+  .mech h3{font-size:1.05rem;font-weight:800;margin:0 0 12px}
+  .mech-flow{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:step}
+  .mech-flow li{position:relative;padding-left:40px;font-size:.9rem;color:#3b3552;counter-increment:step}
+  .mech-flow li::before{content:counter(step);position:absolute;left:0;top:1px;width:26px;height:26px;
+    border-radius:8px;background:var(--purple-soft);color:var(--purple-deep);font-weight:800;
+    font-size:.82rem;display:flex;align-items:center;justify-content:center}
+  .mech-flow li b{color:var(--ink)}
+  .mech code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84em;
+    background:var(--purple-soft);color:var(--purple-deep);padding:1px 6px;border-radius:5px}
+  .mech-warn{margin-top:14px;background:var(--gold-bg);border:1px solid var(--gold-edge);
+    border-radius:10px;padding:11px 14px;color:var(--gold-ink);font-size:.86rem}
+
+  /* ===== 考据 · 身份谱系 ===== */
+  .ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:16px}
+  .ref-card{background:var(--paper);border:1px solid var(--border);border-radius:15px;padding:18px 20px;
+    box-shadow:0 3px 14px rgba(46,34,94,.045)}
+  .ref-card h3{font-size:1.02rem;font-weight:800;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .ref-card h3 .era{font-size:.7rem;font-weight:700;color:var(--purple);background:var(--purple-soft);
+    border-radius:6px;padding:2px 8px}
+  .ref-card .sub{font-size:.8rem;color:var(--muted);margin:0 0 12px}
+  .ref-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .ref-tags span{font-size:.8rem;background:var(--purple-soft);color:var(--purple-deep);
+    border-radius:7px;padding:4px 9px;line-height:1.4}
+  .papers{background:var(--paper);border:1px solid var(--border);border-radius:15px;padding:18px 20px;
+    box-shadow:0 3px 14px rgba(46,34,94,.045)}
+  .papers h3{font-size:1.02rem;font-weight:800;margin:0 0 12px}
+  .papers ol{margin:0;padding-left:22px;display:grid;gap:9px}
+  .papers li{font-size:.86rem;color:#3b3552;line-height:1.6}
+  .papers li b{color:var(--ink)}
+  .papers li a{word-break:break-all;font-size:.8rem}
 
   footer{margin-top:52px;padding:28px 24px 40px;text-align:center;color:var(--muted);font-size:.84rem}
   footer b{color:var(--purple-deep)}
@@ -134,7 +170,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.4</b></span>
+      <span class="chip">当前版本 <b>v1.7</b></span>
       <span class="chip">更新于 <b>2026-12-21</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -257,6 +293,31 @@
             <li>新增<b>本地事件</b>：30 座历史名城配专属往事，其余按地理大区匹配，揭晓页增「此地往事」并高亮出生前后事件。</li>
           </ul>
         </div>
+        <div class="card">
+          <div class="ms-top"><h3>开局归零 · 从零岁活起</h3><span class="tag done">已完成</span><span class="tag milestone">M9</span></div>
+          <ul class="ms-list">
+            <li>初始身份年龄由 15 岁改为 <b>0 岁</b>：389 座城市的 <code>initial_age</code> 全部归零，揭晓页显示「初始身份 · 0 岁」。</li>
+            <li>默认事件 <code>ev_year</code> 的年龄区间同步改为 0–79 岁，保证零岁起每年都有可推进的人生事件。</li>
+            <li>引擎三处兜底初始年龄改为 0，人生上限不变（80 岁），零岁开局可完整走完一生。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="ms-top"><h3>属性重构 · 五维人生</h3><span class="tag done">已完成</span><span class="tag milestone">M10</span></div>
+          <ul class="ms-list">
+            <li>属性字段连内部 id 重构为五维：<b>体魄 / 心志 / 家资 / 相貌 / 学识</b>，替掉日式的生命、理智、戏份与 light_orbs。</li>
+            <li>389 城初始数值统一为 100 / 100 / 50 / 60 / 20；结局 id、判定、评分函数同步改完，<b>评分口径等价</b>，历史评级参照不受影响。</li>
+            <li>「名分」不再当属性：身份改为随年代与事件变动的标签系统，留待下一阶段实现（见 P0）。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="ms-top"><h3>十分制 · 出身定家资</h3><span class="tag done">已完成</span><span class="tag milestone">M11</span></div>
+          <ul class="ms-list">
+            <li>五维全部收进 <b>0–10</b>：体魄 / 心志 / 相貌开局按<b>正态分布随机</b>（μ5 σ1.5，截断 0–10），学识固定 0，家资由抽到的身份决定。</li>
+            <li>身份池按论文谱系扩成 <b>16 种真实出身</b>：从世家子弟、书香门第、富商巨贾，到佃户雇农、寒门士子、贱籍之后，再到干部家庭、国企职工、农民工家庭、私营业主——每种自带家资基数，开局抽取第一次真正改变数值。</li>
+            <li>体魄与死活分离：新增独立<b>生存标志 hp（1 活 / 0 死）</b>，本轮恒为 1，死亡结局改由 hp 判定，体魄归零不再直接致死。</li>
+            <li>取消「暂时离场」崩溃结局；心志归零、事件触发的死亡（老死病死概率随年龄上升，年轻饿死冻死被打死等）另期开发，见 P0。</li>
+          </ul>
+        </div>
       </div>
 
     </div>
@@ -275,7 +336,11 @@
       <div class="plan-list">
         <div class="plan"><h4>城市专属剧情 <span class="pill">内容</span></h4><p>现在每城事件还是通用的「平凡的一年」占位。把 389 城已写好的自然 / 人文风景，变成真正可触发的本地事件——在黄山看云海、在泉州赶海、在西安城墙下听秦腔。</p></div>
         <div class="plan"><h4>朝代专属事件 <span class="pill">系统</span></h4><p>按年代与政权触发不同人生：科举与徭役、乱世逃荒与屯田、工厂与下乡、高考与下岗、买房与打工潮。同一座城，生在唐代和生在 1990 年应是两种人生。</p></div>
-        <div class="plan"><h4>身份与特质池 <span class="pill">系统</span></h4><p>把每城 gacha_pools 从占位的「本地居民 / 平凡之人」扩成真实身份与特质池，让开局抽身份这件事真正影响后续事件分支。</p></div>
+        <div class="plan"><h4>身份与特质池 <span class="pill">部分完成</span></h4><p>身份池已按论文谱系扩成 16 种真实出身（世家/士人/农户/贱籍/干部/农民工等），家资已由身份决定；<b>词条池仍是占位的「平凡之人」</b>，需扩成真正会影响分支的特质。另外当前身份跨时代通用，下一步要让身份<b>按年代筛选</b>——春秋不抽到农民工，当代不抽到贱籍。身份谱系见下方「身份考据」，词条改造方案见「初始词条机制」。</p></div>
+        <div class="plan"><h4>身份决定其余四维初值 <span class="pill">部分完成</span></h4><p>家资已由身份决定、体魄/心志/相貌已正态随机、学识固定 0。剩余：让身份进一步影响体魄、心志、相貌、学识的初值（如士族学识高、贱籍体魄低），配合事件里的 <code>stat_mod</code> 让五维真正随人生起伏；评分也要把相貌、学识纳入口径。</p></div>
+        <div class="plan"><h4>身份变动系统 · 名分化 <span class="pill">系统</span></h4><p>「名分」不再是静态属性，而是随年代与事件切换的<b>身份标签</b>：商周贵族/庶人、唐宋士农工商、土改地主/贫农、当代户籍/单位。把「身份考据」的谱系做成会变的状态，随科举、升迁、贬谪、划成分、进城等事件流转，作为新的事件分支依据，而非一个数字。</p></div>
+        <div class="plan"><h4>死亡事件系统 <span class="pill">P0 · 新</span></h4><p>体魄已与死活分离，独立生存标志 <code>hp</code>（1 活 / 0 死）本轮恒为 1。下一步写真正的死亡事件把 hp 置 0：<b>年龄越大，老死、病死概率越高</b>；年轻时可能因饿死、冻死、被打死、徭役劳作、战乱、瘟疫等离场，概率随年代与身份浮动。死亡结局由 hp 触发，替换现有寿命到点即结束的粗略逻辑。</p></div>
+        <div class="plan"><h4>心志归零 · 特殊事件 <span class="pill">P0 · 新</span></h4><p>已取消「心志归零即暂时离场」的崩溃结局。接下来为心志降到 0 设计<b>特殊事件与 debuff</b>：疯癫、意志消沉、看破红尘等，影响后续选项与人生走向，而不是直接结束——让精神崩溃成为一段可书写的人生，而非终局。</p></div>
         <div class="plan"><h4>结局与墓志铭 <span class="pill">内容</span></h4><p>endings 目前是模板。按城市 × 时代写多条结局与墓志铭，和评级、图鉴形成闭环，让每一次人生都有可回看的落点。</p></div>
         <div class="plan"><h4>时代档案事件化 <span class="pill">系统</span></h4><p>现在的「在位君主 / 大事件 / 此地往事」是静态年表。后续要像原版日漫路人模拟器那样，做成一条条可触发的<b>事件条目</b>：带标题、正文、年份与选项，随人生推进逐条揭晓，而不是一口气铺在档案卡片里。史前段没有确切记载，则留白不做硬写。</p></div>
       </div>
@@ -300,7 +365,101 @@
     </div>
 
     <div class="note">
-      说明：以上为规划方向，非排期承诺。优先级会随实际开发节奏调整；P0 的三项彼此耦合，通常一起推进。
+      说明：以上为规划方向，非排期承诺。优先级会随实际开发节奏调整；P0 的身份、名分、死亡事件与心志事件彼此耦合，通常一起推进。
+    </div>
+  </section>
+
+  <!-- 词条机制 -->
+  <section id="trait-mech">
+    <div class="sec-head">
+      <span class="no">03 / MECH</span>
+      <h2>初始词条 · 现在怎么跑的</h2>
+      <span class="desc">改造前先把运行链路查清楚</span>
+    </div>
+    <div class="mech">
+      <h3>从抽取到展示的完整链路</h3>
+      <ol class="mech-flow">
+        <li><b>数据位置</b>：每座城市的 <code>gacha_pools.traits</code> 数组，当前 389 城全部只有一个占位词条 <code>tr_ordinary「平凡之人」</code>，权重 100。</li>
+        <li><b>开局抽取</b>：投胎时 <code>rollBirth()</code> 用 <code>weightedPick(traits, random)</code> 按权重抽一个词条，赋给 <code>game.trait</code>。</li>
+        <li><b>生效方式</b>：抽取后用 <code>statChanges(stats, identity.stat_mod, trait.stat_mod)</code> 把词条的数值加成并进初始五维；词条的 <code>add_tags</code> 并进玩家初始标签，后续事件靠 <code>require_tags / exclude_tags</code> 读这些标签分支。</li>
+        <li><b>隐藏与稀有度</b>：词条支持 <code>blind_name</code>（揭晓前显示代称）与 <code>rarity === "SSR"</code>（触发金色高亮样式），目前占位词条两者都没用。</li>
+        <li><b>展示</b>：揭晓页 <code>reveal()</code> 把 <code>game.trait.blind_name ?? game.trait.name</code> 渲染成「初始词条」卡片；开局身份卡片则渲染 <code>game.identity</code>。</li>
+        <li><b>校验</b>：<code>validateWorlds()</code> 要求词条非空、ID 唯一、权重为正，且 <code>stat_mod / add_tags</code> 引用的数值与标签必须已声明，否则整局拒绝启动。</li>
+      </ol>
+      <div class="mech-warn">现状：身份池与词条池都是单人占位，抽卡是「走流程」——无论抽到什么，数值、标签、后续事件完全一样。词条目前只影响一张展示卡片，没有真正参与人生推演。</div>
+    </div>
+
+    <div class="mech">
+      <h3>接下来要对它动手 · 改造方向</h3>
+      <ol class="mech-flow">
+        <li><b>扩池</b>：按「身份考据」的谱系，为不同时代 / 地域配不同的身份与词条，替换单占位。</li>
+        <li><b>让词条带货</b>：给词条填真实的 <code>stat_mod</code> 与 <code>add_tags</code>，让开局抽取真正改变五维与可触发事件。</li>
+        <li><b>身份 × 词条联动</b>：身份定基调（士农工商 / 阶级成分），词条定性格与短板，两者组合出不同的事件入口。</li>
+        <li><b>稀有度与隐藏</b>：用 <code>rarity</code> 与 <code>blind_name</code> 做抽卡悬念，SSR 词条给金色高亮与专属结局钩子。</li>
+        <li><b>校验随行</b>：新增标签 / 数值必须在 <code>tag_labels / BASE_STATS</code> 中登记，保持校验通过。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 身份考据 -->
+  <section id="identity-research">
+    <div class="sec-head">
+      <span class="no">04 / RESEARCH</span>
+      <h2>中国人身份谱系 · 考据</h2>
+      <span class="desc">为身份与词条池提供史料依据</span>
+    </div>
+    <div class="ref-grid">
+      <div class="ref-card">
+        <h3>四民与职业等级 <span class="era">古代</span></h3>
+        <p class="sub">管仲《管子·小匡》起，士农工商「四民」成为基本分类，职业世袭、分区居住。</p>
+        <div class="ref-tags"><span>士</span><span>农</span><span>工</span><span>商</span><span>军户 / 匠户 / 灶户</span></div>
+      </div>
+      <div class="ref-card">
+        <h3>编户齐民与豪民 <span class="era">秦汉</span></h3>
+        <p class="sub">秦汉登记户籍、按爵授田，身份平等的编户齐民是主体；后分化出兼并土地的乡里豪民。</p>
+        <div class="ref-tags"><span>编户齐民</span><span>豪民</span><span>关内侯等爵</span></div>
+      </div>
+      <div class="ref-card">
+        <h3>门阀士族与士庶 <span class="era">魏晋南北朝</span></h3>
+        <p class="sub">九品中正、荫户、占田制塑造门阀士族；「士庶之别，实自天隔」，户籍成为区别士庶的法律文件。</p>
+        <div class="ref-tags"><span>门阀士族</span><span>寒门庶族</span><span>依附民</span></div>
+      </div>
+      <div class="ref-card">
+        <h3>良贱与贱籍 <span class="era">古代</span></h3>
+        <p class="sub">四民之外有贱民：奴婢、部曲、乐户、堕民、丐户、疍户、仵作、胥吏等，世代为贱、不得科举，雍正朝逐步开豁。</p>
+        <div class="ref-tags"><span>奴婢</span><span>乐户</span><span>丐户 / 惰民</span><span>疍户</span><span>仵作 / 胥吏</span></div>
+      </div>
+      <div class="ref-card">
+        <h3>唐宋变革与科层 <span class="era">唐宋以降</span></h3>
+        <p class="sub">晚唐两宋「四民分业」转向「四民不分」，科举兴起、职业流动加快，士大夫与富民成为支配势力。</p>
+        <div class="ref-tags"><span>科举士人</span><span>富民</span><span>职业流动</span></div>
+      </div>
+      <div class="ref-card">
+        <h3>阶级成分 <span class="era">近现代</span></h3>
+        <p class="sub">1933 年《怎样分析农村阶级》与 1950 年政务院决定，按生产资料占有与剥削程度划分农村阶级，「划成份」决定待遇。</p>
+        <div class="ref-tags"><span>地主</span><span>富农</span><span>中农</span><span>贫农</span><span>雇农 / 工人</span></div>
+      </div>
+      <div class="ref-card">
+        <h3>户籍城乡二元 <span class="era">当代</span></h3>
+        <p class="sub">1958 年户籍制度确立城乡二元，户籍、单位、干部身份决定阶级位置；改革开放后松动，农民工阶层兴起。</p>
+        <div class="ref-tags"><span>城市 / 农村户口</span><span>单位人</span><span>干部身份</span><span>农民工</span></div>
+      </div>
+      <div class="ref-card">
+        <h3>新社会阶层 <span class="era">当代</span></h3>
+        <p class="sub">市场化后按组织 / 文化 / 经济资源分化出十大阶层：私营业主、专业技术人员、办事人员、个体工商户、产业工人等。</p>
+        <div class="ref-tags"><span>私营企业主</span><span>专业技术人员</span><span>新中产</span><span>自雇佣者</span></div>
+      </div>
+    </div>
+    <div class="papers">
+      <h3>参考文献（按主题）</h3>
+      <ol>
+        <li><b>四民 / 职业流动</b>：李治安《中古「士农工商」较自由发展政策模式探研》，《文史哲》2019 年第 1 期 · 陈继红《「四民」论转向与社会责任的主体建构》，全国哲学社会科学工作办公室 2021 · 《从「四民分业」到「四民不分」——唐宋时期的职业流动与社会结构变迁》 <a href="http://www.sxzx.ynu.edu.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=844">原文</a></li>
+        <li><b>编户齐民 / 乡里</b>：《秦汉的乡里社会与国家治理》，中国社会科学网 <a href="https://cssn.cn/skgz/bwyc/202502/t20250226_5849136.shtml">原文</a> · 《秦汉乡里社会演变与国家治理的历史考察》 <a href="https://cssn.cn/dkzgxp/zgxp_zgshkx/2022nd3q/202208/t20220822_5474671.shtml">原文</a></li>
+        <li><b>门阀士族 / 士庶</b>：《魏晋南北朝籍帐研究》，国家图书馆 · 唐长孺《自然经济和依附关系》 <a href="https://www.sinoss.net/uploadfile/2010/1130/745.pdf">原文</a></li>
+        <li><b>良贱制度</b>：俞可平《「奴婢贱人，律比畜产」——中国古代贱民的政治学分析》，《学术月刊》2025 年第 1 期 <a href="https://www.aisixiang.com/data/159243.html">原文</a> · 苏奇《明清贱民制度研究》，西南政法大学博士论文 <a href="http://ir.swupl.edu.cn:8080/xnzfdx/item/itemDetail/81085.shtml">条目</a> · 《「主仆名分」与宋代奴婢的法律地位》 <a href="http://iolaw.cssn.cn/gdfls/200409/t20040908_4592721.shtml">原文</a></li>
+        <li><b>阶级成分 / 划成份</b>：毛泽东《怎样分析农村阶级》(1933) <a href="https://big5.cctv.com/gate/big5/www.cctv.cn/special/756/1/49525.html">原文</a> · 徐勇《阶级、集体、社区：国家对乡村的社会整合》 <a href="http://www.snzg.net/article/2012/0906/article_29815.html">原文</a> · 李佑新、霍杰《有关毛泽东〈怎样分析农村阶级〉文本的几个问题》 <a href="http://marxism.cass.cn/zyzgh/202401/t20240102_5723937.shtml">原文</a></li>
+        <li><b>阶层结构 / 户籍</b>：《改革开放 40 年中国社会阶层结构的变迁》 <a href="https://www.cssn.cn/skgz/202209/t20220916_5505658.shtml">原文</a> · 《社会结构研究 40 年：中国社会学研究者的探索》 <a href="https://www.cssn.cn/skgz/202209/t20220916_5504623_1.shtml">原文</a> · 《半工半耕与中国渐进城镇化模式》 <a href="https://www.cssn.cn/topnews/202208/t20220831_5484105.shtml">原文</a> · 《新移民运动、公民身份与制度变迁》，山东大学移民研究所 <a href="https://ims.sdu.edu.cn/__local/F/25/96/6967F94E332A7DA5B7BB65F2C99_10283E7E_67199.pdf">原文</a></li>
+      </ol>
     </div>
   </section>
 
@@ -309,7 +468,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.4 · 开发路线图更新于 2026-12-21</div>
+  <div style="margin-top:6px">当前版本 v1.7 · 开发路线图更新于 2026-12-21</div>
 </footer>
 
 </body>
