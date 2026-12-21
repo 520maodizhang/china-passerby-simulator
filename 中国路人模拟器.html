@@ -123,6 +123,7 @@
       background: #faf9fd; border-bottom: 1px solid var(--border); box-shadow: 0 4px 15px #2117450b;
     }
     .age { color: var(--purple-deep); background: #eae4ff; padding: 3px 10px; border-radius: 8px; font-weight: 850; white-space: nowrap; }
+    .year { color: #8a5a1f; background: #f6e9d2; padding: 3px 10px; border-radius: 8px; font-weight: 800; white-space: nowrap; }
     .playing-world { min-width: 0; overflow-wrap: anywhere; font-weight: 800; }
     .metrics { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit,minmax(49px,1fr)); margin-top: 9px; }
     .metric { --meter: #5943b1; min-width: 0; padding: 5px 4px; border-radius: 8px; background: #f1eef9; position: relative; text-align: center; }
@@ -563,6 +564,8 @@
     .ev-type { font-size: .7rem; border: 1px solid var(--border); border-radius: 5px; padding: 0 5px; color: var(--muted); }
     .ev-text { flex: 1; min-width: 140px; }
     .event-list em { font-style: normal; font-size: .7rem; color: var(--gold-ink); font-weight: 700; }
+
+    [data-theme="dark"] .year { color: #f0dca8; background: #4a3b1d; }
 </style>
 </head>
 <body>
@@ -1290,6 +1293,16 @@
     // 更新日志：新版本写在最前面，CHANGELOG[0] 即首页显示的当前版本。
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
+      {
+        version: "v1.9",
+        date: "2026-12-21",
+        title: "岁月同屏 · 年龄与纪年并列",
+        points: [
+          "顶部状态栏与人生履历里，年龄之外并列显示对应的历史年份（公元 X 年 / 公元前 X 年 / 史前距今约 X 万年），一眼看清「我几岁、这是哪一年」。",
+          "历史年份由出生绝对年 + 原始年龄换算，与引擎历史轨道同源；仅改显示层，推演逻辑与存档结构不变。",
+          "明确口径：birthYear + age 就是正确的历史年份推进，年龄与纪年同源同步，不做拆分。"
+        ]
+      },
       {
         version: "v1.8",
         date: "2026-12-21",
@@ -2248,6 +2261,22 @@ const mapRegions = [
     const displayedAge = age => ageForIdentity(game.world, game.identity, age);
     const ages = (from, through = from) => from === through ? displayedAge(from) + " 岁" :
       displayedAge(from) + "–" + displayedAge(through) + " 岁";
+    // 历史年份 = 出生绝对年 + 原始 timeline age（与引擎 historyMoment 同源）
+    const yearOfAge = (age) => {
+      const ctx = game.historyCtx;
+      if (!ctx || !Number.isFinite(ctx.birthYear)) return "";
+      const y = ctx.birthYear + age;
+      if (ctx.birthYear < -10000) {
+        const yrsAgo = Math.round(2024 - y);
+        return yrsAgo >= 10000 ? "距今约 " + Math.round(yrsAgo / 10000) + " 万年" : "距今约 " + yrsAgo + " 年";
+      }
+      return y < 0 ? "公元前 " + Math.abs(y) + " 年" : "公元 " + y + " 年";
+    };
+    const ageYear = (from, through = from) => {
+      const a = ages(from, through);
+      const y = yearOfAge(from);
+      return y ? a + ' · ' + y : a;
+    };
     const displayEventTitle = title => String(title).replace(/^\s*\d+\s*岁\s*[·：:—-]\s*/u, "");
     const badge = (value) => '<span class="tag">' + text(value) + '</span>';
 
@@ -2423,7 +2452,7 @@ const mapRegions = [
 
     function historyItem(item, fresh = false) {
       const style = [item.kind === "fate" ? "fate-log" : "", item.kind === "history" ? "history-log" : "", fresh ? "fresh-log" : ""].filter(Boolean).join(" ");
-      return '<li class="' + style + '"><b>' + ages(item.age, item.throughAge) + ' · ' +
+      return '<li class="' + style + '"><b>' + ageYear(item.age, item.throughAge) + ' · ' +
         (item.kind === "fate" ? "【命运事件】" : item.kind === "history" ? "【史】" : "") + text(displayEventTitle(item.title)) + '</b>' +
         (item.choice ? '<p class="small">选择：' + text(item.choice) + '</p>' : '') +
         '<p class="small muted">' + text(item.log) + '</p>' +
@@ -2481,13 +2510,13 @@ const mapRegions = [
           '<p class="event-desc">' + text(event.desc) + '</p><div class="choices">' + options + '</div></section>';
       return '<header class="sticky inset">' +
         '<div class="row flex justify-between"><p class="playing-world">人生进行中</p>' +
-        '<p class="age">' + ages(state.age) + '</p>' + themeButton() + '</div>' + renderMetrics(latest?.statChanges) +
+        '<p><span class="age">' + ages(state.age) + '</span> <span class="year">' + yearOfAge(state.age) + '</span></p>' + themeButton() + '</div>' + renderMetrics(latest?.statChanges) +
         '<details id="tags" class="tagbar" ' + (tagsOpen ? 'open' : '') + '><summary class="small">状态标签 · ' + visibleTags.length +
         '</summary><div class="tag-list">' +
         (visibleTags.length ? visibleTags.map(badge).join("") : '<span class="small muted">暂无标签</span>') +
         '</div></details></header>' +
         '<div class="inset page stack gameplay">' +
-        (!waiting && latest && latest.kind !== "auto" ? '<aside class="latest"><p class="small">' + ages(latest.age, latest.throughAge) +
+        (!waiting && latest && latest.kind !== "auto" ? '<aside class="latest"><p class="small">' + ageYear(latest.age, latest.throughAge) +
         ' · 上一次结果</p><p>' + text(latest.log) + '</p></aside>' : '') +
         scene +
         (source === "auto" ? "" : recentYears(state.historyLogs, recentOpen)) + renderHistory(state, historyOpen) +
