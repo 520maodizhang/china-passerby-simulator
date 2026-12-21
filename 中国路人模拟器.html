@@ -348,18 +348,11 @@
     /* 真实行政边界：每个区县一块多边形，飞切时高亮选中项 */
     .county-region { fill: #3b3566; fill-opacity: .92; stroke: #8f83c4; stroke-width: .3; vector-effect: non-scaling-stroke; transition: fill .12s, fill-opacity .12s; }
     .county-region.selected { fill: #fbd38b; fill-opacity: 1; stroke: #fff0ba; stroke-width: 1; }
-    .county-node { position: absolute; transform: translate(-50%, -50%); padding: 2px 6px; border-radius: 4px; background: #343257ee; color: #eae3ff; font: 700 11px/1.2 ui-monospace, monospace; white-space: nowrap; box-shadow: 0 1px 3px #0006; transition: background .12s, color .12s; }
-    .county-node.selected { background: #fbd38b; color: #221839; z-index: 2; box-shadow: 0 0 0 2px #fff0ba, 0 2px 6px #0007; }
-    /* 有真实边界时，标签做成轻量小签，不遮挡多边形 */
-    .inline-county.has-boundary .county-node { background: #17162bcc; padding: 1px 4px; font-size: 10px; }
-    /* 区县标签避让引线：标签被挪开时，从多边形中心连一条细线到标签 */
-    .county-node.leaded { background: #17162be8; border: 1px solid #7c6fae; }
-    .county-leader-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-    .county-leader { stroke: #b7a7e0; stroke-width: .35; stroke-opacity: .8; fill: none; vector-effect: non-scaling-stroke; }
-    .county-leader-dot { fill: #d9ccff; stroke: none; }
-    /* 区县密集时缩小标签，尽量就地微调而非推到边缘 */
-    .county-field.dense .county-node { font-size: 9px; padding: 1px 3px; }
-    .county-field.dense .inline-county.has-boundary .county-node { font-size: 9px; }
+    /* 隐藏锚点：只存每个区县中心位置，飞切时把名字标签移过去 */
+    .county-anchor { display: none; }
+    /* 飞切高亮到某县时，只在该县位置显示它的名字 */
+    .county-active-name { position: absolute; transform: translate(-50%, -50%); padding: 5px 11px; border-radius: 6px; background: #fbd38b; color: #221839; font: 800 13px/1.2 ui-monospace, monospace; white-space: nowrap; box-shadow: 0 0 0 2px #fff0ba, 0 3px 12px #000b; z-index: 3; pointer-events: none; }
+    .county-active-name[hidden] { display: none; }
     #county-seal { font-variant-numeric: tabular-nums; }
     #county-place { font-weight: 740; font-size: 1.12rem; }
     #county-relation { color: #cdc1e8; margin-top: 3px; font-size: .78rem; }
@@ -1370,6 +1363,16 @@
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
       {
+        version: "v1.18",
+        date: "2026-12-22",
+        title: "极简区县显示 · 只在抽中处显名",
+        points: [
+          "去掉所有常驻区县名标签、中心原点与避让引线：地图平时只显示各区县的真实边界轮廓，不再铺满文字和圆点。",
+          "飞切抽取时仅高亮当前抽中的区县（金色多边形），并在该区县中心位置显示它的名字；定格后保留最终抽中县名，与出生证明一致。",
+          "回归：港澳台与大陆城市均无常驻标签/无原点、仅一处显名且位置对齐选中县、确定性、无 pageerror 全过。"
+        ]
+      },
+      {
         version: "v1.17",
         date: "2026-12-22",
         title: "港澳台真实边界 · 标签避让引线",
@@ -1627,85 +1630,6 @@ const mapRegions = [
     let eraFrame = 0;
     let skipEraMotion = null;
 
-    // 区县标签避让：测量实际像素，就近网格搜索无重叠落点，必要时引线连回多边形中心
-    function layoutCountyLabels() {
-      const field = document.getElementById("county-field");
-      const terrain = document.getElementById("county-terrain");
-      if (!field || !terrain || field.hidden) return;
-      const labels = [...field.querySelectorAll(".county-node")];
-      if (!labels.length) return;
-      field.querySelectorAll(".county-leader-svg").forEach(n => n.remove());
-      labels.forEach(n => n.classList.remove("leaded"));
-      // 密集区县：缩小标签，提升容器内可容纳数量
-      field.classList.toggle("dense", labels.length > 22);
-      void field.offsetWidth; // 回流，确保读到缩小后的尺寸
-      const W = field.clientWidth || 640;
-      const H = field.clientHeight || 480;
-      const vb = (terrain.getAttribute("viewBox") || "0 0 1 1").trim().split(/[\s,]+/).map(Number);
-      const bx = vb[0] || 0, by = vb[1] || 0, bw = vb[2] || 1, bh = vb[3] || 1;
-      const items = labels.map(n => ({
-        n,
-        ax: parseFloat(n.style.left) / 100 * W,
-        ay: parseFloat(n.style.top) / 100 * H,
-        px: parseFloat(n.style.left) / 100 * W,
-        py: parseFloat(n.style.top) / 100 * H,
-        w: n.offsetWidth || 40, h: n.offsetHeight || 14
-      }));
-      // 难放的（锚点更靠中心/更密集）先放，减少后续大范围推挤
-      items.sort((a, b) => a.ay - b.ay || a.ax - b.ax);
-      const PAD = 3;
-      const hit = (a, b) => Math.abs(a.px - b.px) < (a.w + b.w) / 2 + PAD &&
-                             Math.abs(a.py - b.py) < (a.h + b.h) / 2 + PAD;
-      const placed = [];
-      for (const it of items) {
-        // 步长贴合标签本体，让排列紧凑；候选按到锚点距离排序，近处优先
-        const stepX = Math.max(16, it.w + 4);
-        const stepY = Math.max(13, it.h + 3);
-        const cands = [];
-        const gxMax = Math.ceil(W / stepX) + 1, gyMax = Math.ceil(H / stepY) + 1;
-        for (let gx = -gxMax; gx <= gxMax; gx++) for (let gy = -gyMax; gy <= gyMax; gy++) {
-          const px = it.ax + gx * stepX, py = it.ay + gy * stepY;
-          if (px - it.w / 2 < 2 || px + it.w / 2 > W - 2 ||
-              py - it.h / 2 < 2 || py + it.h / 2 > H - 2) continue;
-          cands.push({ px, py, d: Math.hypot(gx * stepX, gy * stepY * 1.15) });
-        }
-        cands.sort((a, b) => a.d - b.d);
-        let best = null;
-        for (const c of cands) {
-          if (!placed.some(p => hit({ px: c.px, py: c.py, w: it.w, h: it.h }, p))) { best = c; break; }
-        }
-        if (!best) best = { px: it.ax, py: it.ay }; // 极端情况：原位，至少不比原来差
-        it.px = best.px; it.py = best.py;
-        placed.push(it);
-        it.n.style.left = (it.px / W * 100).toFixed(2) + "%";
-        it.n.style.top = (it.py / H * 100).toFixed(2) + "%";
-      }
-      // 为偏离锚点的标签画引线
-      const moved = items.filter(it => Math.hypot(it.px - it.ax, it.py - it.ay) > 6);
-      if (!moved.length) return;
-      const toSvgX = p => bx + (p / 100) * bw;
-      const toSvgY = p => by + (p / 100) * bh;
-      const NS = "http://www.w3.org/2000/svg";
-      const svg = document.createElementNS(NS, "g");
-      svg.setAttribute("class", "county-leader-svg");
-      terrain.appendChild(svg);
-      moved.forEach(it => {
-        it.n.classList.add("leaded");
-        const x1 = toSvgX(it.ax / W * 100), y1 = toSvgY(it.ay / H * 100);
-        const x2 = toSvgX(it.px / W * 100), y2 = toSvgY(it.py / H * 100);
-        const line = document.createElementNS(NS, "line");
-        line.setAttribute("class", "county-leader");
-        line.setAttribute("x1", x1.toFixed(2)); line.setAttribute("y1", y1.toFixed(2));
-        line.setAttribute("x2", x2.toFixed(2)); line.setAttribute("y2", y2.toFixed(2));
-        svg.appendChild(line);
-        const dot = document.createElementNS(NS, "circle");
-        dot.setAttribute("class", "county-leader-dot");
-        dot.setAttribute("cx", x1.toFixed(2)); dot.setAttribute("cy", y1.toFixed(2));
-        dot.setAttribute("r", "0.4");
-        svg.appendChild(dot);
-      });
-    }
-
     function renderBirthMap() {
       const selected = birthMapPoints.get(game.world.world_id);
       const [x, y] = mapXY(selected.lon, selected.lat);
@@ -1743,8 +1667,8 @@ const mapRegions = [
         const q = boundaryByName.get(d.n);
         return '<path class="county-region" data-county-index="' + i + '" d="' + (q ? q.d : "") + '"/>';
       }).join("") : "";
-      // 区县名标签：有边界时放在边界中心点，无边界时按点位微偏移铺开
-      const countyNodes = districts.map((d, i) => {
+      // 隐藏锚点：存每个区县中心位置，飞切高亮时把名字标签移过去（平时不显示任何名字）
+      const countyAnchors = districts.map((d, i) => {
         let left, top;
         if (hasBoundary) {
           const q = boundaryByName.get(d.n);
@@ -1756,7 +1680,7 @@ const mapRegions = [
           const pos = countyPercent(d, i, box);
           left = pos.left; top = pos.top;
         }
-        return '<div class="county-node" data-county-index="' + i + '" style="left:' + left.toFixed(2) + '%;top:' + top.toFixed(2) + '%">' + text(d.n) + '</div>';
+        return '<i class="county-anchor" data-cx="' + left.toFixed(2) + '" data-cy="' + top.toFixed(2) + '"></i>';
       }).join("");
       return '<section class="birth-atlas" aria-labelledby="view-title"><header class="atlas-header">' +
         '<div><p class="atlas-kicker">中国地图 · 市 → 区县连续抽取</p><h1 id="view-title" tabindex="-1">投胎坐标</h1></div>' +
@@ -1776,8 +1700,8 @@ const mapRegions = [
         '<rect x="' + box.x + '" y="' + box.y + '" width="' + box.w + '" height="' + box.h + '" fill="#1b1a33" stroke="#3a3768" stroke-width="1"/>' +
         '<rect x="' + box.x + '" y="' + box.y + '" width="' + box.w + '" height="' + box.h + '" fill="url(#inline-county-grid)"/>' +
         '<g id="county-regions">' + regionPaths + '</g>' +
-        '<g id="county-target" class="map-target" transform="translate(' + (box.x + box.w / 2) + ' ' + (box.y + box.h / 2) + ')"><circle r="2.5"/><circle r="1.2"/></g></svg>' +
-        '<div class="county-field" id="county-field">' + countyNodes + '</div></div>' +
+        '</svg>' +
+        '<div class="county-field" id="county-field">' + countyAnchors + '<div class="county-active-name" id="county-active-name" hidden></div></div></div>' +
         '<div class="atlas-zoom" id="atlas-zoom" aria-hidden="false"><button type="button" data-action="zoom-in" title="放大">＋</button>' +
         '<button type="button" data-action="zoom-reset" class="zoom-reset" title="复位">复位</button>' +
         '<button type="button" data-action="zoom-out" title="缩小">－</button></div>' +
@@ -2159,7 +2083,6 @@ const mapRegions = [
       const skipBtn = atlas.querySelector('[data-action="skip-birth-map"]');
       const inline = document.getElementById("inline-county");
       const zoomCtl = document.getElementById("atlas-zoom");
-      const countyTarget = document.getElementById("county-target");
       const [x, y] = mapXY(point.lon, point.lat);
       const destination = [x - 84, y - 72, 168, 144];
       const overview = [0, 0, mapWidth, mapHeight];
@@ -2181,7 +2104,8 @@ const mapRegions = [
       const placeWindow = placeEl && placeEl.parentElement;
       // 区县数据（与市同 seed 派生，确定性）
       const { districts, pick } = pickCounty(game.world);
-      const nodes = [...(document.querySelectorAll("#county-field .county-node") || [])];
+      const anchors = [...(document.querySelectorAll("#county-field .county-anchor") || [])];
+      const activeName = document.getElementById("county-active-name");
       const regions = [...(document.querySelectorAll("#county-regions .county-region") || [])];
       const pickIdx = pick ? districts.findIndex(d => d.n === pick.n && d.lat === pick.lat) : -1;
       const realIdx = pickIdx >= 0 ? pickIdx : 0;
@@ -2233,9 +2157,14 @@ const mapRegions = [
         placeEl.textContent = d.n;
         relationEl.textContent = (point ? point.place : game.world.world_name) + " · " + districts.length + " 个区县 · 每个落点带经纬度，供迁徙使用";
         if (placeWindow) { placeWindow.classList.remove("place-tick"); void placeWindow.offsetWidth; placeWindow.classList.add("place-tick"); }
-        nodes.forEach((n, k) => n.classList.toggle("selected", k === idx));
         regions.forEach((r, k) => r.classList.toggle("selected", k === idx));
-        if (countyTarget) countyTarget.setAttribute("transform", "translate(" + mapXY(d.lon, d.lat).join(" ") + ")");
+        const anchor = anchors[idx];
+        if (anchor && activeName) {
+          activeName.textContent = d.n;
+          activeName.style.left = anchor.dataset.cx + "%";
+          activeName.style.top = anchor.dataset.cy + "%";
+          activeName.hidden = false;
+        }
       }
 
       function finishCounty() {
@@ -2243,7 +2172,6 @@ const mapRegions = [
         countyDone = true;
         cancelAnimationFrame(countyFrame);
         countyFlash(realIdx);
-        nodes.forEach((n, k) => n.classList.toggle("selected", k === realIdx));
         regions.forEach((r, k) => r.classList.toggle("selected", k === realIdx));
         showContinue();
       }
@@ -2256,7 +2184,6 @@ const mapRegions = [
         atlas.dataset.locked = "true";
         atlas.dataset.zoom = "true";
         if (inline) inline.hidden = false;
-        layoutCountyLabels();
         if (zoomCtl) zoomCtl.hidden = true;
         if (placeWindow) placeWindow.classList.remove("place-tick");
         if (reduceMotion) { finishCounty(); return; }
