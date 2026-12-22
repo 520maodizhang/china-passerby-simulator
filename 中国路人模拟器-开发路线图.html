@@ -170,7 +170,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.27</b></span>
+      <span class="chip">当前版本 <b>v1.28</b></span>
       <span class="chip">更新于 <b>2026-12-21</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -447,6 +447,15 @@
           </ul>
         </div>
         <div class="card">
+          <div class="ms-top"><h3>事件文本变量化 · 高亮不再另起迁徙行</h3><span class="tag done">已完成</span><span class="tag milestone">M28</span></div>
+          <ul class="ms-list">
+            <li><b>带变量的事件文本</b>：14 条日常迁移事件与历史轨近地/远地迁徙改写成含 {from}/{to} 占位符的模板，运行时按历史地名填值；每条日志附 vars（出发地、目的地、所在地、年龄、历史年份），通用变量机制可供后续事件复用。</li>
+            <li><b>变量高亮</b>：占位符在履历与主事件卡中渲染为加粗青绿色（亮色 #2e6655 / 暗色 #9fe0c4），沿用原「迁徙 ·」行的颜色，正文与选择卡所见即所得。</li>
+            <li><b>去掉下方迁徙行</b>：删除事件格下单独的「迁徙 · 出发地 → 目的地」与副文本里的迁徙补句，地名只在正文变量里出现一次，不重复占版面。</li>
+            <li><b>回归</b>：14 条模板全覆盖、9 局跨年代 70 条迁移日志 116 处变量全部有值、确定性 + 存档回放逐条一致、v1.21–v1.27 旧测试与浏览器端到端（亮/暗色高亮）无 pageerror 全过。</li>
+          </ul>
+        </div>
+        <div class="card">
           <div class="ms-top"><h3>一年多播 · 出生各层独立成事件</h3><span class="tag done">已完成</span><span class="tag milestone">M27</span></div>
           <ul class="ms-list">
             <li><b>当年事件队列</b>：引擎不再「一年只播一条就推进年龄」，改为同一年按「历史先、日常后」逐条播多件独立事件，每段之间仍走逐段阅读（点「继续」一次最多推进一条），存档回放按动作序列确定性重放；履历年份表左列一年一行、右列并排显示当年全部事件。</li>
@@ -676,7 +685,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.27 · 开发路线图更新于 2026-12-22</div>
+  <div style="margin-top:6px">当前版本 v1.28 · 开发路线图更新于 2026-12-22</div>
 </footer>
 
 </body>
