@@ -822,6 +822,11 @@
       return timelineAge + (identity.entry_age ?? start) - start;
     }
     const weightOf = (item) => item.weight ?? 1;
+    const weights = (entries, label) => {
+      if (!entries.every((item) => Number.isFinite(weightOf(item)) && weightOf(item) > 0)) {
+        throw new Error(label + " 权重必须大于 0");
+      }
+    };
 
     function weightedPick(pool, random) {
       const eligible = pool.filter((item) => weightOf(item) > 0);
@@ -890,8 +895,6 @@
         }
         return ids;
       };
-      const weights = (entries, label) => assert(entries.every((item) =>
-        Number.isFinite(weightOf(item)) && weightOf(item) > 0), label + " 权重必须大于 0");
       assert(Array.isArray(worlds) && worlds.length > 0, "WORLDS 必须包含至少一个城市");
       unique(worlds, "world_id", "城市");
       weights(worlds, "城市");
@@ -1667,6 +1670,15 @@
     // 更新日志：新版本写在最前面，CHANGELOG[0] 即首页显示的当前版本。
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
+      {
+        version: "v1.25",
+        date: "2026-12-22",
+        title: "修复启动校验作用域错误",
+        points: [
+          "修复 v1.24 引入的启动崩溃：validateWorlds 调用 validateChoiceEvents，而后者引用了只在 validateWorlds 内部定义的局部函数 weights，导致打开页面即报「城市数据检查失败 weights is not defined」；现将 weights 提升为引擎顶层共享函数，两个校验器均可调用。",
+          "回归：13 个 JSON 数据块与 engine/interface 语法校验通过、启动页与投胎地图页无报错、v1.21–v1.24 全套回归与浏览器端到端 22 次多选无 pageerror 全过。"
+        ]
+      },
       {
         version: "v1.24",
         date: "2026-12-22",
