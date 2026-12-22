@@ -720,6 +720,12 @@
 
     const DEFAULT_WORLDS = JSON.parse(document.getElementById("worlds-data").textContent);
     const PLACE_NAME_DATA = JSON.parse(document.getElementById("place-name-data").textContent);
+    // 建城/设治年份表：所在地恰逢建置之年时，由历史轨播报这件地方大事（零骰子）
+    const CITY_FOUNDED_DATA = JSON.parse(document.getElementById("city-founded-data").textContent);
+    function foundedOfPlace(place) {
+      const short = String(place ?? "").replace(/(市|地区|自治州|盟|县|林区|特别行政区)$/u, "");
+      return CITY_FOUNDED_DATA[short] ?? null;
+    }
     // 出生事件：日常事件池的 0–6 岁分层权重池（学原版 lifeRestart 的 ages[age].event 结构）
     const BIRTH_EVENTS = JSON.parse(document.getElementById("birth-events-data").textContent);
     // 日常选择事件池：7–79 岁按年龄/年代/身份/出身筛选，全部为多选项事件
@@ -763,6 +769,7 @@
       "天灾": ["年景还没缓过来，粮价迟迟落不下去。", "灾后的田地荒着几垄，巷子里少见人影。"],
       "起义": ["四下里风声紧，乡邻说话都压低了声。", "村里添了些生面孔，入夜后门户关得早。"],
       "政变": ["朝局刚定，街巷里仍在传着新令。", "衙门前换了告示，看的人围了一圈。"],
+      "建置": ["城里新立了衙署，街巷正一处处修整。", "新设的市集渐渐热闹，四乡的人都往城里赶。"],
       "其他": ["这些日子街上议论不断，谁都惦记着往后的光景。"]
     });
     const HISTORY_IMPACT = Object.freeze({
@@ -1498,6 +1505,20 @@
               vars: { year: historyYearText(year) + "年", yearNum: year, eraId } });
           }
         }
+        // 所在地建城/设治：地方大事，恰逢其年且你正身在该城时由历史轨播报（确定性、零骰子）
+        const here = this.playerState?.location?.place;
+        const founded = here ? foundedOfPlace(here) : null;
+        if (founded && year === founded.y) {
+          const fkey = "cityfound:" + here + ":" + year;
+          if (!this.firedHistoryYears.has(fkey)) {
+            this.firedHistoryYears.add(fkey);
+            out.push({ title: "建置", type: "建置",
+              log: "{year}，{place}设治。", sub: founded.why,
+              stat_mod: {}, key: fkey,
+              vars: { year: historyYearText(year) + "年", yearNum: year, eraId,
+                place: placeNameAt(here, year + 1) } });
+          }
+        }
         return out.length ? out : null;
       }
 
@@ -1547,7 +1568,8 @@
           const echoText = echoLines ? echoLines[state.age % echoLines.length] : "";
           state.historyEcho = echoText ? { age: state.age, type: hm.type, text: echoText } : null;
           const moveVars = move ? { ...(move.from ? { from: move.from } : {}), to: move.to } : null;
-          this.record({ age: state.age, title: hm.title, log: logText, sub: echoText, statChanges: changes,
+          this.record({ age: state.age, title: hm.title, log: logText,
+            sub: hm.sub ? hm.sub + (echoText ? " " + echoText : "") : echoText, statChanges: changes,
             addedTags: [], kind: "history", move, vars: { ...(hm.vars ?? {}), ...(moveVars ?? {}) } });
           if (this.checkTerminal()) return;
         }
@@ -1787,6 +1809,16 @@
     // 更新日志：新版本写在最前面，CHANGELOG[0] 即首页显示的当前版本。
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
+      {
+        version: "v1.34",
+        date: "2026-12-22",
+        title: "建城/设治进历史轨 · 所在地逢建置之年即播报",
+        points: [
+          "上一版 74 城建置年份表只列在地点详情卡当静态资料，这一版把它真正接入历史轨道：当你正身处某座城、且那一年恰是此城建城/设治之年，历史轨就播报「{year}，{place}设治」，副文本给出建制依据（如「明永乐二年设天津卫并筑城，此前为直沽、海津镇」）。",
+          "与全国史事同源：确定性、零骰子、同年历史先日常后，年份与地名走变量高亮可点，存档回放逐条一致。",
+          "成陆约束、建置风味详情卡保持不变。"
+        ]
+      },
       {
         version: "v1.33",
         date: "2026-12-22",
