@@ -1240,6 +1240,7 @@
         this.lastHistoryEraId = null;  // 上一次播报的时代，用于跨朝代播报
         this.firedHistoryYears = new Set(); // 已触发的历史事件键（eraId:year），回放可复现
         this.historyEcho = null;           // 最近历史事件的余波，渗入日常副文本
+        this.yearQueue = null;             // 当年待播的人生轨事件队列（一年可多条独立事件）
       }
 
       setHistoryContext(ctx) {
@@ -1248,6 +1249,8 @@
         this.lastHistoryEraId = null;
         this.firedHistoryYears = new Set();
         this.historyEcho = null;
+        this.lastEchoAge = null;
+        this.yearQueue = null;
         const loc = this.playerState?.location;
         if (loc && Number.isFinite(ctx?.birthYear)) {
           const name = placeNameAt(loc.place, ctx.birthYear);
@@ -1302,6 +1305,7 @@
           triggeredEvents: [],
           historyLogs: []
         };
+        this.yearQueue = null;
         this.phase = "reveal";
         return true;
       }
@@ -1309,7 +1313,7 @@
       beginLife() {
         if (this.phase !== "reveal") return false;
         this.phase = "playing";
-        this.nextYear();
+        this.startYear();
         return true;
       }
 
@@ -1370,9 +1374,8 @@
           return;
         }
         if (this.checkTerminal()) return;
-        state.age++;
-        if (this.checkTerminal()) return;
-        this.deferPlayback(1500, () => this.nextYear());
+        // 同一年可播多条独立事件：本条结算后继续消费当年队列，队列空才推进年龄
+        this.deferPlayback(1200, () => this.drainYear());
       }
 
       deferPlayback(delay, advance) {
@@ -1500,7 +1503,6 @@
             state.historyEcho = echoText ? { age: state.age, type: hm.type, text: echoText } : null;
             this.record({ age: state.age, title: hm.title, log: hm.log, sub: echoText,
               statChanges: changes, addedTags: [], kind: "history" });
-            this.settleBirthInline(state.age);
             this.present(choiceEvent, "history-near");
             return true;
           }
@@ -1520,116 +1522,81 @@
         return false;
       }
 
-      // 出生事件：与 auto_events 同属人生轨的日常事件，按年龄分层权重抽取。
-      // 同层至多抽一条（原版 ages[age].event 分层），各层合并成一条日志，同年先历史后日常。
-      buildBirthMoment(age) {
+      // 规划某一年的人生轨事件：出生各层拆成独立事件，与当年主事件一起进队列。
+      // 同一年可并播多条独立日志（先历史、后日常）；每条有自己的标题、主副文本与属性变化。
+      planYear(age) {
         const state = this.playerState;
-        const pool = BIRTH_EVENTS.filter((event) =>
-          age >= event.age_range[0] && age <= event.age_range[1] && conditionsMet(event, state));
-        if (!pool.length) return null;
-        const tiers = [...new Set(pool.map((event) => event.tier))].sort((a, b) => a - b);
-        const picked = [];
+        const inRange = (event) => age >= event.age_range[0] && age <= event.age_range[1];
+        const steps = [];
+        // 出生事件：按 tier 分层，每层抽一条，各自独立成一条日志（不再合并成一条）
+        const birthPool = BIRTH_EVENTS.filter((event) =>
+          inRange(event) && !state.triggeredEvents.includes(event.id) && conditionsMet(event, state));
+        const tiers = [...new Set(birthPool.map((event) => event.tier))].sort((a, b) => a - b);
         for (const tier of tiers) {
-          const one = weightedPick(pool.filter((event) => event.tier === tier), this.random);
-          if (one) picked.push(one);
+          const one = weightedPick(birthPool.filter((event) => event.tier === tier), this.random);
+          if (one) steps.push({ event: one, source: "auto" });
         }
-        if (!picked.length) return null;
-        const mainParts = [], subParts = [], statMod = {}, addTags = [], triggerIds = [];
-        for (const event of picked) {
-          triggerIds.push(event.id);
-          mainParts.push(event.log);
-          if (event.sub) subParts.push(event.sub);
-          if (event.post_log) subParts.push(event.post_log);
-          for (const branch of event.branch ?? []) {
-            if (conditionsMet(branch.condition, state)) subParts.push(branch.post_log);
-          }
-          for (const [id, delta] of Object.entries(event.stat_mod ?? {})) statMod[id] = (statMod[id] ?? 0) + delta;
-          addTags.push(...(event.add_tags ?? []));
+        // 当年主事件：anchor / auto / flavor / decision，沿用原有优先级与随机流顺序
+        const anchor = this.world.events.find((event) => event.type === "anchor" &&
+          event.trigger_age === age && this.isEligible(event));
+        if (anchor) { steps.push({ event: anchor, source: "anchor" }); return steps; }
+        const auto = (this.world.auto_events ?? []).filter((event) => inRange(event) && conditionsMet(event, state) &&
+          !this.seenDaily.has(dailyLogKey(event.log)));
+        const flavor = FLAVOR_EVENTS.filter((event) => inRange(event) && conditionsMet(event, state) &&
+          !this.seenDaily.has(dailyLogKey(event.main + (event.sub ?? ""))));
+        const dailyMigrations = (this.geoCtx?.migration?.daily ?? []).filter((event) =>
+          event.type === "random" && inRange(event) && this.isEligible(event));
+        const choicePool = CHOICE_EVENTS.filter((event) => inRange(event) && this.isEligible(event));
+        const decisions = [
+          ...this.world.events.filter((event) =>
+            event.type === "random" && inRange(event) && this.isEligible(event)),
+          ...dailyMigrations,
+          ...choicePool
+        ];
+        if (auto.length && (!decisions.length || this.random() < .75)) {
+          steps.push({ event: weightedPick(auto, this.random), source: "auto" });
+        } else if (flavor.length && this.random() < .42) {
+          steps.push({ event: weightedPick(flavor, this.random), source: "auto" });
+        } else if (decisions.length) {
+          const picked = weightedPick(decisions, this.random);
+          steps.push({ event: picked, source: picked.type === "choice" ? "choice" : "special" });
         }
-        // 主文本只取核心一句，其余层的叙述归入副文本，避免一段堆太满
-        const main = mainParts[0] ?? "";
-        const sub = [...mainParts.slice(1), ...subParts].join("");
-        const merged = { id: "birth_age_" + age, title: picked[0].title ?? "降生", type: "auto",
-          main, sub, log: mainParts.join(""),
-          stat_mod: statMod, add_tags: [...new Set(addTags)], trigger_ids: triggerIds };
-        if (this.seenDaily.has(dailyLogKey(merged.main + merged.sub))) return null;
-        return merged;
+        return steps;
       }
 
-      birthMoment(age) {
-        return this.buildBirthMoment(age);
-      }
-
-      // 同年历史轨因近地历史事件暂停时，先把当年出生事件记入账本，不推进年龄。
-      settleBirthInline(age) {
-        const event = this.buildBirthMoment(age);
-        if (!event) return;
-        const state = this.playerState;
-        this.seenDaily.add(dailyLogKey(event.main + event.sub));
-        const changes = statChanges(state.stats, event.stat_mod);
-        const tags = [...new Set((event.add_tags ?? []).filter((tag) => !state.tags.includes(tag)))];
-        state.tags.push(...tags);
-        state.triggeredEvents.push(...(event.trigger_ids ?? [event.id]));
-        this.record({ age: state.age, title: event.title, main: event.main, sub: event.sub, log: event.main,
-          statChanges: changes, addedTags: tags, kind: "auto" });
-      }
-
-      nextYear() {
+      // 进入某一年：先结算历史轨（确定性、零骰子），再规划并开播本年人生轨队列。
+      startYear() {
         if (this.phase !== "playing" || this.currentEvent) return;
-        const state = this.playerState;
+        this.yearQueue = null;
         while (!this.checkTerminal()) {
-          const { age } = state;
-          // 历史轨（确定性、零骰子）：先结算到当年账本，但不跳过人生轨。
-          const hms = this.historyMoment(age);
+          const hms = this.historyMoment(this.playerState.age);
           if (hms) {
             const paused = this.settleHistory(hms);
             if (paused || this.currentEvent || this.phase !== "playing") return;
           }
           if (this.phase !== "playing") return;
-          // 出生事件：0–6 岁日常事件池（历史轨已先结算，保持同年先历史后日常）
-          const birth = this.birthMoment(age);
-          if (birth) {
-            this.settleAuto(birth);
+          this.yearQueue = this.planYear(this.playerState.age);
+          if (this.yearQueue.length) {
+            this.drainYear();
             return;
           }
-          // 人生轨（life 流随机演进）：与历史轨并行判定同一年。
-          const anchor = this.world.events.find((event) => event.type === "anchor" &&
-            event.trigger_age === age && this.isEligible(event));
-          if (anchor) {
-            this.dispatchEvent(anchor, "anchor");
-            return;
-          }
-          const inRange = (event) => age >= event.age_range[0] && age <= event.age_range[1];
-          const auto = (this.world.auto_events ?? []).filter((event) => inRange(event) && conditionsMet(event, state) &&
-            !this.seenDaily.has(dailyLogKey(event.log)));
-          // 平淡日子：纯描述、零属性变化，稀释「每年都在变属性」的密度。
-          const flavor = FLAVOR_EVENTS.filter((event) => inRange(event) && conditionsMet(event, state) &&
-            !this.seenDaily.has(dailyLogKey(event.main + (event.sub ?? ""))));
-          const dailyMigrations = (this.geoCtx?.migration?.daily ?? []).filter((event) =>
-            event.type === "random" && inRange(event) && this.isEligible(event));
-          const choicePool = CHOICE_EVENTS.filter((event) => inRange(event) && this.isEligible(event));
-          const decisions = [
-            ...this.world.events.filter((event) =>
-              event.type === "random" && inRange(event) && this.isEligible(event)),
-            ...dailyMigrations,
-            ...choicePool
-          ];
-          if (auto.length && (!decisions.length || this.random() < .75)) {
-            this.settleAuto(weightedPick(auto, this.random));
-            return;
-          }
-          // 有抉择时约四成年份只过平淡日子，属性变化与抉择由此变得稀疏
-          if (flavor.length && this.random() < .42) {
-            this.settleAuto(weightedPick(flavor, this.random));
-            return;
-          }
-          if (decisions.length) {
-            const picked = weightedPick(decisions, this.random);
-            this.dispatchEvent(picked, picked.type === "choice" ? "choice" : "special");
-            return;
-          }
-          state.age++;
+          // 本年完全无事件：直接跳过到下一岁，继续找历史或人生轨节点
+          this.playerState.age++;
         }
+      }
+
+      // 逐段消费本年队列；队列空才推进年龄并进入下一年。
+      drainYear() {
+        if (this.phase !== "playing" || this.currentEvent) return;
+        const step = this.yearQueue?.shift();
+        if (!step) {
+          this.playerState.age++;
+          if (this.checkTerminal()) return;
+          this.deferPlayback(900, () => this.startYear());
+          return;
+        }
+        if (step.source === "auto") this.settleAuto(step.event);
+        else this.dispatchEvent(step.event, step.source);
       }
 
       record(log) {
@@ -1637,9 +1604,13 @@
         let sub = log.sub ?? "";
         // 历史事件影响日常事件：近 2 年内的真实历史事件，把余波渗进日常副文本；历史轨自身不叠。
         const echo = this.playerState.historyEcho;
-        if (log.kind !== "history" && echo && (this.playerState.age - echo.age) <= 2) {
+        if (log.kind !== "history" && echo && (this.playerState.age - echo.age) <= 2 &&
+            this.lastEchoAge !== this.playerState.age) {
           const line = echo.text;
-          if (line && !sub.includes(line)) sub = sub ? sub + " " + line : line;
+          if (line && !sub.includes(line)) {
+            sub = sub ? sub + " " + line : line;
+            this.lastEchoAge = this.playerState.age;
+          }
         }
         this.playerState.historyLogs.push({ ...log, main, sub });
         this.lastLog = this.playerState.historyLogs[this.playerState.historyLogs.length - 1];
@@ -1667,8 +1638,8 @@
         } else if (!this.checkTerminal()) {
           const hub = this.eventById.get(outcome.force_next_event);
           const canVisitHub = hub && conditionsMet(hub, state) && this.visibleOptions(hub).length;
-          const advance = canVisitHub ? () => this.dispatchEvent(hub, "hub") : () => this.nextYear();
-          if (!canVisitHub) state.age++;
+          const advance = canVisitHub ? () => this.dispatchEvent(hub, "hub") :
+            (() => (this.yearQueue === null ? this.startYear() : this.drainYear()));
           if (this.checkTerminal()) return true;
           if (automatic || this.pace === "manual" || this.autoPaused) this.deferPlayback(2200, advance);
           else {
@@ -1723,7 +1694,7 @@
         const model = new LifeEngine([world], Math.random, () => {});
         model.rollBirth(world, Math.floor(sampleSeeds() * 0x100000000));
         model.beginLife();
-        for (let step = 0; model.phase === "playing" && step < 400; step++) {
+        for (let step = 0; model.phase === "playing" && step < 1200; step++) {
           if (model.pendingPlayback) model.stepPlayback();
           else {
             const options = model.visibleOptions();
@@ -1759,6 +1730,16 @@
     // 更新日志：新版本写在最前面，CHANGELOG[0] 即首页显示的当前版本。
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
+      {
+        version: "v1.27",
+        date: "2026-12-22",
+        title: "一年多播 · 出生各层独立成事件",
+        points: [
+          "引擎引入「当年事件队列」：不再一年只结算一条就推进年龄，同一年按「历史先、日常后」逐条播多件独立事件，每条之间仍走逐段阅读与确定性存档回放；履历年份表右列并排显示当年全部事件。",
+          "出生分层不再合并：0 岁性别、降生情景、体质，1 岁出身、照拂，2–5 岁儿时、6 岁入学，各层抽中的事件各自成一条独立日志（有自己的标题、主文本、副文本与属性变化），不再把别的事件塞进副文本。",
+          "副文本回归本分：只放同一件事的氛围补充与历史余波，且余波同年只叠一条日常，避免同岁多条重复啰嗦；不做月份（历史事件按年锚定，月份无史料支撑）。"
+        ]
+      },
       {
         version: "v1.26",
         date: "2026-12-22",
@@ -3307,8 +3288,9 @@ const mapRegions = [
       const batch = [];
       for (let index = logs.length - 1; index >= 0 && logs[index].kind === "auto"; index--) batch.push(logs[index]);
       if (!batch.length) return "";
+      const yearCount = new Set(batch.map((item) => item.age)).size;
       return '<details id="recent-years" class="card feed-wrap" ' + (open ? "open" : "") +
-        '><summary>刚经过 ' + batch.length + ' 年 · ' + ages(batch.at(-1).age, batch[0].age) +
+        '><summary>刚经过 ' + yearCount + ' 年 · ' + ages(batch.at(-1).age, batch[0].age) +
         '</summary><ol class="feed" id="recent-feed">' + yearTableHtml(batch) + '</ol></details>';
     }
 
