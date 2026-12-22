@@ -170,7 +170,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.22</b></span>
+      <span class="chip">当前版本 <b>v1.23</b></span>
       <span class="chip">更新于 <b>2026-12-21</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -413,6 +413,14 @@
             <li><b>回归</b>：24 组历史地名校验、6 局跨年代迁徙无「故地」无空出发地、389 城 12.4 万次 benchmark 均值 66.95 不变、浏览器端到端无 pageerror 全过。</li>
           </ul>
         </div>
+        <div class="card">
+          <div class="ms-top"><h3>出生事件 · 日常事件池</h3><span class="tag done">已完成</span><span class="tag milestone">M23</span></div>
+          <ul class="ms-list">
+            <li><b>并入日常事件池</b>：学原版 lifeRestart 的年龄分层权重池，出生不再只是出生证明上的静态信息。0 岁三层（性别 110:100:3、按年代的降生情景、体质），1 岁出身城乡与照拂，2–5 岁儿时琐事，6 岁按年代入学，共 37 条；同层至多抽一条、各层合并为当年日常日志，自动结算不打断节奏。</li>
+            <li><b>链式因果</b>：扩展条件判定支持 max_stat、require_tags_any、require_events、exclude_events，事件可带 post_log 与 branch 分支；父母添丁、幼时重病（家贫时追加「连饭桌上的菜也淡了」）、私塾／新式学堂／幼儿园等随出身与年代自然衔接。</li>
+            <li><b>双轨不变</b>：同年历史先、日常后；历史轨零骰子；0 岁近地历史暂停时也先补记当年出生事件，存档回放与确定性完全兼容。回归：37 条引用全合法、11 局跨年代分层与顺序、条件链与 branch、389 城 12.4 万次 benchmark 均值 65.67（含出生数值影响）、浏览器端到端无 pageerror 全过。</li>
+          </ul>
+        </div>
       </div>
 
     </div>
@@ -634,7 +642,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.22 · 开发路线图更新于 2026-12-22</div>
+  <div style="margin-top:6px">当前版本 v1.23 · 开发路线图更新于 2026-12-22</div>
 </footer>
 
 </body>
