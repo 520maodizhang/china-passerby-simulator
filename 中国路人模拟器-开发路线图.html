@@ -170,7 +170,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.30</b></span>
+      <span class="chip">当前版本 <b>v1.31</b></span>
       <span class="chip">更新于 <b>2026-12-21</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -447,6 +447,14 @@
           </ul>
         </div>
         <div class="card">
+          <div class="ms-top"><h3>修变量符号直出 · 开局「生于…」归位</h3><span class="tag done">已完成</span><span class="tag milestone">M31</span></div>
+          <ul class="ms-list">
+            <li><b>变量符号直出修复</b>：「上一次结果」与「最后一幕」改用富文本渲染，{year} 等占位符不再原样显示，按当时值填入并分类高亮、可点击查看详情。</li>
+            <li><b>开局历史播报归位</b>：startYear 将首次「生于…」时代播报单独停一屏，第一眼即「2005年，你生于奔忙期，其时胡锦涛」，点击继续后再播当年余事与出生日常，不再被「降生」覆盖。</li>
+            <li><b>回归</b>：v1.21–v1.30 全套引擎与浏览器测试无 pageerror 全过，确定性 + 存档回放一致；专项核验开局第一屏与 13 处「上一次结果」零残留变量符号。</li>
+          </ul>
+        </div>
+        <div class="card">
           <div class="ms-top"><h3>去掉下划线与轨道标签 · 刚经过区历史与命运同列</h3><span class="tag done">已完成</span><span class="tag milestone">M30</span></div>
           <ul class="ms-list">
             <li><b>变量链接去线</b>：去掉地点/时间/人物/朝代四类变量底部的虚线与 hover 实线，只保留分色加粗与可点击详情，亮/暗主题一致。</li>
@@ -703,7 +711,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.30 · 开发路线图更新于 2026-12-22</div>
+  <div style="margin-top:6px">当前版本 v1.31 · 开发路线图更新于 2026-12-22</div>
 </footer>
 
 </body>
