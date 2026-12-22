@@ -170,7 +170,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.28</b></span>
+      <span class="chip">当前版本 <b>v1.29</b></span>
       <span class="chip">更新于 <b>2026-12-21</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -447,6 +447,15 @@
           </ul>
         </div>
         <div class="card">
+          <div class="ms-top"><h3>能变量化就变量化 · 分类高亮与点击详情卡</h3><span class="tag done">已完成</span><span class="tag milestone">M29</span></div>
+          <ul class="ms-list">
+            <li><b>变量扩面</b>：历史轨播报（{year}/{era}/{ruler}）、当年史事（{year}）、近地地点（{place}）、出生所在地（{place}）与迁移（{from}/{to}）全部变量化；日志补齐年龄、历史年份、朝代、君主、所在地，确定性存档回放逐条一致。</li>
+            <li><b>自动实体标注</b>：文本中出现的 389 城今名、93 座历史名城历代别名、四位年份、君主与朝代自动识别为可点击变量，史料与日常事件一并覆盖，不靠逐条手改。</li>
+            <li><b>分类高亮与点击展示</b>：地点青绿、时间赭橙、人物紫、朝代靛蓝，虚线下划线超链接样式，点击/回车弹出详情卡——地点见当时称谓、方位、风物、历代称谓与此地史上，时间见所处时期、当政、当年史事与当时年龄，人物见在位，朝代见起止与风貌；顶栏「身在」与「一生足迹」同样可点。</li>
+            <li><b>回归</b>：9 局跨年代 247 处变量全部有值、确定性 + 存档回放一致、v1.21–v1.28 旧测试与浏览器端到端（四类亮/暗配色、四类详情卡、史料地名自动标注）无 pageerror 全过。</li>
+          </ul>
+        </div>
+        <div class="card">
           <div class="ms-top"><h3>事件文本变量化 · 高亮不再另起迁徙行</h3><span class="tag done">已完成</span><span class="tag milestone">M28</span></div>
           <ul class="ms-list">
             <li><b>带变量的事件文本</b>：14 条日常迁移事件与历史轨近地/远地迁徙改写成含 {from}/{to} 占位符的模板，运行时按历史地名填值；每条日志附 vars（出发地、目的地、所在地、年龄、历史年份），通用变量机制可供后续事件复用。</li>
@@ -685,7 +694,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.28 · 开发路线图更新于 2026-12-22</div>
+  <div style="margin-top:6px">当前版本 v1.29 · 开发路线图更新于 2026-12-22</div>
 </footer>
 
 </body>
