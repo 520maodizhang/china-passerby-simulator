@@ -165,9 +165,7 @@
     .feed .year-event.fate-log { background: #f7f1ff; border-left-color: #7455b6; border-radius: 5px; }
     .feed .year-event.history-log { background: #fdf6ec; border-left-color: #b3761f; border-radius: 5px; }
     .feed .year-event.fresh-log { animation: trace-log 1.1s ease-out; }
-    .var-link { cursor: pointer; font-weight: 700; text-decoration: underline dotted;
-      text-underline-offset: 2px; text-decoration-thickness: 1px; }
-    .var-link:hover { text-decoration-style: solid; }
+    .var-link { cursor: pointer; font-weight: 700; }
     .var-link[data-vtype="place"] { color: #2e6655; }
     .var-link[data-vtype="time"] { color: #a35b17; }
     .var-link[data-vtype="person"] { color: #6b46a8; }
@@ -1773,6 +1771,16 @@
     // 更新日志：新版本写在最前面，CHANGELOG[0] 即首页显示的当前版本。
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
+      {
+        version: "v1.30",
+        date: "2026-12-22",
+        title: "去掉下划线与轨道标签 · 刚经过区历史与命运同列",
+        points: [
+          "变量链接去掉底部虚线与 hover 实线：地点、时间、人物、朝代四类只保留分色加粗与可点击详情，亮/暗主题一致，阅读更干净。",
+          "主卡不再按轨道标注「命运事件」「历史此刻」：一律以中性的「经过的一年 · X岁」呈现，读起来是连续人生叙述，看不出事件属于哪条轨。",
+          "「刚经过 N 年」沿用末尾自动推进段的年数，但把这个范围里的历史事件一并纳入，与命运事件按历史先、日常后同列；等待读卡时同样显示该区，同年历史与命运都看得到。"
+        ]
+      },
       {
         version: "v1.29",
         date: "2026-12-22",
@@ -3552,10 +3560,14 @@ const mapRegions = [
     }
 
     function recentYears(logs, open = false) {
-      const batch = [];
-      for (let index = logs.length - 1; index >= 0 && logs[index].kind === "auto"; index--) batch.push(logs[index]);
-      if (!batch.length) return "";
-      const yearCount = new Set(batch.map((item) => item.age)).size;
+      if (!logs.length) return "";
+      // 沿用「末尾连续自动推进段」定出刚经过的年数，再把这些年里的历史事件一并纳入：
+      // 历史与命运都要显示，不让人看出轨道分类。
+      const tail = [];
+      for (let index = logs.length - 1; index >= 0 && logs[index].kind === "auto"; index--) tail.push(logs[index]);
+      const ageSet = new Set((tail.length ? tail : [logs.at(-1)]).map((item) => item.age));
+      const batch = logs.filter((item) => ageSet.has(item.age));
+      const yearCount = ageSet.size;
       return '<details id="recent-years" class="card feed-wrap" ' + (open ? "open" : "") +
         '><summary>刚经过 ' + yearCount + ' 年 · ' + ages(batch.at(-1).age, batch[0].age) +
         '</summary><ol class="feed" id="recent-feed">' + yearTableHtml(batch) + '</ol></details>';
@@ -3575,8 +3587,8 @@ const mapRegions = [
       const options = game.visibleOptions().map((option, i) =>
           '<button type="button" data-action="choose" data-choice="' + i + '" class="choice rounded-xl">' +
           richText(optionLabel(option), sceneVars) + '</button>').join("");
-      const kicker = latest?.kind === "auto" ? "经过的一年" :
-        latest?.kind === "fate" ? "命运事件" : latest?.kind === "history" ? "历史此刻" : "刚才发生";
+      // 不标注轨道/事件类型：历史与命运一律以中性时间词呈现，让人读不出这是什么事件
+      const kicker = "经过的一年";
       const waitingCard = latest ?
         '<section class="card event-card rounded-2xl shadow-sm" aria-labelledby="view-title"><div class="event-head">' +
         '<p class="event-kicker">' + kicker + ' · ' + ages(latest.age, latest.throughAge) + '</p>' +
@@ -3609,7 +3621,7 @@ const mapRegions = [
         ' · 上一次结果</p><p>' + text(latest.main ?? latest.log) + '</p>' +
         (latest.sub ? '<p class="event-sub">' + text(latest.sub) + '</p>' : '') + '</aside>' : '') +
         scene +
-        (source === "auto" ? "" : recentYears(state.historyLogs, recentOpen)) + renderHistory(state, historyOpen) +
+        recentYears(state.historyLogs, recentOpen) + renderHistory(state, historyOpen) +
         playback(source) + '</div>';
     }
 
