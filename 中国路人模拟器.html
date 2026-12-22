@@ -1476,7 +1476,7 @@
           const logText = firstMoment
             ? "{year}，你生于{era}" + tail + "。"
             : "{year}，是为{era}" + tail + "。";
-          out.push({ title: titleText, log: logText, stat_mod: {},
+          out.push({ title: titleText, log: logText, stat_mod: {}, opening: firstMoment,
             vars: { year: historyYearText(year) + "年", yearNum: year, era: era.name, eraId, ruler: who } });
         }
         // 该年确有其事：与「进入时代」同年也可并存，不再被播报吞掉
@@ -1601,6 +1601,20 @@
         while (!this.checkTerminal()) {
           const hms = this.historyMoment(this.playerState.age);
           if (hms) {
+            // 开局「生于…」先单独停一屏，确保第一眼就播报，不被随后「降生」覆盖；
+            // 其余同年纪事与日常队列在点击继续后照常结算。
+            const opening = hms.filter((hm) => hm.opening);
+            const rest = hms.filter((hm) => !hm.opening);
+            if (opening.length) {
+              this.settleHistory(opening);
+              if (this.phase !== "playing") return;
+              if (rest.length) {
+                const paused = this.settleHistory(rest);
+                if (paused || this.currentEvent || this.phase !== "playing") return;
+              }
+              this.deferPlayback(900, () => this.startYear());
+              return;
+            }
             const paused = this.settleHistory(hms);
             if (paused || this.currentEvent || this.phase !== "playing") return;
           }
@@ -1771,6 +1785,15 @@
     // 更新日志：新版本写在最前面，CHANGELOG[0] 即首页显示的当前版本。
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
+      {
+        version: "v1.31",
+        date: "2026-12-22",
+        title: "修变量符号直出 · 开局「生于…」历史播报归位",
+        points: [
+          "「上一次结果」与「最后一幕」改用富文本渲染：原先走纯文本导致 {year} 等占位符原样显示，现在年份、地名、朝代、君主与人物都按当时值填入并分类高亮、可点击查看详情。",
+          "开局「生于…」历史播报不再被「降生」覆盖：startYear 把首次时代播报单独停一屏，第一眼即「2005年，你生于奔忙期，其时胡锦涛」，点击继续后再播当年余事与出生日常；同年历史先、日常后与确定性回放不变。"
+        ]
+      },
       {
         version: "v1.30",
         date: "2026-12-22",
@@ -3618,8 +3641,8 @@ const mapRegions = [
         '</div></details></header>' +
         '<div class="inset page stack gameplay">' +
         (!waiting && latest && latest.kind !== "auto" ? '<aside class="latest"><p class="small">' + ageYear(latest.age, latest.throughAge) +
-        ' · 上一次结果</p><p>' + text(latest.main ?? latest.log) + '</p>' +
-        (latest.sub ? '<p class="event-sub">' + text(latest.sub) + '</p>' : '') + '</aside>' : '') +
+        ' · 上一次结果</p><p>' + richText(latest.main ?? latest.log, latest.vars) + '</p>' +
+        (latest.sub ? '<p class="event-sub">' + richText(latest.sub, latest.vars) + '</p>' : '') + '</aside>' : '') +
         scene +
         recentYears(state.historyLogs, recentOpen) + renderHistory(state, historyOpen) +
         playback(source) + '</div>';
@@ -3649,8 +3672,8 @@ const mapRegions = [
       return brandbar() + '<section class="inset page stack" aria-labelledby="view-title">' +
         '<article class="card stack fate-ending"><p class="eyebrow">命运终结 · 最后一幕 · ' + ages(ageAtEvent) + '</p>' +
         '<h1 id="view-title" class="heading" tabindex="-1">' + text(title.replace(/^【[^】]+】\s*/, "")) + '</h1>' +
-        (last?.choice ? '<p class="small muted">你的选择 · ' + text(last.choice) + '</p>' : '') +
-        '<p class="event-desc">' + text(result) + '</p>' +
+        (last?.choice ? '<p class="small muted">你的选择 · ' + richText(last.choice, last.vars) + '</p>' : '') +
+        '<p class="event-desc">' + richText(result, last?.vars) + '</p>' +
         (changes ? '<p class="small muted">' + text(changes) + '</p>' : '') +
         (ageAtEvent < age ? '<p class="small muted">这段人生走到了 ' + ages(age) + '。</p>' : '') +
         '</article>' + button("reveal-ending", "查看人生结算卡", true) + '</section>';
