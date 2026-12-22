@@ -170,7 +170,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.26</b></span>
+      <span class="chip">当前版本 <b>v1.27</b></span>
       <span class="chip">更新于 <b>2026-12-21</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -446,6 +446,15 @@
             <li><b>回归</b>：时代池全覆盖与穿越词检查、6 局跨年代主副文本/平淡/余波/确定性、389 城 12.4 万次 benchmark、v1.21–v1.25 旧测试与浏览器端到端无 pageerror 全过。</li>
           </ul>
         </div>
+        <div class="card">
+          <div class="ms-top"><h3>一年多播 · 出生各层独立成事件</h3><span class="tag done">已完成</span><span class="tag milestone">M27</span></div>
+          <ul class="ms-list">
+            <li><b>当年事件队列</b>：引擎不再「一年只播一条就推进年龄」，改为同一年按「历史先、日常后」逐条播多件独立事件，每段之间仍走逐段阅读（点「继续」一次最多推进一条），存档回放按动作序列确定性重放；履历年份表左列一年一行、右列并排显示当年全部事件。</li>
+            <li><b>出生分层不再合并</b>：0 岁性别、降生情景、体质，1 岁出身、照拂，2–5 岁儿时、6 岁入学，各层抽中的事件各自成一条独立日志（自己的标题、主文本、副文本与属性变化），不再把别的事件塞进副文本；主副文本回归「同一件事的补充 + 历史余波」，余波同年只叠一条。</li>
+            <li><b>不做月份</b>：历史事件按年锚定，月份无史料支撑，且会把一局拉长十几倍；用「一年内多条独立事件」解决密度与情绪节奏。</li>
+            <li><b>回归</b>：9 局跨年代同年多条与同年历史先于日常、出生各层独立、确定性 + 存档回放逐条一致、389 城 12.4 万次 benchmark、v1.21–v1.26 旧测试与浏览器端到端无 pageerror 全过。</li>
+          </ul>
+        </div>
       </div>
 
     </div>
@@ -667,7 +676,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.26 · 开发路线图更新于 2026-12-22</div>
+  <div style="margin-top:6px">当前版本 v1.27 · 开发路线图更新于 2026-12-22</div>
 </footer>
 
 </body>
