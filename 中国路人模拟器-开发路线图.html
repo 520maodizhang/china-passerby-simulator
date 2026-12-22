@@ -170,7 +170,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.31</b></span>
+      <span class="chip">当前版本 <b>v1.32</b></span>
       <span class="chip">更新于 <b>2026-12-21</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -447,6 +447,15 @@
           </ul>
         </div>
         <div class="card">
+          <div class="ms-top"><h3>城市建置年代约束 · 不存在的时代不抽该城</h3><span class="tag done">已完成</span><span class="tag milestone">M32</span></div>
+          <ul class="ms-list">
+            <li><b>建置年份表</b>：新增 74 座晚起新城的建城/设治年份（天津 1404 设卫筑城、珠海/深圳 1979 设市、大庆 1959 油田、三沙 2012 设市、兵团新建城市等），每条附建制依据；古城不设限。</li>
+            <li><b>年代抽取收紧</b>：先抽城市、后推年代时，年代只在该城已存在的时代与年份里产生，抽中天津不会再投到唐宋，抽中珠海不会再投到明清；双滚轮也只滚该城真实经历的时代。</li>
+            <li><b>建置可查</b>：点击地点变量详情新增「建置年代」一行，说明此城何时建城/设治，与当时称谓、经纬度、风物、历代称谓并列。</li>
+            <li><b>回归</b>：74 城 × 40 次共 2960 次年代抽取零违例，古城不误限，v1.21–v1.31 全套引擎与浏览器测试无 pageerror 全过。</li>
+          </ul>
+        </div>
+        <div class="card">
           <div class="ms-top"><h3>修变量符号直出 · 开局「生于…」归位</h3><span class="tag done">已完成</span><span class="tag milestone">M31</span></div>
           <ul class="ms-list">
             <li><b>变量符号直出修复</b>：「上一次结果」与「最后一幕」改用富文本渲染，{year} 等占位符不再原样显示，按当时值填入并分类高亮、可点击查看详情。</li>
@@ -711,7 +720,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.31 · 开发路线图更新于 2026-12-22</div>
+  <div style="margin-top:6px">当前版本 v1.32 · 开发路线图更新于 2026-12-22</div>
 </footer>
 
 </body>
