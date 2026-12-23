@@ -900,6 +900,44 @@
       if (!state.visited.includes(to)) state.visited.push(to);
       return { from, to, why: rule.why ?? "" };
     }
+    // 幼年尚不能自主迁徙：去留由父母定夺，概率只由出身、家底与已走过的路决定（路径依赖，不暴露机制词）
+    const MIGRATION_SELF_AGE = 12;
+    const MOBILE_LEAD_TAGS = ["traveled", "nomad", "migrant", "hunter"];
+    const MOBILE_TRADE_TAGS = ["shang", "self_employed", "gong", "healer"];
+    const MOBILE_DUTY_TAGS = ["soldier", "official", "cadre"];
+    const ROOTED_LAND_TAGS = ["peasant", "nong", "landlord", "tenant", "hukou_rural"];
+    const ROOTED_HOUSE_TAGS = ["danwei", "gui", "elite", "heir", "elder", "clergy"];
+    function parentMoveChance(state, anchor) {
+      const tags = state.tags ?? [];
+      const has = (arr) => arr.some((t) => tags.includes(t));
+      const mobileLead = has(MOBILE_LEAD_TAGS);
+      const mobileTrade = has(MOBILE_TRADE_TAGS);
+      const mobileDuty = has(MOBILE_DUTY_TAGS);
+      const rootedLand = has(ROOTED_LAND_TAGS);
+      const rootedHouse = has(ROOTED_HOUSE_TAGS);
+      let chance = 0.42;
+      // 出身：父辈本就走南闯北 / 经商走货 / 听调令当差，更易举家迁走
+      if (mobileLead) chance += 0.20;
+      else if (mobileTrade) chance += 0.12;
+      else if (mobileDuty) chance += 0.10;
+      // 出身：有田产、户籍或门第牵绊，更安土重迁
+      if (rootedLand) chance -= 0.16;
+      if (rootedHouse) chance -= 0.10;
+      const why = anchor?.why ?? "";
+      const flight = /避|乱|兵|洪水|疫|流|败|祸|难|逃/.test(why);
+      const trade = /商|工|贾|贩|南下|下海|打工|贸/.test(why);
+      const duty = /戍|任|迁|徙|屯|役|征/.test(why);
+      // 事件性质：逃难举家走；闯商机看家里有无门路；赴任戍边看是否本在兵籍公职
+      if (flight) chance += 0.16;
+      if (trade) chance += (mobileLead || mobileTrade) ? 0.10 : -0.10;
+      if (duty) chance += mobileDuty ? 0.10 : -0.05;
+      const wealth = state.stats?.wealth ?? 5;
+      if (wealth >= 7) chance += 0.06;
+      else if (wealth <= 2) chance -= 0.06;
+      // 已经离过乡的人家，再挪一次没那么难
+      if ((state.visited?.length ?? 0) > 1) chance += 0.08;
+      return Math.min(0.90, Math.max(0.08, chance));
+    }
     const WORLD_STORAGE_KEY = "life-npc.world-manager.v1";
     const AUTHOR_MODE = false;
     const DEFAULT_ENDINGS = [
@@ -1791,10 +1829,39 @@
           const changes = statChanges(state.stats, hm.stat_mod);
           this.checkWillBreak(before, state.stats);
           const mig = hm.mig;
-          // 近地历史事件：给玩家选择（亲历其事），历史轨零骰子
+          // 近地历史事件：历史事件照常播报，去留再按年龄分流
           const year = (this.historyCtx?.birthYear ?? 2024) + state.age;
           if (mig && mig.near) {
             const anchor = mig.anchor;
+            const echoLines = hm.type ? (HISTORY_ECHO[hm.type] ?? HISTORY_ECHO["其他"]) : null;
+            const echoText = echoLines ? echoLines[state.age % echoLines.length] : "";
+            state.historyEcho = echoText ? { age: state.age, type: hm.type, text: echoText } : null;
+            this.record({ age: state.age, title: hm.title, log: hm.log, sub: echoText,
+              statChanges: changes, addedTags: [], kind: "history", vars: hm.vars });
+            // 尚不能自己做主的年纪：去留由父母定夺，按出身与家底掷一次，播成普通事件
+            if (state.age < MIGRATION_SELF_AGE) {
+              const target = migrateTarget(anchor.to, state, this.geoCtx, null, hm.key);
+              const go = !!target && this.random() < parentMoveChance(state, anchor);
+              const fromName = state.location ? placeNameAt(state.location.place, year) : null;
+              const anchorName = placeNameAt(anchor.place, year);
+              const child = state.age === 0 ? "还在襁褓里的你"
+                : state.age < 3 ? "还走不稳的你" : "年幼的你";
+              const move = go ? applyMigration(state,
+                { mode: "city", place: target.place, why: anchor.why },
+                this.geoCtx, this.random, hm.key, year) : null;
+              const main = go
+                ? "去留全由父母定夺。他们收拾了家当，带着" + child + "从{from}迁往{to}。"
+                : "去留全由父母定夺。他们掂量了家底与门路，带着" + child + "留在{place}，没随这波人走。";
+              const sub = go
+                ? "路远，你只记得被抱在怀里一路颠簸，换了落脚的地方。"
+                : "日子照旧，只是往后闲谈里多了几句关于远方的议论。";
+              this.record({ age: state.age, title: anchor.why, main, sub, log: main,
+                statChanges: {}, addedTags: [], kind: "auto", move,
+                vars: go ? { from: move?.from ?? fromName, to: move?.to } : { place: fromName ?? anchorName } });
+              if (this.checkTerminal()) return true;
+              continue;
+            }
+            // 能自己做主之后，才把「随人流 / 留在原地」交到玩家手里
             const target = migrateTarget(anchor.to, state, this.geoCtx, null, hm.key);
             const toName = target ? placeNameAt(target.place, year) : "他乡";
             const fixedMove = target ? { mode: "city", place: target.place, why: anchor.why } : { mode: "stay" };
@@ -1813,10 +1880,6 @@
                     move: { mode: "stay" }, stat_mod: {} }] }
               ]
             };
-            const echoText = hm.type ? (HISTORY_ECHO[hm.type] ?? HISTORY_ECHO["其他"])[state.age % (HISTORY_ECHO[hm.type] ?? HISTORY_ECHO["其他"]).length] : "";
-            state.historyEcho = echoText ? { age: state.age, type: hm.type, text: echoText } : null;
-            this.record({ age: state.age, title: hm.title, log: hm.log, sub: echoText,
-              statChanges: changes, addedTags: [], kind: "history", vars: hm.vars });
             this.present(choiceEvent, "history-near");
             return true;
           }
@@ -1865,7 +1928,7 @@
           !this.seenDaily.has(dailyLogKey((event.main ?? event.log) + (event.sub ?? ""))));
         auto.push(...statusAuto);
         const dailyMigrations = (this.geoCtx?.migration?.daily ?? []).filter((event) =>
-          event.type === "random" && inRange(event) && this.isEligible(event));
+          event.type === "random" && state.age >= MIGRATION_SELF_AGE && inRange(event) && this.isEligible(event));
         const choicePool = CHOICE_EVENTS.filter((event) => inRange(event) && this.isEligible(event));
         const statusChoice = STATUS_EVENTS.filter((event) => event.type === "choice" &&
           inRange(event) && this.isEligible(event));
@@ -2092,13 +2155,23 @@
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
       {
-        version: "v1.42",
+        version: "v1.43",
         date: "2026-12-23",
-        title: "命硬因果归位 · 逢凶化吉与门槛绕开 · 心志归零兜底",
+        title: "幼年不自主迁徙 · 父母定去留 · 概率与出身挂钩的路径依赖",
         points: [
-          "纠正「命硬」的因果方向：擦肩而过不再授予命硬状态，命硬只来自出身词条，是先天自带的「因」；校验器新增铁律，禁止任何后天事件授予 lucky。",
-          "新增「一场擦身而过的祸事」与「大难不死」：命硬者可硬闯险境、绕开重创恶果，并专属触发大难不死；非命硬者只能靠运气分支躲过，纯运气的「擦肩而过」照旧保留。",
-          "心志归零兜底：命硬者 85% 落「萎靡不振」、15%「疯了」；其余仍严格 60%／40%。标签详情卡的来源／门槛／绕开关联同步更新。"
+          "修复 0 岁就能自主选择「随人流迁往／留在原地」的 bug：未满 12 岁的近地历史事件不再弹出选择，改为普通随机事件由父母定去留，按襁褓／走不稳／年幼分措辞，日志只写白描、不暴露机制词。",
+          "去留概率由出身与家底决定、带路径依赖：走南闯北／经商／兵籍公职之家更易举家迁走，务农／有田产户籍门第之家更安土重迁；逃难、闯商、赴任的事件性质与家资、已离乡经历共同修饰。同种子可复现。",
+          "日常迁移事件同样过了能自主的年纪才进选择池；12 岁起保留「随人流／留在原地」的玩家选择。"
+        ]
+      },
+      {
+        version: "v1.43",
+        date: "2026-12-23",
+        title: "一万年前农业革命分界 · 远古与新石器风味 · 疾病与死亡系统",
+        points: [
+          "以约一万年前农业产生为界分开 paleo 与 neolithic，清掉史前出戏内容（分家薄田、县城、天花、私塾、集市、街坊、邻府车船等），条件判定新增 era_ids／exclude_era 兼容。",
+          "新增 16 条史前专属出身词条与 44／41 条按年龄层白描风味，以及史前专属降生、体质、儿时与围猎·迁徙·巫者·开荒·烧窑等选择事件。",
+          "新增第 21 个数据块 mortality-data（28 年代风险曲线、13 条年代化疾病、18 条白描死因），体魄为因、疾病与死亡为果，体魄归零必死；6 类疾病标签接入详情卡与寻医调养了结出口。"
         ]
       },
       {
