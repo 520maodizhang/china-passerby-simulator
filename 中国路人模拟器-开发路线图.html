@@ -117,6 +117,7 @@
   .phase-label.p1{background:linear-gradient(150deg,#4c37ad,#6a54cf)}
   .phase-label.p2{background:linear-gradient(150deg,#22764e,#3a9b6e)}
   .phase-label.p3{background:linear-gradient(150deg,#8a6320,#c79436)}
+  .phase-label.p4{background:linear-gradient(150deg,#5b2a86,#a24fb8)}
   .phase-label .big{font-size:1.5rem;font-weight:800;line-height:1}
   .phase-label .t{font-size:.8rem;opacity:.9;margin-top:6px}
   .plan-list{display:grid;gap:12px}
@@ -235,7 +236,7 @@
     </div>
     <div class="toc-grid">
       <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M62 全部里程碑，按时间正序</span></span></a>
-      <a class="toc-item" href="#todo"><span class="toc-no">02</span><span><span class="toc-t">未来开发计划</span><span class="toc-d">P0 核心缺口 / P1 体验深化 / P2 系统完善 / P3 待立项体系</span></span></a>
+      <a class="toc-item" href="#todo"><span class="toc-no">02</span><span><span class="toc-t">未来开发计划</span><span class="toc-d">纲 因果串联 / P0 核心缺口 / P1 体验深化 / P2 系统完善 / P3 待立项体系</span></span></a>
       <a class="toc-item" href="#trait-mech"><span class="toc-no">03</span><span><span class="toc-t">初始词条 · 现在怎么跑的</span><span class="toc-d">从抽取、词条池到展示的完整链路</span></span></a>
       <a class="toc-item" href="#identity-research"><span class="toc-no">04</span><span><span class="toc-t">中国人身份谱系 · 考据</span><span class="toc-d">四民、门阀、良贱、户籍与参考文献</span></span></a>
       <a class="toc-item" href="#history-track"><span class="toc-no">05</span><span><span class="toc-t">历史事件系统 · 三层轨道</span><span class="toc-d">时代轨、历史事件与个人事件的分工</span></span></a>
@@ -918,7 +919,17 @@
     </div>
 
     <div class="phase">
-      <div class="phase-label p3"><div class="big">P3</div><div class="t">待立项体系</div></div>
+      <div class="phase-label p4"><div class="big">纲</div><div class="t">因果串联 · 道生一，一生二，二生三，三生万物</div></div>
+      <div class="plan-list">
+        <div class="plan"><h4>道 · 因果为骨，不掷无因之骰 <span class="pill">总纲</span></h4><p>「历史是骨骼，不是骰子」落到统一因果语法：<b>条件 → 状态 → 后果</b>。一切事件继续走 <code>conditionsMet</code> 分层、<code>weightedPick</code> 加权与独立哈希派生，历史轨零骰子、确定性逐条播报；本模块不新增独立随机源，只把现有点状事件组织成可回溯的因果网，杜绝「只按年份窗口掷骰子」。</p></div>
+        <div class="plan"><h4>一生二 · 状态词条的真实作用 <span class="pill">机制</span></h4><p>现有 28 种状态词条已参与 <code>effectOf</code>／<code>riskModifier</code>／<code>learningBias</code>／<code>conditionsMet</code>，但出口分散、部分仍偏装饰。拟立 <code>tag-effects</code> 总表，为每条状态词条写明它真实改变什么——资格闸门、事件权重、病死／意外风险、文本分叉或解锁后续，并让「命硬」「体弱」「疯了」「守制」「家学渊源」等各有可查的机制闭环；校验器焊死「无死标签」铁律：凡挂在任何事件上的词条必须有真实消费出口，否则报错。</p></div>
+        <div class="plan"><h4>二生三 · 回响：一次选择，多年后兑现 <span class="pill">延迟后果</span></h4><p>当前选择当场结算 <code>stat_mod</code>／<code>add_tags</code>，「回响」再把后果沿时间铺开：新增 <code>echo-data</code> 与延迟兑现队列，由独立哈希派生触发年份，让「幼时读过书」在多年后回响为「应科举／做先生」，「父丧」回响为「丁忧去任→家计承压」，「随父宦游」回响为「荫补起复」。与现有 <code>historyEcho</code>（近 2 年历史事件渗进日常副文本的文本余波）严格区分：那是文本层短回响，这是机制层多年回响，不耗主随机流、不改历史轨。</p></div>
+        <div class="plan"><h4>三生万物 · 事件联系网与 P3 诸账本 <span class="pill">串联</span></h4><p>在事件间声明「前提／解锁／互斥／加权／串联」五类关系，把孤立抽签连成因果链，复用 <code>yearQueue</code> 一年多播与既有优先级链，不打乱主随机流顺序。家族、生计、律法、兵役、医疫、求学六块（见下 P3）皆建于本纲之上并<b>相互作用、相互串联</b>：亲属存亡决定继承与连坐，家计营生决定求医与逃荒，师承学籍决定科举与历史人物浅互动，礼法身份决定赋役与刑责——同一个状态牵动多条线，多条线汇成一个人一生。全链独立哈希派生、主随机流零消耗，固定种子与存档回放逐字节一致。</p></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-label p3"><div class="big">P3</div><div class="t">待立项体系 · 建于「纲」之上</div></div>
       <div class="plan-list">
         <div class="plan"><h4>家族与代际 · 亲属账本 <span class="pill">新增体系</span></h4><p>现在 <code>state</code> 只有 <code>father</code> 与 <code>marital</code>，身份池里几百条「XX之子／之女」却没有真实亲属关系。拟新增 <code>kin-data</code> 与亲属状态：父母存亡、兄弟姐妹、配偶、子女、宗族，胎次与存活、分家、丁忧、承祧、寡居抚孤。复用性别闸门、婚嫁状态机、家学渊源、荫补与出身标签，把「出身即命运」落到具体的家人身上。作为 P3 其他多块的前置。</p></div>
         <div class="plan"><h4>生计与赋役 · 家计账本 <span class="pill">新增体系</span></h4><p><code>wealth</code> 目前是抽象数字。拟新增 <code>economy-data</code>：田亩、自耕／佃／雇、地租、历朝税制（租庸调→两税→一条鞭→摊丁入亩）、粮价与常平仓赈济，复用 <code>wealth</code>、19 个灾情锚点与荒岁死亡，把「荒岁断粮」从纯死亡概率升级为「粮价涨→交不起租→卖地→逃荒→才轮到易子而食」的经济因果链，接上《Life under Pressure》等前工业危机死亡资料。</p></div>
@@ -930,7 +941,7 @@
     </div>
 
     <div class="note">
-      说明：以上为规划方向，非排期承诺；已完成条目标出对应里程碑，可到上方「已经做完的事」查看细节。优先级随实际开发节奏调整，P0 剩余的民族制度 DLC 与时代 × 出身风味事件矩阵彼此耦合，将分开单独推进。P3 其余条目为尚未立项的体系级候选，本轮只登记方向、不改引擎；「与历史人物的浅互动」已于 M62 落地；其中「家族与代际」是生计赋役、律法刑责等块的前置，拟优先推进。
+      说明：以上为规划方向，非排期承诺；已完成条目标出对应里程碑，可到上方「已经做完的事」查看细节。优先级随实际开发节奏调整，P0 剩余的民族制度 DLC 与时代 × 出身风味事件矩阵彼此耦合，将分开单独推进。「纲 · 因果串联」是把状态词条真实作用、回响与事件联系网串成一体的母体系，也是 P3 各账本的共同底座——道生一，一生二，二生三，三生万物；「与历史人物的浅互动」已于 M62 落地；P3 其余条目为尚未立项的体系级候选，本轮只登记方向、不改引擎，其中「家族与代际」是生计赋役、律法刑责等块的前置，拟优先推进。
     </div>
   </section>
 
