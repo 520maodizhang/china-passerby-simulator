@@ -215,7 +215,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.61</b></span>
+      <span class="chip">当前版本 <b>v1.62</b></span>
       <span class="chip">更新于 <b>2026-12-23</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -234,7 +234,7 @@
       <span>点选直达 · 全书六个板块</span>
     </div>
     <div class="toc-grid">
-      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M61 全部里程碑，按时间正序</span></span></a>
+      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M62 全部里程碑，按时间正序</span></span></a>
       <a class="toc-item" href="#todo"><span class="toc-no">02</span><span><span class="toc-t">未来开发计划</span><span class="toc-d">P0 核心缺口 / P1 体验深化 / P2 系统完善 / P3 待立项体系</span></span></a>
       <a class="toc-item" href="#trait-mech"><span class="toc-no">03</span><span><span class="toc-t">初始词条 · 现在怎么跑的</span><span class="toc-d">从抽取、词条池到展示的完整链路</span></span></a>
       <a class="toc-item" href="#identity-research"><span class="toc-no">04</span><span><span class="toc-t">中国人身份谱系 · 考据</span><span class="toc-d">四民、门阀、良贱、户籍与参考文献</span></span></a>
@@ -252,6 +252,7 @@
       <a href="#m59">M59 意外死亡起步</a>
       <a href="#m60">M60 死亡史重做</a>
       <a href="#m61">M61 灾年进历史轨</a>
+      <a href="#m62">M62 历史人物浅互动</a>
     </div>
   </nav>
 
@@ -268,7 +269,7 @@
     <div class="sec-head">
       <span class="no">01 / DONE</span>
       <h2>已经做完的事</h2>
-      <span class="desc">六十一个里程碑 M1—M61，从换一张地图到女性婚嫁、科举设计、民族地域分层与意外死亡史考据；M59—M61 为意外死亡专题</span>
+      <span class="desc">六十二个里程碑 M1—M62，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据与历史人物浅互动；M59—M61 为意外死亡专题，M62 为历史人物浅互动</span>
     </div>
 
     <div class="timeline">
@@ -849,6 +850,16 @@
             <li><b>校验焊死</b>：校验器要求每条极端灾年事件窗口内必有历史轨道灾情锚点、争议注释必落在 1959—1961；独立哈希派生不变，主随机流零消耗，固定种子与存档回放逐字节一致。</li>
           </ul>
         </div>
+        <div class="card" id="m62">
+          <div class="ms-top"><h3>与历史人物的浅互动 · 白描事件无选项无好感</h3><span class="tag done">已完成</span><span class="tag milestone">M62</span></div>
+          <ul class="ms-list">
+            <li><b>第 26 个数据块</b>：<code>person-events-data</code> 收录 10 位历史人物（孔子、范仲淹、程颢、苏轼、朱熹、张栻、陆九渊、王阳明、顾宪成、韩愈）与 16 条白描事件，按「人物生卒年 × 活动地 × 玩家所在地／年龄／时代」确定性筛选，一年至多一条、一生一事一次。</li>
+            <li><b>真实交集</b>：给贬谪黄州／惠州／儋州的苏轼送菜、进朱熹重修的白鹿洞书院或他办理的社学念书、在龙场或赣州或稽山书院听王阳明讲心学、上岳麓／嵩阳／应天／象山／东林诸书院、春秋鲁地执束脩当孔子的学生、韩愈贬潮州办乡校；每条按史实锚定人物在世年份与现代城市坐标。</li>
+            <li><b>极浅边界</b>：自动推进的白描事件，<b>没有选项、没有好感度、没有对话分支</b>，不改人物命运、不改写历史、不另开四维或标签加成（学识长进仍走既有求学链路），与「近地给选项」严格区分；人物名走已有 <code>{person}</code> 富文本与可点击详情卡，展示生卒、籍贯、一句话史实与史料出处。</li>
+            <li><b>校验焊死</b>：<code>validatePersonEvents</code> 要求事件年份窗口落在人物生卒内、活动地全在 389 城表中、文本不出现对应人物即报错，并禁止 options／stat_mod／add_tags／marital／death／trigger_ending／move 等任何互动或副作用字段；独立哈希派生不耗主随机流，历史轨零骰子，固定种子与存档回放逐字节一致。</li>
+            <li><b>回归</b>：v1.62 专项 5 项与 v1.21—v1.61 全量 39 个脚本零失败、无 pageerror。</li>
+          </ul>
+        </div>
       </div>
 
     </div>
@@ -884,6 +895,7 @@
         <div class="plan"><h4>女性行动与婚恋的时代约束 <span class="pill">已完成（M55）</span></h4><p>依先秦至明清史料按「时代 × 性别 × 出身」设 <code>travel</code>／<code>court</code>／<code>office</code>／<code>trade</code> 四道闸门：古代女子不独自出闺远行、宋元明清婚恋归父母之命媒妁之言、605—1905 禁科；<code>femaleSecluded</code> 只对宋元明清士绅富家生效，农家女照常下田采桑纺织赶集，礼教规范与下层生计分开、不抹平阶层。</p></div>
         <div class="plan"><h4>女性专属婚嫁事件链 <span class="pill">已完成（M56）</span></h4><p>用 <code>state.marital</code> 状态机替掉通用婚嫁壳子：及笄、童养媳（宋明清贫家、由家里定夺无选项）、媒人登门、相看与说合、纳征下聘、于归、三朝回门、夫亡、夫亡守节与再嫁共 10 条，按时代与阶层分流；拒绝说亲或退亲后媒人可再上门（一生最多三次），不走死路。</p></div>
         <div class="plan"><h4>意外死亡与外部死因 · 全时代分层 <span class="pill">已完成（M59—M61）</span></h4><p>独立于体魄／疾病的年度意外检定（独立哈希派生、主随机流零消耗），依八份死亡史资料把事件池扩到 <b>54 条</b>，覆盖史前到当代 28 个时代：跌跤、猛兽、溺水、灶火、车马耕牛、矿坑、爆炸、机器、兵燹流弹、假死误埋、分娩血崩、贫家幼女活埋／溺女、浸猪笼、当代交通与酒精中毒、疯后自尽等；易子而食、人相食、观音粉、丁戊奇荒、困难时期等灾年极端按史料锚定具体年份，19 个灾情锚点进历史轨道，只有当年历史确有灾情才进入候选池并抬权；1959—1961 争议以超链接注释正视两份代表性资料，只取无争议民生史实。详见 M59—M61。</p></div>
+        <div class="plan"><h4>与历史人物的浅互动 · 白描事件 <span class="pill">已完成（M62）</span></h4><p>10 位历史人物、16 条自动推进的白描事件：给苏轼送菜、进朱熹的白鹿洞与社学、听王阳明讲心学、上各大书院、执贽从孔子；按「人物生卒年 × 活动地 × 玩家所在地／年龄／时代」筛选，<b>没有选项、没有好感度、没有数值与标签加成</b>，人物名可点开详情卡看生卒与史料出处。详见 M62。</p></div>
       </div>
     </div>
 
@@ -908,7 +920,6 @@
     <div class="phase">
       <div class="phase-label p3"><div class="big">P3</div><div class="t">待立项体系</div></div>
       <div class="plan-list">
-        <div class="plan"><h4>与历史人物的浅互动 · 白描事件 <span class="pill">无选项 · 无好感</span></h4><p><b>是真实发生的人生事件，不是背景注脚。</b>新增 <code>person-events-data</code>：按人物<b>生卒年 × 活动地 × 玩家所在地／身份／年龄</b>筛选，让你确实与历史人物打一次真实交集——给被贬黄州／惠州／儋州的苏轼送一篮菜、进朱熹重修的白鹿洞书院或他办理的社学念书、在龙场或绍兴听王阳明讲「致良知」、上白鹿洞／岳麓／嵩阳／应天等各大书院、春秋鲁地执束脩当孔子的学生；每条按史实锚定人物在世年份与活动地，人物名走已有 <code>{person}</code> 富文本与可点击详情卡，列生卒、籍贯、一句话史实与出处。<b>边界焊死</b>：这些是自动推进的白描事件，<b>没有选项、没有好感度数值、没有对话分支</b>，不改人物命运、不改写历史、不因人物另开四维或标签加成（学识长进仍走既有求学链路），与「近地给选项」严格区分；历史轨依旧零骰子，独立哈希派生不耗主随机流，校验器核对生卒年与活动地不出错、出处非空，固定种子与存档回放逐字节一致。</p></div>
         <div class="plan"><h4>家族与代际 · 亲属账本 <span class="pill">新增体系</span></h4><p>现在 <code>state</code> 只有 <code>father</code> 与 <code>marital</code>，身份池里几百条「XX之子／之女」却没有真实亲属关系。拟新增 <code>kin-data</code> 与亲属状态：父母存亡、兄弟姐妹、配偶、子女、宗族，胎次与存活、分家、丁忧、承祧、寡居抚孤。复用性别闸门、婚嫁状态机、家学渊源、荫补与出身标签，把「出身即命运」落到具体的家人身上。作为 P3 其他多块的前置。</p></div>
         <div class="plan"><h4>生计与赋役 · 家计账本 <span class="pill">新增体系</span></h4><p><code>wealth</code> 目前是抽象数字。拟新增 <code>economy-data</code>：田亩、自耕／佃／雇、地租、历朝税制（租庸调→两税→一条鞭→摊丁入亩）、粮价与常平仓赈济，复用 <code>wealth</code>、19 个灾情锚点与荒岁死亡，把「荒岁断粮」从纯死亡概率升级为「粮价涨→交不起租→卖地→逃荒→才轮到易子而食」的经济因果链，接上《Life under Pressure》等前工业危机死亡资料。</p></div>
         <div class="plan"><h4>律法与刑责 · 礼法账本 <span class="pill">新增体系</span></h4><p>良贱考据、民族制度 DLC、浸猪笼已铺底，但「谁受哪套律例」尚未成体系。拟新增 <code>law-data</code>：八议、官当、赎刑、良贱不同罚、族规与国法、流放充军、连坐。沿用民族制度 DLC 的取向——制度性不平等只改资格与措辞，不碰四维天赋，不作族群优劣。</p></div>
@@ -919,7 +930,7 @@
     </div>
 
     <div class="note">
-      说明：以上为规划方向，非排期承诺；已完成条目标出对应里程碑，可到上方「已经做完的事」查看细节。优先级随实际开发节奏调整，P0 剩余的民族制度 DLC 与时代 × 出身风味事件矩阵彼此耦合，将分开单独推进。P3 为尚未立项的体系级候选（含与历史人物的浅互动白描事件），本轮只登记方向、不改引擎；其中「家族与代际」是生计赋役、律法刑责等块的前置，拟优先推进。
+      说明：以上为规划方向，非排期承诺；已完成条目标出对应里程碑，可到上方「已经做完的事」查看细节。优先级随实际开发节奏调整，P0 剩余的民族制度 DLC 与时代 × 出身风味事件矩阵彼此耦合，将分开单独推进。P3 其余条目为尚未立项的体系级候选，本轮只登记方向、不改引擎；「与历史人物的浅互动」已于 M62 落地；其中「家族与代际」是生计赋役、律法刑责等块的前置，拟优先推进。
     </div>
   </section>
 
@@ -1225,7 +1236,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.61 · 开发路线图更新于 2026-12-23</div>
+  <div style="margin-top:6px">当前版本 v1.62 · 开发路线图更新于 2026-12-23</div>
 </footer>
 
 </body>
