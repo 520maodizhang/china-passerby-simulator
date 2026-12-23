@@ -1968,6 +1968,7 @@
         this.firedHistoryYears = new Set(); // 已触发的历史事件键（eraId:year），回放可复现
         this.historyEcho = null;           // 最近历史事件的余波，渗入日常副文本
         this.yearQueue = null;             // 当年待播的人生轨事件队列（一年可多条独立事件）
+        this.historyQueue = null;          // 当年待播的历史轨条目队列（逐条停屏，与人生轨共用「经过的一年」）
       }
 
       setHistoryContext(ctx) {
@@ -1978,6 +1979,7 @@
         this.historyEcho = null;
         this.lastEchoAge = null;
         this.yearQueue = null;
+        this.historyQueue = null;
         const loc = this.playerState?.location;
         if (loc && Number.isFinite(ctx?.birthYear)) {
           const name = placeNameAt(loc.place, ctx.birthYear);
@@ -2538,49 +2540,57 @@
         return suppressed ? steps.filter((s) => !suppressed.has(s.event.id)) : steps;
       }
 
-      // 进入某一年：先结算历史轨（确定性、零骰子），再规划并开播本年人生轨队列。
+      // 进入某一年：先逐条结算并停屏播报历史轨（确定性、零骰子），再规划并开播本年人生轨队列。
+      // 历史不再被同年日常一次盖过：两条轨共用「经过的一年」逐段阅读，不标轨道、同年历史先日常后。
       startYear() {
         if (this.phase !== "playing" || this.currentEvent) return;
         this.yearQueue = null;
+        this.historyQueue = null;
         while (!this.checkTerminal()) {
           const hms = this.historyMoment(this.playerState.age);
           if (hms) {
-            // 开局「生于…」先单独停一屏，确保第一眼就播报，不被随后「降生」覆盖；
-            // 其余同年纪事与日常队列在点击继续后照常结算。
-            const opening = hms.filter((hm) => hm.opening);
-            const rest = hms.filter((hm) => !hm.opening);
-            if (opening.length) {
-              this.settleHistory(opening);
-              if (this.phase !== "playing") return;
-              if (rest.length) {
-                const paused = this.settleHistory(rest);
-                if (paused || this.currentEvent || this.phase !== "playing") return;
-              }
-              this.deferPlayback(900, () => this.startYear());
-              return;
-            }
-            const paused = this.settleHistory(hms);
-            if (paused || this.currentEvent || this.phase !== "playing") return;
-          }
-          if (this.phase !== "playing") return;
-          const healthEvent = this.rollHealthYear();
-          if (healthEvent?.death) {
-            this.yearQueue = [{ event: healthEvent, source: "auto" }];
-            this.drainYear();
+            this.historyQueue = hms;
+            this.drainHistory();
             return;
           }
-          this.yearQueue = this.planYear(this.playerState.age);
-          if (healthEvent) this.yearQueue.unshift({ event: healthEvent, source: "auto" });
-          if (this.pendingWillEvents.length && this.yearQueue) {
-            this.yearQueue.push(...this.pendingWillEvents.splice(0));
-          }
-          if (this.yearQueue.length) {
-            this.drainYear();
-            return;
-          }
+          this.startLifeYear();
+          if (this.historyQueue || this.pendingPlayback || this.currentEvent ||
+              this.yearQueue?.length || this.phase !== "playing") return;
           // 本年完全无事件：直接跳过到下一岁，继续找历史或人生轨节点
           this.playerState.age++;
         }
+      }
+
+      // 逐条消费本年历史轨条目：每条都在「经过的一年」停一屏；近地迁移如需玩家选择则就地暂停。
+      drainHistory() {
+        if (this.phase !== "playing" || this.currentEvent) return;
+        const hm = this.historyQueue?.shift();
+        if (!hm) {
+          this.historyQueue = null;
+          this.startLifeYear();
+          return;
+        }
+        const paused = this.settleHistory([hm]);
+        if (paused || this.currentEvent || this.phase !== "playing") return;
+        if (this.checkTerminal()) return;
+        this.deferPlayback(900, () => this.drainHistory());
+      }
+
+      // 历史轨结算完毕后，规划并开播本年人生轨队列（疾病风险、主事件、状态补足）。
+      startLifeYear() {
+        if (this.phase !== "playing") return;
+        const healthEvent = this.rollHealthYear();
+        if (healthEvent?.death) {
+          this.yearQueue = [{ event: healthEvent, source: "auto" }];
+          this.drainYear();
+          return;
+        }
+        this.yearQueue = this.planYear(this.playerState.age);
+        if (healthEvent) this.yearQueue.unshift({ event: healthEvent, source: "auto" });
+        if (this.pendingWillEvents.length && this.yearQueue) {
+          this.yearQueue.push(...this.pendingWillEvents.splice(0));
+        }
+        if (this.yearQueue.length) this.drainYear();
       }
 
       // 逐段消费本年队列；队列空才推进年龄并进入下一年。
@@ -2663,7 +2673,8 @@
           const hub = this.eventById.get(outcome.force_next_event);
           const canVisitHub = hub && conditionsMet(hub, state) && this.visibleOptions(hub).length;
           const advance = canVisitHub ? () => this.dispatchEvent(hub, "hub") :
-            (() => (this.yearQueue === null ? this.startYear() : this.drainYear()));
+            (() => (this.historyQueue !== null ? this.drainHistory() :
+              (this.yearQueue === null ? this.startYear() : this.drainYear())));
           if (this.checkTerminal()) return true;
           if (automatic || this.pace === "manual" || this.autoPaused) this.deferPlayback(2200, advance);
           else {
@@ -2754,6 +2765,15 @@
     // 更新日志：新版本写在最前面，CHANGELOG[0] 即首页显示的当前版本。
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
+      {
+        version: "v1.50",
+        date: "2026-12-23",
+        title: "历史事件进「经过的一年」逐段停屏 · 数值飘字只播一次",
+        points: [
+          "修复历史播报被同年日常盖过的问题：历史轨条目改为逐年排入播放队列，逐条以中性的「经过的一年 · X岁」停屏呈现（同年历史先、日常后，不标轨道）；开局「生于…」第一眼即见，其余史事与日常事件点击继续依次展开，近地历史迁移的选择与存档回放照旧。",
+          "修复数值加减动画重复两次：空推进年或切主题等重渲染沿用同一条日志时不再重建带 CSS float 动画的飘字，+1/−1 只随新日志播放一次。"
+        ]
+      },
       {
         version: "v1.49",
         date: "2026-12-23",
@@ -4858,6 +4878,9 @@ const mapRegions = [
     }
 
     function renderMetrics(changes = {}) {
+      // 加减飘字只随「新日志」播一次：空推进年或切主题等重渲染沿用同一条日志时不再重建 .delta，
+      // 否则 CSS float 动画会跟着整页 innerHTML 重插而重复播放。
+      const fresh = changes && changes === game.lastLog?.statChanges && game.lastLog !== lastRenderedLog;
       return '<div class="metrics" aria-label="当前数值">' + hudMetrics(game.world).map((metric) => {
         const value = game.playerState.stats[metric.id] ?? 0;
         const color = /^#[a-f\d]{6}$/i.test(metric.color) ? metric.color : "#5943b1";
@@ -4868,7 +4891,7 @@ const mapRegions = [
           (metric.hint ? ' title="' + text(metric.hint) + '"' : '') + '>' +
           '<span class="metric-name">' + text(metric.label) + '</span><b class="metric-n">' + value + '</b>' +
           (cap ? '<div class="track" aria-hidden="true"><i></i></div>' : '') +
-          (change ? '<b aria-hidden="true" class="delta' + (change < 0 ? ' loss' : '') + '">' + signed(change) + '</b>' : '') +
+          (fresh && change ? '<b aria-hidden="true" class="delta' + (change < 0 ? ' loss' : '') + '">' + signed(change) + '</b>' : '') +
           '</div>';
       }).join("") + '</div>';
     }
