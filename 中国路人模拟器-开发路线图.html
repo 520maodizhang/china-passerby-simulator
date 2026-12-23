@@ -197,7 +197,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.55</b></span>
+      <span class="chip">当前版本 <b>v1.56</b></span>
       <span class="chip">更新于 <b>2026-12-23</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -472,6 +472,16 @@
             <li><b>平淡日子</b>：新增 41 条纯描述、零属性变化的日常事件池，按年龄与时代筛选；约四成年份只过日子不改属性，稀释「每年都在变属性」的密度。</li>
             <li><b>时代池子</b>：8 档时代池 + 4 个时代大池，35 条选择、28 条出生、41 条平淡与 14 条迁徙事件全部强制声明时代归属并由校验器把关；清除「铜板/纸币」「作坊/技校」「媒人/朋友」「旧照片」等古今混搭穿越词。</li>
             <li><b>回归</b>：时代池全覆盖与穿越词检查、6 局跨年代主副文本/平淡/余波/确定性、389 城 12.4 万次 benchmark、v1.21–v1.25 旧测试与浏览器端到端无 pageerror 全过。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="ms-top"><h3>女性专属婚嫁事件链 · 媒妁说亲到夫亡守节</h3><span class="tag done">已完成</span><span class="tag milestone">M56</span></div>
+          <ul class="ms-list">
+            <li><b>婚嫁状态机</b>：新增 <code>state.marital</code>（未嫁／已议亲／已嫁／丧偶）与 <code>require_marital</code>／<code>exclude_marital</code> 条件，<code>validateGender</code> 校验状态流转与事件定义；旧存档缺省视为未嫁，不破坏回放。</li>
+            <li><b>10 条女性专属事件</b>：及笄、童养媳（宋明清贫家 6–14 岁由家里定夺，无选项）、媒人登门（宋明清「父母之命、媒妁之言」）、相看与说合（西周—五代可自己中意再托媒）、纳征下聘、于归、三朝回门、夫亡、夫亡守节（明清旌表与立嗣）、再嫁（宋以前常见）。</li>
+            <li><b>替掉通用壳子</b>：<code>ch_adult_marriage_old</code>／<code>ch_adult_marriage_new</code> 对女性关闭，女子婚嫁一律走专属链；拒绝说亲或退亲后媒人可再上门（一生最多三次），不出现「答应一次就再无亲事」的死路。</li>
+            <li><b>阶层与时代不抹平</b>：童养媳限宋明清贫家、士绅富家不触发；明清守节与再嫁分叉、宋以前再嫁自主；「三朝回门」是古代女子少数正当出闺的由头，不与出闺闸门冲突。</li>
+            <li><b>回归</b>：v1.56 专项 5 项与 v1.21–v1.55 全量 34 个脚本零失败、无 pageerror。</li>
           </ul>
         </div>
         <div class="card">
@@ -1105,7 +1115,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.55 · 开发路线图更新于 2026-12-23</div>
+  <div style="margin-top:6px">当前版本 v1.56 · 开发路线图更新于 2026-12-23</div>
 </footer>
 
 </body>
