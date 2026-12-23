@@ -197,7 +197,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.54</b></span>
+      <span class="chip">当前版本 <b>v1.55</b></span>
       <span class="chip">更新于 <b>2026-12-23</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -472,6 +472,16 @@
             <li><b>平淡日子</b>：新增 41 条纯描述、零属性变化的日常事件池，按年龄与时代筛选；约四成年份只过日子不改属性，稀释「每年都在变属性」的密度。</li>
             <li><b>时代池子</b>：8 档时代池 + 4 个时代大池，35 条选择、28 条出生、41 条平淡与 14 条迁徙事件全部强制声明时代归属并由校验器把关；清除「铜板/纸币」「作坊/技校」「媒人/朋友」「旧照片」等古今混搭穿越词。</li>
             <li><b>回归</b>：时代池全覆盖与穿越词检查、6 局跨年代主副文本/平淡/余波/确定性、389 城 12.4 万次 benchmark、v1.21–v1.25 旧测试与浏览器端到端无 pageerror 全过。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="ms-top"><h3>女性行动与婚恋的时代约束 · 礼教规范与下层生计分开</h3><span class="tag done">已完成</span><span class="tag milestone">M55</span></div>
+          <ul class="ms-list">
+            <li><b>史料依据</b>：先秦《诗经》多自由婚恋、周代仲春会与汉代再嫁自主（卓文君、平阳公主）、唐代踏青交游；战国《孟子》已立「父母之命、媒妁之言」，宋以后贞节与缠足渐严，明洪武旌表节烈制度化、「三步不出闺门」，但农妇渔女历来下田采桑纺织赶集，明清女性生产劳动参与率反为历代最高。</li>
+            <li><b>四道闸门</b>：<code>gender-data.eraRules</code> 按「时代 × 性别 × 出身」分档——<code>travel</code>（独自远行／走商／投军，仅民国以后开放）、<code>court</code>（自主择偶，五代及以前与近代开放，宋元明清收归父母之命媒妁之言）、<code>office</code>（应科求仕，仅近代）、<code>trade</code>（独立经营大买卖，秦汉唐宋市井可、士绅不可）。</li>
+            <li><b>文案分叉</b>：古代女子婚嫁、学艺、从军、谋生、逃荒等事件改以 <code>female_desc</code>／<code>female_text</code> 呈现媒妁之言与家中活计，如清代农家女只见「听父母之命、凭媒妁之言」「跟着婶子学针线女红」「守着家里的田亩与女红」；<code>canDecideMove</code> 令古代女子去留由父母与夫家定夺，不再独自迁徙。</li>
+            <li><b>阶层不抹平</b>：<code>femaleSecluded</code> 只对宋元明清士绅／官宦／殷实之家生效；农家女仍照常触发采桑、舂米、下田、纺织等 24 条女性劳作风味，不把「不出闺」一刀切套到下层。</li>
+            <li><b>回归</b>：v1.55 专项 4 项与 v1.21–v1.54 全量 33 个脚本零失败、无 pageerror。</li>
           </ul>
         </div>
         <div class="card">
@@ -1095,7 +1105,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.54 · 开发路线图更新于 2026-12-23</div>
+  <div style="margin-top:6px">当前版本 v1.55 · 开发路线图更新于 2026-12-23</div>
 </footer>
 
 </body>
