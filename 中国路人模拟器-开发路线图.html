@@ -160,6 +160,33 @@
     .phase-label .t{margin:0}
     .sec-head .desc{margin-left:0;width:100%}
   }
+
+  /* ===== 科举历史速览（单一真相源：由主程序数据抽取） ===== */
+  .kj-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .kj-stat{background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+  .kj-stat .n{font-size:1.5rem;font-weight:800;color:var(--purple)}
+  .kj-stat .l{font-size:.8rem;color:var(--muted);margin-top:2px}
+  .kj-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--paper)}
+  .kj-table{width:100%;border-collapse:collapse;font-size:.87rem;min-width:560px}
+  .kj-table th,.kj-table td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  .kj-table th{background:var(--purple-soft);color:var(--purple-deep);font-weight:800;white-space:nowrap}
+  .kj-table tr:last-child td{border-bottom:0}
+  .kj-year{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--purple-deep);font-weight:700}
+  .kj-era{white-space:nowrap;color:var(--muted)}
+  .kj-kind{display:inline-block;font-size:.7rem;font-weight:700;background:var(--green-soft);color:var(--green);
+    border-radius:5px;padding:1px 7px;margin-right:5px}
+  .kj-kind.pre{background:var(--gold-bg);color:var(--gold-ink)}
+  .kj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+  .kj-card{background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:.85rem}
+  .kj-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;
+    padding-bottom:6px;border-bottom:1px dashed var(--border)}
+  .kj-card-top b{color:var(--purple-deep);font-size:.95rem}
+  .kj-card-top span{color:var(--muted);font-size:.78rem;white-space:nowrap}
+  .kj-card p{margin:5px 0;color:#3b3552}
+  .kj-card .kj-office{color:var(--muted);font-size:.82rem}
+  .kj-case{background:linear-gradient(135deg,#fff8e6,#fff3d1);border:1px solid var(--gold-edge);
+    border-radius:12px;padding:15px 18px;margin-top:14px;font-size:.88rem;color:var(--gold-ink)}
+
 </style>
 </head>
 <body>
@@ -170,12 +197,13 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.46</b></span>
-      <span class="chip">更新于 <b>2026-12-22</b></span>
+      <span class="chip">当前版本 <b>v1.47</b></span>
+      <span class="chip">更新于 <b>2026-12-23</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
     </div>
-    <a class="hero-link" href="https://www.workbuddy.cn/space/d/SC65E5cSHM6NAvzHESDW3C" target="_blank" rel="noopener">打开模拟器成品 →</a>
+    <a class="hero-link" href="#keju-glance">科举历史速览 · 605—1905 →</a>
+    <a class="hero-link" href="https://www.workbuddy.cn/space/d/SC65E5cSHM6NAvzHESDW3C" target="_blank" rel="noopener" style="margin-left:18px">打开模拟器成品 →</a>
   </div>
 </header>
 
@@ -444,6 +472,15 @@
             <li><b>平淡日子</b>：新增 41 条纯描述、零属性变化的日常事件池，按年龄与时代筛选；约四成年份只过日子不改属性，稀释「每年都在变属性」的密度。</li>
             <li><b>时代池子</b>：8 档时代池 + 4 个时代大池，35 条选择、28 条出生、41 条平淡与 14 条迁徙事件全部强制声明时代归属并由校验器把关；清除「铜板/纸币」「作坊/技校」「媒人/朋友」「旧照片」等古今混搭穿越词。</li>
             <li><b>回归</b>：时代池全覆盖与穿越词检查、6 局跨年代主副文本/平淡/余波/确定性、389 城 12.4 万次 benchmark、v1.21–v1.25 旧测试与浏览器端到端无 pageerror 全过。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="ms-top"><h3>科举历史速览一页 · 随父宦游与父丧荫补</h3><span class="tag done">已完成</span><span class="tag milestone">M47</span></div>
+          <ul class="ms-list">
+            <li><b>科举单页速览</b>：路线图新增「06 / KEJU · 科举历史速览」，由主程序 <code>history-data</code>／<code>keju-data</code>／<code>yinbu-data</code> 直接抽取生成，一页收录 31 条制度沿革、15 个制度分期、16 个科目、入仕三途与父荫授官表；改数据即同步，不另维护第二份史表。</li>
+            <li><b>随父宦游 → 父丧荫补</b>：新增第 23 块 <code>yinbu-data</code> 与 4 条官宦门户出身。官宦子弟出生时由种子派生父亲官爵档位与卒龄（高官之父多在子弟 30—38 岁去世，段成式 33 岁丧父即此档）；父在世每五年随父赴任、迁徙长见识、父俸供养，不落谋生劳作事件、不应科举；父丧当年去「随父宦游」入「丁忧」，紧接凭父荫补官、去「丁忧」得「荫补」，按朝代授职（唐高官秘书省校书郎，宋须磨勘改官，明清恩荫入监）。</li>
+            <li><b>状态实效与因果铁律</b>：「随父宦游」提供学识长进、家资护垫、染病风险下调与劳作事件抑制；「丁忧」真实阻断科考；父亲账本与荫补由出身哈希派生，不消耗既有随机流，1905 年随科举同废，平民绝无凭空父荫。</li>
+            <li><b>回归</b>：v1.47 专项（段成式同款 33 岁因果链、平民边界、1905 边界、状态实效）与全量旧测试无 pageerror 全过。</li>
           </ul>
         </div>
         <div class="card">
@@ -848,12 +885,145 @@
     </div>
   </section>
 
+  <!-- 科举历史速览（单页专题，数据直接抽自主程序） -->
+  <section id="keju-glance">
+    <div class="sec-head">
+      <span class="no">06 / KEJU</span>
+      <h2>科举历史速览 · 605—1905</h2>
+      <span class="desc">把科举这条线单独抽出来：从隋炀帝设进士科到清末停科举，一千三百年一页看尽</span>
+    </div>
+    <div class="kj-stats">
+      <div class="kj-stat"><div class="n">1300 年</div><div class="l">605 设进士科 → 1905 停科举兴学堂</div></div>
+      <div class="kj-stat"><div class="n">31 条</div><div class="l">历史轨制度沿革（零骰子，按年播报）</div></div>
+      <div class="kj-stat"><div class="n">15 档</div><div class="l">制度分期 · 录取率／世荫／捐纳／授官各异</div></div>
+      <div class="kj-stat"><div class="n">16 科</div><div class="l">进士、明经、明算、武举、博学宏词……</div></div>
+    </div>
+
+    <div class="mech">
+      <h3>一、制度沿革 · 写进历史轨道</h3>
+      <p style="font-size:.88rem;color:var(--muted);margin:0 0 12px">
+        这些年份由历史轨按绝对年份确定性播报，不掷骰；587、598 为科举成立前的先声（归「其他」），605 起才算科举，1905 年后绝不出科举。
+      </p>
+      <div class="kj-table-wrap"><table class="kj-table">
+        <thead><tr><th>公元</th><th>朝代</th><th>变制节点</th></tr></thead>
+        <tbody>
+          <tr><td class="kj-year">587</td><td class="kj-era">隋</td><td><span class="kj-kind pre">先声</span> 隋文帝废九品中正，令诸州岁贡三人，分志行修谨、清平干济二科。</td></tr>
+          <tr><td class="kj-year">598</td><td class="kj-era">隋</td><td><span class="kj-kind pre">先声</span> 隋文帝诏京官五品以上及总管、刺史，以志行修谨、清平干济二科举人。</td></tr>
+          <tr><td class="kj-year">605</td><td class="kj-era">隋</td><td><span class="kj-kind ">科举</span> 隋炀帝设进士科，以试策取士，科举自此而始。</td></tr>
+          <tr><td class="kj-year">607</td><td class="kj-era">隋</td><td><span class="kj-kind ">科举</span> 隋炀帝定十科举人，其中「文才秀美」一科即进士科。</td></tr>
+          <tr><td class="kj-year">609</td><td class="kj-era">隋</td><td><span class="kj-kind ">科举</span> 隋炀帝诏诸州荐人分四科，仍须州郡举荐，未许士人自荐。</td></tr>
+          <tr><td class="kj-year">622</td><td class="kj-era">唐</td><td><span class="kj-kind ">科举</span> 唐高祖诏许「投牒自举」，生徒与乡贡并赴尚书省应试，科举向士人开放。</td></tr>
+          <tr><td class="kj-year">627</td><td class="kj-era">唐</td><td><span class="kj-kind ">科举</span> 唐太宗扩充国学、增置学舍，见新科进士列队而出，喜曰「天下英雄入吾彀中矣」。</td></tr>
+          <tr><td class="kj-year">690</td><td class="kj-era">唐</td><td><span class="kj-kind ">科举</span> 武则天亲策贡士于洛城殿，殿试由此而始。</td></tr>
+          <tr><td class="kj-year">702</td><td class="kj-era">唐</td><td><span class="kj-kind ">科举</span> 武则天长安二年始设武举，由兵部主考马射、步射、马枪、负重。</td></tr>
+          <tr><td class="kj-year">736</td><td class="kj-era">唐</td><td><span class="kj-kind ">科举</span> 唐玄宗开元二十四年，贡举改由礼部侍郎主持，进士科以诗赋取士，兼重行卷延誉。</td></tr>
+          <tr><td class="kj-year">738</td><td class="kj-era">唐</td><td><span class="kj-kind ">科举</span> 唐玄宗诏设博学宏词科，于进士中择文章特出者，破格授集贤殿正字等清官。</td></tr>
+          <tr><td class="kj-year">954</td><td class="kj-era">五代十国</td><td><span class="kj-kind ">科举</span> 后周世宗颁贡举条式，整饬科场，宋初科举多沿其制。</td></tr>
+          <tr><td class="kj-year">972</td><td class="kj-era">北宋</td><td><span class="kj-kind ">科举</span> 宋太祖开宝六年，殿试定为常制，及第者称「天子门生」，不得再称考官为师门。</td></tr>
+          <tr><td class="kj-year">977</td><td class="kj-era">北宋</td><td><span class="kj-kind ">科举</span> 宋太宗太平兴国二年大扩录取，一榜尽赐及第，进士分三甲，登第即授官，不复试吏部。</td></tr>
+          <tr><td class="kj-year">992</td><td class="kj-era">北宋</td><td><span class="kj-kind ">科举</span> 宋太宗淳化三年，殿试始行糊名之制，以防考官徇私。</td></tr>
+          <tr><td class="kj-year">1066</td><td class="kj-era">北宋</td><td><span class="kj-kind ">科举</span> 宋英宗治平三年，改定三年一贡，遂为后世常例。</td></tr>
+          <tr><td class="kj-year">1071</td><td class="kj-era">北宋</td><td><span class="kj-kind ">科举</span> 宋神宗熙宁四年，行三舍法，罢诗赋改试经义策论，并以《三经新义》取士。</td></tr>
+          <tr><td class="kj-year">1082</td><td class="kj-era">北宋</td><td><span class="kj-kind ">科举</span> 宋神宗元丰五年，铨选归吏部四选；文官分选人（幕职州县外官）、京官、升朝官，选人须磨勘并有举主保荐「改官」，方得入京朝。</td></tr>
+          <tr><td class="kj-year">1083</td><td class="kj-era">北宋</td><td><span class="kj-kind ">科举</span> 宋代官、职、差遣三分：寄禄官定品秩俸禄，馆职为清望头衔，差遣方掌实际职事。</td></tr>
+          <tr><td class="kj-year">1138</td><td class="kj-era">南宋</td><td><span class="kj-kind ">科举</span> 南宋沿三年一贡，屡开特奏名以收屡试不第之士，荫补亦滥，冗官日甚。</td></tr>
+          <tr><td class="kj-year">1313</td><td class="kj-era">元</td><td><span class="kj-kind ">科举</span> 元仁宗皇庆二年下诏复行科举，以朱熹《四书集注》为考试定本，程朱理学由此定于一尊。</td></tr>
+          <tr><td class="kj-year">1315</td><td class="kj-era">元</td><td><span class="kj-kind ">科举</span> 延祐二年首开乡、会、殿三试，分左右榜：蒙古色目居右榜，汉人南人居左榜，仅取进士五十六人。</td></tr>
+          <tr><td class="kj-year">1370</td><td class="kj-era">明</td><td><span class="kj-kind ">科举</span> 明太祖洪武三年开乡试，定三年一举，以四书五经命题，重在经义。</td></tr>
+          <tr><td class="kj-year">1384</td><td class="kj-era">明</td><td><span class="kj-kind ">科举</span> 明太祖洪武十七年颁科举程式，定童试、乡试、会试、殿试四级，八股取士，殿试不黜落。</td></tr>
+          <tr><td class="kj-year">1397</td><td class="kj-era">明</td><td><span class="kj-kind ">科举</span> 洪武三十年南北榜之争后，会试分南北卷取士，兼顾南北士子。</td></tr>
+          <tr><td class="kj-year">1631</td><td class="kj-era">明</td><td><span class="kj-kind ">科举</span> 明崇祯四年始开武科殿试，设武状元，武举遂成定制。</td></tr>
+          <tr><td class="kj-year">1646</td><td class="kj-era">清</td><td><span class="kj-kind ">科举</span> 清顺治三年首开会试，沿明八股之制，满汉分榜取士。</td></tr>
+          <tr><td class="kj-year">1658</td><td class="kj-era">清</td><td><span class="kj-kind ">科举</span> 清顺治十五年满汉合榜，沿「旗人不占鼎甲」之例。</td></tr>
+          <tr><td class="kj-year">1752</td><td class="kj-era">清</td><td><span class="kj-kind ">科举</span> 清乾隆十七年立举人「大挑」之制，三科会试不第者按形貌言谈拣选知县、教职。</td></tr>
+          <tr><td class="kj-year">1898</td><td class="kj-era">清</td><td><span class="kj-kind ">科举</span> 戊戌变法诏废八股改试策论，政变后复旧。</td></tr>
+          <tr><td class="kj-year">1901</td><td class="kj-era">清</td><td><span class="kj-kind ">科举</span> 清廷下诏废八股，改试经义策论，并令各省兴办学堂。</td></tr>
+          <tr><td class="kj-year">1904</td><td class="kj-era">清</td><td><span class="kj-kind ">科举</span> 颁布《奏定学堂章程》（癸卯学制），新式学堂毕业者可授举人、进士出身。</td></tr>
+          <tr><td class="kj-year">1905</td><td class="kj-era">清</td><td><span class="kj-kind ">科举</span> 光绪三十一年九月二日，袁世凯、张之洞等奏请立停科举，诏自丙午科起乡会试及岁科试一律停止，专办学堂；自605年设进士科至此，科举行一千三百年而终。</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="mech">
+      <h3>二、十五个制度分期 · 录取、世荫、捐纳与候官授官</h3>
+      <p style="font-size:.88rem;color:var(--muted);margin:0 0 12px">
+        时代决定制度，制度决定你走哪条路：唐重门第与吏部选试，宋荫补最滥而创设「官、职、差遣」三分与改官，元分左右榜，明清八股取士且捐纳成系统，清末改学堂。
+      </p>
+      <div class="kj-grid">
+        <div class="kj-card"><div class="kj-card-top"><b>隋 · 进士科初立</b><span>605—618</span></div><p><b>考试层级</b>：州郡荐举 → 省试</p><p><b>录取分档</b>：进士科 2% · 明经科 10% · 秀才科 2%</p><p><b>世荫 / 捐纳</b>：45% / 0%</p><p class="kj-office"><b>候官授官</b>：及第者由吏部注拟州县官，然隋代仍重州郡荐举，门第余荫未远。</p></div>
+        <div class="kj-card"><div class="kj-card-top"><b>唐初 · 投牒自举</b><span>619—689</span></div><p><b>考试层级</b>：解试 → 省试 → 吏部选试</p><p><b>录取分档</b>：进士科 2% · 明经科 12% · 明算科 7% · 明法科 9% · 明书科 8% · 童子科 10% · 秀才科 2% · 制举 5%</p><p><b>世荫 / 捐纳</b>：30% / 0%</p><p class="kj-office"><b>候官授官</b>：登第后仍须过吏部「身言书判」选试，中方授校书郎、县尉；落选者多入节度使幕府。行卷延誉、公卿荐举仍是入仕要津。</p></div>
+        <div class="kj-card"><div class="kj-card-top"><b>武周至盛唐 · 殿试与武举</b><span>690—735</span></div><p><b>考试层级</b>：解试 → 省试 → 殿试 → 吏部选试</p><p><b>录取分档</b>：进士科 2% · 明经科 13% · 武举 8% · 明算科 7% · 明法科 9% · 明书科 8% · 童子科 10% · 制举 8%</p><p><b>世荫 / 捐纳</b>：30% / 0%</p><p class="kj-office"><b>候官授官</b>：殿试由天子亲策定名次，仍须吏部选试方授官；武举由兵部主考，高第者授折冲、果毅等武职。制举破格，白身亦可应。</p></div>
+        <div class="kj-card"><div class="kj-card-top"><b>唐玄宗以后 · 礼部主考与诗赋取士</b><span>736—907</span></div><p><b>考试层级</b>：解试 → 礼部试 → 殿试 → 吏部选试</p><p><b>录取分档</b>：进士科 2% · 明经科 12% · 明算科 6% · 博学宏词科 3% · 武举 7% · 明法科 8% · 明书科 7% · 开元礼科 8% · 道举科 7% · 童子科 9% · 制举 6%</p><p><b>世荫 / 捐纳</b>：32% / 0%</p><p class="kj-office"><b>候官授官</b>：贡举归礼部侍郎，进士重诗赋，「三十老明经，五十少进士」。中进士复登博学宏词科者，可径授集贤殿正字等清官；余仍待吏部选试。</p></div>
+        <div class="kj-card"><div class="kj-card-top"><b>五代 · 科举未坠</b><span>908—960</span></div><p><b>考试层级</b>：解试 → 省试</p><p><b>录取分档</b>：进士科 2% · 明经科 12% · 明法科 8% · 明算科 6% · 制举 5%</p><p><b>世荫 / 捐纳</b>：45% / 0%</p><p class="kj-office"><b>候官授官</b>：武人秉政，取士规模减于唐，然贡举未绝；后周世宗颁贡举条式，为宋制所本。</p></div>
+        <div class="kj-card"><div class="kj-card-top"><b>宋初 · 殿试定制</b><span>961—976</span></div><p><b>考试层级</b>：解试 → 省试 → 殿试</p><p><b>录取分档</b>：进士科 4% · 明经科 10% · 明法科 9% · 制举 5% · 武举 6%</p><p><b>世荫 / 捐纳</b>：42% / 0%</p><p class="kj-office"><b>候官授官</b>：开宝六年后殿试为常制，及第者称「天子门生」，不得再拜考官为师门；登第即授官，不复试吏部。</p></div>
+        <div class="kj-card"><div class="kj-card-top"><b>北宋 · 扩招、糊名与荫补</b><span>977—1065</span></div><p><b>考试层级</b>：州试 → 省试 → 殿试</p><p><b>录取分档</b>：进士科 8% · 明经科 14% · 明法科 11% · 制举 6% · 武举 7%</p><p><b>世荫 / 捐纳</b>：52% / 1%</p><p class="kj-office"><b>候官授官</b>：太平兴国二年一榜尽赐及第，进士分三甲，每科动辄数百人；殿试糊名，另开特奏名收屡试不第者。荫补之滥为历代之最，宰相大礼可荫十人，孤寒之士常十年不得一任。</p></div>
+        <div class="kj-card"><div class="kj-card-top"><b>北宋后期 · 三年一贡与改官</b><span>1066—1127</span></div><p><b>考试层级</b>：州试 → 省试 → 殿试</p><p><b>录取分档</b>：进士科 7% · 经义 9% · 明经科 11% · 制举 5% · 武举 7%</p><p><b>世荫 / 捐纳</b>：52% / 1%</p><p class="kj-office"><b>候官授官</b>：治平三年定三年一贡；熙宁间行三舍法、罢诗赋改试经义策论。官、职、差遣三分：寄禄官定俸，馆职为清衔，差遣方掌实职。文官分选人（外官）、京官、升朝官，选人须磨勘并有五举主保荐「改官」方入京朝；进士出身升转优于荫补、进纳等杂流。</p></div>
+        <div class="kj-card"><div class="kj-card-top"><b>南宋 · 特奏名与荫补</b><span>1128—1278</span></div><p><b>考试层级</b>：州试 → 省试 → 殿试</p><p><b>录取分档</b>：进士科 7% · 经义 9% · 明经科 10% · 制举 5% · 武举 6%</p><p><b>世荫 / 捐纳</b>：55% / 2%</p><p class="kj-office"><b>候官授官</b>：沿三年一贡与殿试三甲，特奏名与荫补益滥，员多阙少，候差遣者常待二三年。</p></div>
+        <div class="kj-card"><div class="kj-card-top"><b>元初 · 科举停废</b><span>1279—1312</span></div><p><b>考试层级</b>：</p><p><b>录取分档</b>：</p><p><b>世荫 / 捐纳</b>：85% / 0%</p><p class="kj-office"><b>候官授官</b>：灭宋后数十年不设科举，入仕多凭世荫、吏员出职与荐举。</p></div>
+        <div class="kj-card"><div class="kj-card-top"><b>元 · 延祐复科与左右榜</b><span>1313—1367</span></div><p><b>考试层级</b>：乡试 → 会试 → 殿试</p><p><b>录取分档</b>：经义 3% · 武举 3%</p><p><b>世荫 / 捐纳</b>：70% / 0%</p><p class="kj-office"><b>候官授官</b>：皇庆二年复科，以朱熹《四书集注》为定本；延祐二年首科分左右榜，蒙古色目居右榜（考两场），汉人南人居左榜（考三场），每科仅取进士数十人。科举出身品级不高，世荫与吏员仍是入仕大宗。</p></div>
+        <div class="kj-card"><div class="kj-card-top"><b>明 · 八股取士与四级考试</b><span>1368—1643</span></div><p><b>考试层级</b>：童试 → 乡试 → 会试 → 殿试</p><p><b>录取分档</b>：四书五经（八股） 5% · 武举 5%</p><p><b>世荫 / 捐纳</b>：25% / 6%</p><p class="kj-office"><b>候官授官</b>：童试取秀才，乡试（子卯午酉，秋闱）取举人约百分之四五，会试（春闱）取贡士约百分之五至十，殿试不黜落、分三甲：一甲授翰林院修撰、编修，二甲三甲选庶吉士或授六部主事、知县。会试分南北卷；监生有恩监、荫监、例监（捐监），例监虽可应乡试，时称「杂流」。</p></div>
+        <div class="kj-card"><div class="kj-card-top"><b>清 · 沿明制与捐纳成系统</b><span>1644—1900</span></div><p><b>考试层级</b>：童试 → 乡试 → 会试 → 殿试</p><p><b>录取分档</b>：四书五经（八股） 6% · 武举 5%</p><p><b>世荫 / 捐纳</b>：20% / 15%</p><p class="kj-office"><b>候官授官</b>：沿明四级与八股，满汉分榜旋复合榜，「旗人不占鼎甲」；一甲授翰林修撰、编修，余点庶吉士或授主事、知县。举人三科不第可赴「大挑」拣选知县、教职。荫监（恩荫、难荫）、例监（捐监）、捐官皆成定制，纳捐者多候补虚衔，士林轻之。</p></div>
+        <div class="kj-card"><div class="kj-card-top"><b>清末新政 · 废八股与兴学堂</b><span>1901—1904</span></div><p><b>考试层级</b>：童试 → 乡试 → 会试 → 殿试 → 学堂</p><p><b>录取分档</b>：经义策论 7% · 武举 5% · 新式学堂 10%</p><p><b>世荫 / 捐纳</b>：18% / 15%</p><p class="kj-office"><b>候官授官</b>：1901 年废八股改试经义策论，1904 年颁癸卯学制，新式学堂毕业可授举人、进士出身；捐纳与荫监仍旧，旧制已至末路。</p></div>
+        <div class="kj-card"><div class="kj-card-top"><b>科举既废 · 专办学堂</b><span>1905—1912</span></div><p><b>考试层级</b>：</p><p><b>录取分档</b>：</p><p><b>世荫 / 捐纳</b>：0% / 0%</p><p class="kj-office"><b>候官授官</b>：光绪三十一年九月二日诏停乡会试及岁科试，自 605 年设进士科起的一千三百年科举终结，出仕改由新式学堂与留学出身。</p></div>
+      </div>
+    </div>
+
+    <div class="mech">
+      <h3>三、十六科一览 · 冷门科目与武举都在</h3>
+      <div class="kj-table-wrap"><table class="kj-table">
+        <thead><tr><th>科目</th><th>考试内容</th><th>行用年代</th><th>学识门槛</th></tr></thead>
+        <tbody>
+          <tr><td><b>进士科</b></td><td>时务策、诗赋</td><td class="kj-year">605—1901</td><td class="kj-year">4</td></tr>
+          <tr><td><b>明经科</b></td><td>帖经、墨义，试四书五经</td><td class="kj-year">605—1127</td><td class="kj-year">3</td></tr>
+          <tr><td><b>秀才科</b></td><td>方略策五条</td><td class="kj-year">605—650</td><td class="kj-year">4</td></tr>
+          <tr><td><b>明法科</b></td><td>律令、断案</td><td class="kj-year">622—907</td><td class="kj-year">3</td></tr>
+          <tr><td><b>明书科</b></td><td>明字、书法字学</td><td class="kj-year">622—907</td><td class="kj-year">2</td></tr>
+          <tr><td><b>明算科</b></td><td>《九章算术》等算学</td><td class="kj-year">622—907</td><td class="kj-year">2</td></tr>
+          <tr><td><b>开元礼</b></td><td>《开元礼》仪制</td><td class="kj-year">736—907</td><td class="kj-year">3</td></tr>
+          <tr><td><b>道举</b></td><td>《老子》《庄子》</td><td class="kj-year">741—907</td><td class="kj-year">3</td></tr>
+          <tr><td><b>童子科</b></td><td>幼童诵经</td><td class="kj-year">622—907</td><td class="kj-year">2</td></tr>
+          <tr><td><b>制举</b></td><td>贤良方正、下笔万言等皇帝特诏</td><td class="kj-year">680—1127</td><td class="kj-year">3</td></tr>
+          <tr><td><b>博学宏词科</b></td><td>诏敕表赞，择进士之尤者</td><td class="kj-year">738—907</td><td class="kj-year">5</td></tr>
+          <tr><td><b>武举</b></td><td>马射、步射、马枪、负重、武经</td><td class="kj-year">702—1905</td><td class="kj-year">0</td></tr>
+          <tr><td><b>经义</b></td><td>四书五经义理、策论</td><td class="kj-year">1071—1901</td><td class="kj-year">3</td></tr>
+          <tr><td><b>四书五经八股</b></td><td>四书五经命题八股文</td><td class="kj-year">1384—1901</td><td class="kj-year">3</td></tr>
+          <tr><td><b>经义策论</b></td><td>废八股后试经义、时务策论</td><td class="kj-year">1901—1904</td><td class="kj-year">3</td></tr>
+          <tr><td><b>新式学堂</b></td><td>癸卯学制，算学、格致、史地、外文</td><td class="kj-year">1904—1905</td><td class="kj-year">2</td></tr>
+        </tbody>
+      </table></div>
+      <div class="mech-warn">学识刻度与功名一一对应：童生 3、秀才 4、举人 5、进士 6、状元 7，8 大儒、9 宗师、10 圣人（孔子、朱熹之境）。荫补、例监、捐官则与学识脱钩，但列杂流、不得翰林、升迁受限。</div>
+    </div>
+
+    <div class="mech">
+      <h3>四、入仕三途 · 正途科举、世荫与捐纳</h3>
+      <ol class="mech-flow">
+        <li><b>正途科举</b>：按朝代开科年份应考，从解试／乡试到省试／会试、殿试，再到吏部选试或殿试直接授官；录取率随朝代浮动，寒门可凭学识与天资挤进这条窄门。</li>
+        <li><b>世荫（门荫）</b>：父祖官爵可报荫补，不问学识；宋代荫补占比最高，明清为「恩荫入国子监」的荫监。另有更具体的一条因果链——<b>随父宦游 → 父丧 → 父荫补官</b>（见下）。</li>
+        <li><b>捐纳</b>：殷富之家援例捐监（例监）取得乡试资格，或直接纳资捐官，不问学识；家底愈厚愈常见，清季最盛，然为士林所轻。</li>
+      </ol>
+      <div class="kj-case"><b>段成式式门荫 · 随父宦游的因果链</b><br>
+        唐人段成式（803—863）之父段文昌历任宰相、淮南／荆南／西川节度使。他少年随父辗转成都、长安、淮南、荆州、扬州等地，无科考记录，日子从容、见闻甚广；大和九年（835）段文昌卒于西川任上，33 岁的段成式即以父荫补秘书省校书郎。<br>
+        模拟器把这条线做成<b>通用机制</b>：将相节镇、宰执、簪缨等官宦出身在出生时即由种子确定父亲的官爵档位与卒龄（高官之父多在子弟 30—38 岁间去世）；父在世时每五年<b>随父宦游</b>一次，随任迁徙、长见识、父俸供养，不落谋生劳作事件、不应科举；到父亲卒年先播<b>父丧</b>（去「随父宦游」、入「丁忧」），紧接同年播<b>父荫入仕</b>（去「丁忧」、得「荫补」，按朝代与父官档位授官，唐高官即秘书省校书郎，宋须磨勘改官，明清入国子监为荫监）。父荫与科场、捐纳一样，皆<b>因在前、果在后</b>，1905 年随科举同废。</div>
+      <div class="kj-table-wrap" style="margin-top:14px"><table class="kj-table">
+        <thead><tr><th>年代上限</th><th>高官之父荫补授官</th><th>中官之父荫补授官</th></tr></thead>
+        <tbody>
+          <tr><td class="kj-year">221 年前</td><td>以父勋袭爵，或以任子入郎，凭门第起家，不必由乡里推举。</td><td>以父任补一邑佐吏，沿袭父辈官属，慢慢熬出资历。</td></tr>
+          <tr><td class="kj-year">618 年前</td><td>门阀余荫，起家秘书郎、著作佐郎或州郡中正，清望自与寒门不同。</td><td>凭父祖官爵任子补州郡主簿、功曹，先入仕籍再图迁转。</td></tr>
+          <tr><td class="kj-year">907 年前</td><td>以父荫补秘书省校书郎，校雠秘阁典籍；清要之职不由科场而得。</td><td>凭父祖余荫补一州县佐贰或武职，不必由科场出身。</td></tr>
+          <tr><td class="kj-year">1279 年前</td><td>荫补太常寺太祝、将作监丞一类京职，然须历考课、得举主保荐方得改官，官、职、差遣三分。</td><td>以父荫补监当、监税或州县幕职，品级不高，须磨勘改官方入京朝。</td></tr>
+          <tr><td class="kj-year">1367 年前</td><td>以父荫补怯薛或世侯属官，班次视族属高下，汉人南人次于蒙古色目。</td><td>荫补州县教职、巡检等职，须凭资历依次候缺。</td></tr>
+          <tr><td class="kj-year">1905 年前</td><td>恩荫入国子监为荫监，候补县丞、主簿或教职，时称恩荫出身，不得翰林清选。</td><td>凭父祖恩荫入监为荫监，可候补佐贰杂职，升迁多受资荫限制。</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.46 · 开发路线图更新于 2026-12-23</div>
+  <div style="margin-top:6px">当前版本 v1.47 · 开发路线图更新于 2026-12-23</div>
 </footer>
 
 </body>
