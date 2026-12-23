@@ -216,7 +216,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.63</b></span>
+      <span class="chip">当前版本 <b>v1.64</b></span>
       <span class="chip">更新于 <b>2026-12-23</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -235,7 +235,7 @@
       <span>点选直达 · 全书六个板块</span>
     </div>
     <div class="toc-grid">
-      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M63 全部里程碑，按时间正序</span></span></a>
+      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M64 全部里程碑，按时间正序</span></span></a>
       <a class="toc-item" href="#todo"><span class="toc-no">02</span><span><span class="toc-t">未来开发计划</span><span class="toc-d">P0 核心缺口 / P1 体验深化 / P2 系统完善 / P3 下一阶段主线 / 纲 因果串联随行</span></span></a>
       <a class="toc-item" href="#trait-mech"><span class="toc-no">03</span><span><span class="toc-t">初始词条 · 现在怎么跑的</span><span class="toc-d">从抽取、词条池到展示的完整链路</span></span></a>
       <a class="toc-item" href="#identity-research"><span class="toc-no">04</span><span><span class="toc-t">中国人身份谱系 · 考据</span><span class="toc-d">四民、门阀、良贱、户籍与参考文献</span></span></a>
@@ -255,6 +255,7 @@
       <a href="#m61">M61 灾年进历史轨</a>
       <a href="#m62">M62 历史人物浅互动</a>
       <a href="#m63">M63 家族</a>
+      <a href="#m64">M64 家族排行与特殊时期</a>
     </div>
   </nav>
 
@@ -271,7 +272,7 @@
     <div class="sec-head">
       <span class="no">01 / DONE</span>
       <h2>已经做完的事</h2>
-      <span class="desc">六十三个里程碑 M1—M63，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族家族；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63 为 P3 首块落地</span>
+      <span class="desc">六十四个里程碑 M1—M64，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族账本；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63—M64 为 P3 家族账本与排行因果</span>
     </div>
 
     <div class="timeline">
@@ -871,6 +872,17 @@
             <li><b>白描与详情卡</b>：<code>{kin}</code> 绑定具体称谓（先父／次兄／幼妹／长子等）并可点开「家族」详情卡，列父母存亡、手足排行与幼夭、配偶、子女、宗族与时代风貌；无选项、无好感、无四维与标签加成，不改人物命运与历史轨。</li>
             <li><b>校验焊死</b>：<code>validateKin</code> 要求时代规则覆盖全 28 时代、区间合法、亲属状态在白名单、文本必绑称谓且禁止任何选项／数值／标签／结局／迁徙副作用；独立哈希派生不耗主随机流，<code>kin</code> 不进存档 checkpoint，旧存档缺省容忍，固定种子与存档回放逐字节一致。</li>
             <li><b>回归</b>：v1.63 专项 5 项与 v1.21—v1.62 全量 41 个脚本零失败、无 pageerror。</li>
+          </ul>
+        </div>
+        <div class="card" id="m64">
+          <div class="ms-top"><h3>家族排行与特殊时期 · 排行词条联动／独生双生／父母年龄</h3><span class="tag done">已完成</span><span class="tag milestone">M64</span></div>
+          <ul class="ms-list">
+            <li><b>排行词条与账本真实联动</b>：<code>tr_eldest</code>／宗法嫡长保证所有手足皆为弟妹（你居长、排行第 1），<code>tr_youngest</code> 保证所有手足皆为兄姐（你最小），且强制至少一名手足使词条文本成立；无排行词条时各手足长幼独立哈希，你可为任意排行，也可为独生子。</li>
+            <li><b>独生／双生／幼夭率逐代考据</b>：28 时代各配 <code>only</code>／<code>twin</code>／<code>infant</code> 三参——计划生育年代独生率高（改革开放 45%／城镇化 65%／当代 40%），古代低；活产双生率按千分比（史前 4‰→当代 16‰），仅无排行词条时触发并标 <code>twin</code> 与孪生称谓；幼夭率由写死 26% 改为逐代 45%→2%，双生同胞再加成，呼应前工业时代高婴幼死亡。</li>
+            <li><b>父母年龄口径修正</b>：按时代婚龄加婚后一至四年派生父母得子年龄，「老来得子」词条使父母年岁显著上浮；父亲享年＝得子年龄＋丧父时你的年龄，详情卡改列「生你时约 X 岁／今约 Y 岁」与「你 Z 岁时，享年约 W 岁」，不再把丧父年龄误标为享年。</li>
+            <li><b>详情卡与事件</b>：新增「排行 · 第 N 个（家中子女共 M 人，有孪生）」与手足「孪生」标注；事件池 21→25 条，补独生、孪生、居长、居家最小四条，受 <code>only_child</code>／<code>has_twin</code>／<code>is_eldest</code>／<code>is_youngest</code> 门槛驱动；状态门槛 19→23 种。</li>
+            <li><b>校验焊死</b>：<code>validateKin</code> 要求排行词条联动、父母年龄与享年口径、独生／双生／幼夭率逐代合法；独立哈希派生不耗主随机流，<code>kin</code> 不进存档 checkpoint，旧存档缺省容忍，固定种子与存档回放逐字节一致。</li>
+            <li><b>回归</b>：v1.64 专项 5 项与 v1.21—v1.63 全量 42 个脚本零失败、无 pageerror。</li>
           </ul>
         </div>
       </div>
