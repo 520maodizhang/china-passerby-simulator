@@ -214,7 +214,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.57</b></span>
+      <span class="chip">当前版本 <b>v1.58</b></span>
       <span class="chip">更新于 <b>2026-12-23</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -233,7 +233,7 @@
       <span>点选直达 · 全书六个板块</span>
     </div>
     <div class="toc-grid">
-      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M57 全部里程碑，按时间正序</span></span></a>
+      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M58 全部里程碑，按时间正序</span></span></a>
       <a class="toc-item" href="#todo"><span class="toc-no">02</span><span><span class="toc-t">未来开发计划</span><span class="toc-d">P0 核心缺口 / P1 体验深化 / P2 系统完善</span></span></a>
       <a class="toc-item" href="#trait-mech"><span class="toc-no">03</span><span><span class="toc-t">初始词条 · 现在怎么跑的</span><span class="toc-d">从抽取、词条池到展示的完整链路</span></span></a>
       <a class="toc-item" href="#identity-research"><span class="toc-no">04</span><span><span class="toc-t">中国人身份谱系 · 考据</span><span class="toc-d">四民、门阀、良贱、户籍与参考文献</span></span></a>
@@ -264,7 +264,7 @@
     <div class="sec-head">
       <span class="no">01 / DONE</span>
       <h2>已经做完的事</h2>
-      <span class="desc">五十七个里程碑 M1—M57，从换一张地图到女性婚嫁、科举设计与民族地域分层</span>
+      <span class="desc">五十八个里程碑 M1—M58，从换一张地图到女性婚嫁、科举设计与民族地域分层</span>
     </div>
 
     <div class="timeline">
@@ -808,6 +808,14 @@
             <li><b>不改引擎</b>：仅文档与展示数据整理，随机流、固定种子与存档回放逐字节一致。</li>
           </ul>
         </div>
+        <div class="card">
+          <div class="ms-top"><h3>堵住女子在通用事件里应科与游学的漏网入口</h3><span class="tag done">已完成</span><span class="tag milestone">M58</span></div>
+          <ul class="ms-list">
+            <li><b>根因修复</b>：ch_teen_exam_old「科考这条路口」（605—1904）漏加女性闸门，唐代识字女子也能「埋头应考」；补 <code>female_gate: office</code>，st_keju 同步加闸门作双保险，太平天国女科仍由科举系统专门触发。</li>
+            <li><b>入口一并收敛</b>：605 年前「治学这条路口」的「拜师游学」加 <code>travel</code> 闸门、允许闺中读经与照看家计；书院招考、私塾收蒙童、里社办社学的入院／报名选项加 <code>office</code> 闸门，并补女性专属文案分叉，保留旁听、女红、田活等合史实选项。</li>
+            <li><b>校验铁律</b>：validateGender 新增断言，凡落在 605—1905 科考窗口且文案含「应考／科考／应试」的通用事件必须带 office 闸门或 <code>exclude_gender: female</code>，防止再漏；随机流与存档回放不变。</li>
+          </ul>
+        </div>
       </div>
 
     </div>
@@ -1170,7 +1178,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.57 · 开发路线图更新于 2026-12-23</div>
+  <div style="margin-top:6px">当前版本 v1.58 · 开发路线图更新于 2026-12-23</div>
 </footer>
 
 </body>
