@@ -197,7 +197,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.53</b></span>
+      <span class="chip">当前版本 <b>v1.54</b></span>
       <span class="chip">更新于 <b>2026-12-23</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -472,6 +472,15 @@
             <li><b>平淡日子</b>：新增 41 条纯描述、零属性变化的日常事件池，按年龄与时代筛选；约四成年份只过日子不改属性，稀释「每年都在变属性」的密度。</li>
             <li><b>时代池子</b>：8 档时代池 + 4 个时代大池，35 条选择、28 条出生、41 条平淡与 14 条迁徙事件全部强制声明时代归属并由校验器把关；清除「铜板/纸币」「作坊/技校」「媒人/朋友」「旧照片」等古今混搭穿越词。</li>
             <li><b>回归</b>：时代池全覆盖与穿越词检查、6 局跨年代主副文本/平淡/余波/确定性、389 城 12.4 万次 benchmark、v1.21–v1.25 旧测试与浏览器端到端无 pageerror 全过。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="ms-top"><h3>抉择年龄闸门 · 幼年不再自己拿主意</h3><span class="tag done">已完成</span><span class="tag milestone">M54</span></div>
+          <ul class="ms-list">
+            <li><b>双门槛</b>：<code>CHOICE_MIN_AGE = 5</code> 之前绝不出现任何抉择界面（0–4 岁只有出生、日常、历史与家长代劳的自动推进）；<code>SELF_DECISION_AGE = 12</code> 与自主迁徙同龄，之前不出现「硬闯／避开／听天由命」这类需要自己拍板的事件。</li>
+            <li><b>根因修复</b>：<code>st_peril</code>（一场擦身而过的祸事）原为 <code>[3,65]</code>，是 57 个选择事件中唯一 3 岁可触发的异常值，改为 <code>[12,65]</code> 并标 <code>self_decision: true</code>；5–11 岁保留发蒙入学、社学、延师入馆等家人代决的求学与家务事件。</li>
+            <li><b>校验把关</b>：<code>validateStatusEvents</code>／<code>validateChoiceEvents</code> 增加年龄下限断言，防止以后再写低龄自主抉择；固定种子与存档回放逐字节一致。</li>
+            <li><b>回归</b>：v1.54 专项 5 项与 v1.21–v1.53 全量 32 个脚本零失败、无 pageerror。</li>
           </ul>
         </div>
         <div class="card">
@@ -1086,7 +1095,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.53 · 开发路线图更新于 2026-12-23</div>
+  <div style="margin-top:6px">当前版本 v1.54 · 开发路线图更新于 2026-12-23</div>
 </footer>
 
 </body>
