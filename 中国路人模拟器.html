@@ -737,6 +737,7 @@
   <script type="application/json" id="mortality-data">{"risk":{"paleo":{"infant":0.085,"child":0.018,"adult":0.014,"elder":0.075,"elderFrom":40,"disease":0.045},"neolithic":{"infant":0.055,"child":0.012,"adult":0.008,"elder":0.055,"elderFrom":45,"disease":0.036},"xia":{"infant":0.048,"child":0.01,"adult":0.007,"elder":0.048,"elderFrom":48,"disease":0.032},"shang":{"infant":0.048,"child":0.01,"adult":0.007,"elder":0.048,"elderFrom":48,"disease":0.032},"xizhou":{"infant":0.042,"child":0.009,"adult":0.006,"elder":0.045,"elderFrom":50,"disease":0.028},"chunqiu":{"infant":0.042,"child":0.009,"adult":0.006,"elder":0.045,"elderFrom":50,"disease":0.028},"zhanguo":{"infant":0.042,"child":0.009,"adult":0.007,"elder":0.045,"elderFrom":50,"disease":0.028},"qin":{"infant":0.042,"child":0.009,"adult":0.006,"elder":0.045,"elderFrom":50,"disease":0.028},"xihan":{"infant":0.04,"child":0.008,"adult":0.006,"elder":0.044,"elderFrom":50,"disease":0.027},"xin":{"infant":0.048,"child":0.01,"adult":0.008,"elder":0.05,"elderFrom":50,"disease":0.032},"donghan":{"infant":0.04,"child":0.008,"adult":0.006,"elder":0.044,"elderFrom":50,"disease":0.027},"sanguo":{"infant":0.048,"child":0.01,"adult":0.008,"elder":0.05,"elderFrom":50,"disease":0.032},"xijin":{"infant":0.046,"child":0.009,"adult":0.007,"elder":0.048,"elderFrom":50,"disease":0.03},"dongjin":{"infant":0.046,"child":0.009,"adult":0.007,"elder":0.048,"elderFrom":50,"disease":0.03},"nanbeichao":{"infant":0.046,"child":0.009,"adult":0.007,"elder":0.048,"elderFrom":50,"disease":0.03},"sui":{"infant":0.036,"child":0.007,"adult":0.005,"elder":0.04,"elderFrom":52,"disease":0.024},"tang":{"infant":0.032,"child":0.006,"adult":0.004,"elder":0.038,"elderFrom":52,"disease":0.022},"wudai":{"infant":0.044,"child":0.008,"adult":0.007,"elder":0.046,"elderFrom":52,"disease":0.03},"beisong":{"infant":0.03,"child":0.006,"adult":0.004,"elder":0.036,"elderFrom":55,"disease":0.02},"nansong":{"infant":0.03,"child":0.006,"adult":0.004,"elder":0.036,"elderFrom":55,"disease":0.02},"yuan":{"infant":0.034,"child":0.006,"adult":0.005,"elder":0.038,"elderFrom":55,"disease":0.023},"ming":{"infant":0.028,"child":0.005,"adult":0.004,"elder":0.034,"elderFrom":55,"disease":0.019},"qing":{"infant":0.026,"child":0.005,"adult":0.004,"elder":0.034,"elderFrom":55,"disease":0.018},"republic":{"infant":0.02,"child":0.003,"adult":0.003,"elder":0.03,"elderFrom":58,"disease":0.015},"voucher":{"infant":0.006,"child":0.001,"adult":0.001,"elder":0.024,"elderFrom":60,"disease":0.011},"reform":{"infant":0.0025,"child":0.0005,"adult":0.0008,"elder":0.02,"elderFrom":60,"disease":0.009},"rush":{"infant":0.0015,"child":0.0003,"adult":0.0006,"elder":0.018,"elderFrom":62,"disease":0.008},"now":{"infant":0.0012,"child":0.0003,"adult":0.0005,"elder":0.017,"elderFrom":62,"disease":0.008}},"illnessTags":["ill_cold","ill_fever","ill_dysentery","ill_wound","ill_tb","ill_epidemic"],"diseases":[{"id":"dis_cold","tag":"ill_cold","name":"风寒","main":"一场风寒压下来，你烧了两日，浑身发沉。","sub":"躲不过夜里的凉，鼻塞得连饭都尝不出味。","stat_mod":{"health":-1,"will":-1},"age_range":[0,80],"weight":100},{"id":"dis_fever","tag":"ill_fever","name":"热病","main":"热病来得急，额头烫得厉害，人一阵阵发昏。","sub":"茶水喂不进几口，全靠身子自己扛。","stat_mod":{"health":-2,"will":-1},"age_range":[0,80],"weight":90},{"id":"dis_dysentery","tag":"ill_dysentery","name":"痢疾","main":"肚子绞着疼，一趟趟跑不动，腿都软了。","sub":"喝的水不干净，这病在族里传得很快。","stat_mod":{"health":-2},"age_range":[0,80],"weight":80},{"id":"dis_wound","tag":"ill_wound","name":"伤创","main":"一处伤口迟迟不收口，红肿着发疼。","sub":"泥灰进了肉里，稍一用力便渗血。","stat_mod":{"health":-1,"will":-1},"age_range":[0,80],"weight":85},{"id":"dis_chill_paleo","tag":"ill_cold","name":"寒疾","main":"寒气钻进骨头，你蜷在火边发抖，咳个不停。","sub":"这个冬天的风比往年更往人身上扎。","stat_mod":{"health":-2,"will":-1},"age_range":[0,80],"weight":110,"era_ids":["paleo"]},{"id":"dis_bite_paleo","tag":"ill_wound","name":"兽伤","main":"林子里擦过一头野兽，臂上撕开一道口子。","sub":"用草药糊了，仍肿了几日，不敢碰水。","stat_mod":{"health":-2,"will":-1},"age_range":[0,80],"weight":90,"era_ids":["paleo"]},{"id":"dis_wind_neo","tag":"ill_cold","name":"湿寒","main":"干栏下潮气重，你咳了半月，胸口发闷。","sub":"雨季里谁都添了些毛病，你家也未能幸免。","stat_mod":{"health":-1},"age_range":[0,80],"weight":100,"era_ids":["neolithic"]},{"id":"dis_pox","tag":"ill_epidemic","name":"痘疫","main":"身上起了一片红疹，接着烧得说不清话。","sub":"村里已有几户闭门不出，这病来得凶。","stat_mod":{"health":-2,"will":-1},"age_range":[0,80],"weight":75,"exclude_era":["paleo","neolithic"]},{"id":"dis_tb","tag":"ill_tb","name":"肺痨","main":"你咳了许久不见好，人一日日瘦下去，午后总觉得乏。","sub":"汤药喝了几十副，痨病却像缠上了身。","stat_mod":{"health":-2,"will":-1},"age_range":[12,80],"weight":65,"exclude_era":["paleo","neolithic"]},{"id":"dis_malaria","tag":"ill_fever","name":"疟疾","main":"隔一阵便一阵冷一阵热，汗把草席都浸透。","sub":"水边的人家一到暑季就躲不开这个。","stat_mod":{"health":-2},"age_range":[0,80],"weight":70,"exclude_era":["paleo","now","rush","reform"]},{"id":"dis_cholera","tag":"ill_dysentery","name":"时疫","main":"上吐下泻折腾了一整夜，人几乎脱了力。","sub":"这阵时疫闹得凶，井水都得煮开了才敢喝。","stat_mod":{"health":-2,"will":-1},"age_range":[0,80],"weight":60,"era_ids":["republic","voucher","reform"]},{"id":"dis_flu","tag":"ill_epidemic","name":"流感","main":"一场高烧带得浑身酸痛，躺了好几日才起身。","sub":"街上报上都在说这一季的传染病。","stat_mod":{"health":-1,"will":-1},"age_range":[0,80],"weight":85,"era_ids":["republic","voucher","reform","rush","now"]},{"id":"dis_pneumonia","tag":"ill_tb","name":"肺炎","main":"咳得胸口发疼，喘不上气，被送去看了一回。","sub":"打了针、吃了药，慢慢才把气息匀回来。","stat_mod":{"health":-2},"age_range":[0,80],"weight":60,"era_ids":["voucher","reform","rush","now"]}],"deaths":[{"id":"dt_infant_paleo","cause":"infant","main":"那个冬天太长，你没能熬到开春。","sub":"母亲把你裹在怀里坐了一整夜，天亮时火塘还亮着。","age_range":[0,4],"weight":140,"era_ids":["paleo"]},{"id":"dt_infant_fever_paleo","cause":"infant","main":"一场热病来得太急，你没撑过几日。","sub":"族里祭过一回，把火塘添得旺了些。","age_range":[0,4],"weight":120,"era_ids":["paleo"]},{"id":"dt_infant_neo","cause":"infant","main":"你没熬过那场病，走的时候还不会说话。","sub":"干栏屋里静了下来，母亲把你的小衣裳收了很久。","age_range":[0,4],"weight":130,"era_ids":["neolithic"]},{"id":"dt_infant_old","cause":"infant","main":"你夭折在襁褓里，没来得及长大。","sub":"家里人把你葬在坡上，往后许多年仍记得那一日。","age_range":[0,4],"weight":110,"exclude_era":["paleo","neolithic","voucher","reform","rush","now"]},{"id":"dt_infant_modern","cause":"infant","main":"一场急病来得猝不及防，你没能挺过去。","sub":"屋里静得只剩钟声，谁都不愿多说一句。","age_range":[0,4],"weight":80,"era_ids":["voucher","reform","rush","now"]},{"id":"dt_ill_fever","cause":"illness","main":"热病拖了半月，你终于没能撑住。","sub":"最后一夜你阖着眼，呼吸慢慢轻了下去。","age_range":[0,80],"weight":110,"exclude_era":["voucher","reform","rush","now"]},{"id":"dt_ill_tb","cause":"illness","main":"肺痨耗到了尽头，你连咳的力气也没有了。","sub":"窗外的天亮了又暗，你没能再等到下一回。","age_range":[15,80],"weight":95,"exclude_era":["paleo","neolithic"]},{"id":"dt_ill_epidemic","cause":"illness","main":"疫病漫过这一带，你也没能躲开。","sub":"村里安静下来，只剩风吹过空巷。","age_range":[0,80],"weight":100,"exclude_era":["paleo","neolithic"]},{"id":"dt_ill_exhaust","cause":"illness","main":"身子终于熬空了，连病都压不住了。","sub":"这些年的劳损与病痛，到这一刻一并算清。","age_range":[0,80],"weight":90},{"id":"dt_ill_modern","cause":"illness","main":"病势终究没能挽回。","sub":"亲人守在床边，握着你的手，直到最后。","age_range":[0,80],"weight":90,"era_ids":["voucher","reform","rush","now"]},{"id":"dt_peril_beast","cause":"peril","main":"那回围猎没能回来，林子合上了缺口。","sub":"火塘边多留了一堆柴，却再没人等到你。","age_range":[10,60],"weight":100,"era_ids":["paleo"]},{"id":"dt_peril_cold","cause":"peril","main":"寒夜太长，火塘终于没能守到天亮。","sub":"雪落下来，盖住了旧脚印。","age_range":[5,70],"weight":90,"era_ids":["paleo","neolithic"]},{"id":"dt_peril_clash","cause":"peril","main":"部落间起了争斗，你在乱里受了致命的伤。","sub":"水源还在，人却没能再一起分肉。","age_range":[14,55],"weight":85,"era_ids":["paleo","neolithic"]},{"id":"dt_peril_fall","cause":"peril","main":"夜里从干栏上跌下来，再没站起来。","sub":"木桩还立着，水声照旧响了一夜。","age_range":[3,70],"weight":70,"era_ids":["neolithic"]},{"id":"dt_famine","cause":"famine","main":"荒岁里断了粮，你没能熬过这一季。","sub":"田埂空着，锅里也空着。","age_range":[0,80],"weight":75,"exclude_era":["paleo","neolithic","voucher","reform","rush","now"]},{"id":"dt_accident","cause":"accident","main":"一场谁也没料到的意外，截断了这一程。","sub":"日子本来照常，忽然就停在了这一天。","age_range":[0,80],"weight":70,"era_ids":["republic","voucher","reform","rush","now"]},{"id":"dt_old_quiet","cause":"old","main":"某个清晨，你没能再醒来。","sub":"前一晚你还同人说笑，睡里慢慢停了呼吸。","age_range":[55,80],"weight":120},{"id":"dt_old_sleep","cause":"old","main":"你睡梦里慢慢走完了最后一段路。","sub":"天光落在门槛上，屋里很安静。","age_range":[55,80],"weight":110,"exclude_era":["paleo","neolithic"]}]}</script>
   <script type="application/json" id="keju-data">{"startYear":605,"endYear":1905,"maxTries":5,"subjects":{"jinshi":{"name":"进士科","content":"时务策、诗赋","since":605,"until":1901,"minLearning":4},"mingjing":{"name":"明经科","content":"帖经、墨义，试四书五经","since":605,"until":1127,"minLearning":3},"xiucai":{"name":"秀才科","content":"方略策五条","since":605,"until":650,"minLearning":4},"mingfa":{"name":"明法科","content":"律令、断案","since":622,"until":907,"minLearning":3},"mingshu":{"name":"明书科","content":"明字、书法字学","since":622,"until":907,"minLearning":2},"mingsuan":{"name":"明算科","content":"《九章算术》等算学","since":622,"until":907,"minLearning":2},"kaoyuanli":{"name":"开元礼科","content":"《开元礼》仪制","since":736,"until":907,"minLearning":3},"daoju":{"name":"道举科","content":"《老子》《庄子》","since":741,"until":907,"minLearning":3},"tongzi":{"name":"童子科","content":"幼童诵经","since":622,"until":907,"minLearning":2},"zhiju":{"name":"制举","content":"贤良方正、下笔万言等皇帝特诏","since":680,"until":1127,"minLearning":3},"bohongci":{"name":"博学宏词科","content":"诏敕表赞，择进士之尤者","since":738,"until":907,"minLearning":5},"wuju":{"name":"武举","content":"马射、步射、马枪、负重、武经","since":702,"until":1905,"minLearning":0,"needHealth":5},"jingyi":{"name":"经义","content":"四书五经义理、策论","since":1071,"until":1901,"minLearning":3},"sishiwujing":{"name":"四书五经（八股）","content":"四书五经命题八股文","since":1384,"until":1901,"minLearning":3},"celun":{"name":"经义策论","content":"废八股后试经义、时务策论","since":1901,"until":1904,"minLearning":3},"xuetang":{"name":"新式学堂","content":"癸卯学制，算学、格致、史地、外文","since":1904,"until":1905,"minLearning":2}},"regimes":[{"id":"sui","name":"隋 · 进士科初立","start":605,"end":618,"cycle":1,"openBase":605,"stages":["州郡荐举","省试"],"subjects":["jinshi","mingjing","xiucai"],"admit":{"jinshi":0.02,"mingjing":0.1,"xiucai":0.02},"yinShare":0.45,"juanShare":0,"minLearning":3,"office":"及第者由吏部注拟州县官，然隋代仍重州郡荐举，门第余荫未远。"},{"id":"tang_early","name":"唐初 · 投牒自举","start":619,"end":689,"cycle":1,"openBase":622,"stages":["解试","省试","吏部选试"],"subjects":["jinshi","mingjing","mingsuan","mingfa","mingshu","tongzi","xiucai","zhiju"],"admit":{"jinshi":0.02,"mingjing":0.12,"xiucai":0.015,"mingfa":0.09,"mingshu":0.08,"mingsuan":0.07,"tongzi":0.1,"zhiju":0.05},"yinShare":0.3,"juanShare":0,"minLearning":3,"office":"登第后仍须过吏部「身言书判」选试，中方授校书郎、县尉；落选者多入节度使幕府。行卷延誉、公卿荐举仍是入仕要津。"},{"id":"tang_wu","name":"武周至盛唐 · 殿试与武举","start":690,"end":735,"cycle":1,"openBase":690,"stages":["解试","省试","殿试","吏部选试"],"subjects":["jinshi","mingjing","wuju","mingsuan","mingfa","mingshu","tongzi","zhiju"],"admit":{"jinshi":0.025,"mingjing":0.13,"mingfa":0.09,"mingshu":0.08,"mingsuan":0.07,"tongzi":0.1,"zhiju":0.08,"wuju":0.08},"yinShare":0.3,"juanShare":0,"minLearning":3,"office":"殿试由天子亲策定名次，仍须吏部选试方授官；武举由兵部主考，高第者授折冲、果毅等武职。制举破格，白身亦可应。"},{"id":"tang_xuan","name":"唐玄宗以后 · 礼部主考与诗赋取士","start":736,"end":907,"cycle":1,"openBase":736,"stages":["解试","礼部试","殿试","吏部选试"],"subjects":["jinshi","mingjing","mingsuan","bohongci","wuju","mingfa","mingshu","kaoyuanli","daoju","tongzi","zhiju"],"admit":{"jinshi":0.02,"mingjing":0.12,"mingfa":0.08,"mingshu":0.07,"mingsuan":0.06,"kaoyuanli":0.08,"daoju":0.07,"tongzi":0.09,"zhiju":0.06,"bohongci":0.03,"wuju":0.07},"yinShare":0.32,"juanShare":0,"minLearning":3,"office":"贡举归礼部侍郎，进士重诗赋，「三十老明经，五十少进士」。中进士复登博学宏词科者，可径授集贤殿正字等清官；余仍待吏部选试。"},{"id":"wudai","name":"五代 · 科举未坠","start":908,"end":960,"cycle":1,"openBase":908,"stages":["解试","省试"],"subjects":["jinshi","mingjing","mingfa","mingsuan","zhiju"],"admit":{"jinshi":0.025,"mingjing":0.12,"mingfa":0.08,"mingsuan":0.06,"zhiju":0.05},"yinShare":0.45,"juanShare":0,"minLearning":3,"office":"武人秉政，取士规模减于唐，然贡举未绝；后周世宗颁贡举条式，为宋制所本。"},{"id":"song_early","name":"宋初 · 殿试定制","start":961,"end":976,"cycle":1,"openBase":961,"stages":["解试","省试","殿试"],"subjects":["jinshi","mingjing","mingfa","zhiju","wuju"],"admit":{"jinshi":0.04,"mingjing":0.1,"mingfa":0.09,"zhiju":0.05,"wuju":0.06},"yinShare":0.42,"juanShare":0,"minLearning":3,"office":"开宝六年后殿试为常制，及第者称「天子门生」，不得再拜考官为师门；登第即授官，不复试吏部。"},{"id":"song_expand","name":"北宋 · 扩招、糊名与荫补","start":977,"end":1065,"cycle":1,"openBase":977,"stages":["州试","省试","殿试"],"subjects":["jinshi","mingjing","mingfa","zhiju","wuju"],"admit":{"jinshi":0.08,"mingjing":0.14,"mingfa":0.11,"zhiju":0.06,"wuju":0.07},"yinShare":0.52,"juanShare":0.01,"minLearning":3,"office":"太平兴国二年一榜尽赐及第，进士分三甲，每科动辄数百人；殿试糊名，另开特奏名收屡试不第者。荫补之滥为历代之最，宰相大礼可荫十人，孤寒之士常十年不得一任。"},{"id":"song_reform","name":"北宋后期 · 三年一贡与改官","start":1066,"end":1127,"cycle":3,"openBase":1066,"stages":["州试","省试","殿试"],"subjects":["jinshi","jingyi","mingjing","zhiju","wuju"],"admit":{"jinshi":0.07,"jingyi":0.09,"mingjing":0.11,"zhiju":0.05,"wuju":0.07},"yinShare":0.52,"juanShare":0.01,"minLearning":3,"office":"治平三年定三年一贡；熙宁间行三舍法、罢诗赋改试经义策论。官、职、差遣三分：寄禄官定俸，馆职为清衔，差遣方掌实职。文官分选人（外官）、京官、升朝官，选人须磨勘并有五举主保荐「改官」方入京朝；进士出身升转优于荫补、进纳等杂流。"},{"id":"nansong","name":"南宋 · 特奏名与荫补","start":1128,"end":1278,"cycle":3,"openBase":1128,"stages":["州试","省试","殿试"],"subjects":["jinshi","jingyi","mingjing","zhiju","wuju"],"admit":{"jinshi":0.07,"jingyi":0.09,"mingjing":0.1,"zhiju":0.05,"wuju":0.06},"yinShare":0.55,"juanShare":0.02,"minLearning":3,"office":"沿三年一贡与殿试三甲，特奏名与荫补益滥，员多阙少，候差遣者常待二三年。"},{"id":"yuan_pre","name":"元初 · 科举停废","start":1279,"end":1312,"cycle":0,"openBase":1279,"stages":[],"subjects":[],"admit":{},"yinShare":0.85,"juanShare":0,"minLearning":0,"office":"灭宋后数十年不设科举，入仕多凭世荫、吏员出职与荐举。"},{"id":"yuan","name":"元 · 延祐复科与左右榜","start":1313,"end":1367,"cycle":3,"openBase":1315,"stages":["乡试","会试","殿试"],"subjects":["jingyi","wuju"],"admit":{"jingyi":0.03,"wuju":0.03},"yinShare":0.7,"juanShare":0,"minLearning":3,"office":"皇庆二年复科，以朱熹《四书集注》为定本；延祐二年首科分左右榜，蒙古色目居右榜（考两场），汉人南人居左榜（考三场），每科仅取进士数十人。科举出身品级不高，世荫与吏员仍是入仕大宗。"},{"id":"ming","name":"明 · 八股取士与四级考试","start":1368,"end":1643,"cycle":3,"openBase":1384,"stages":["童试","乡试","会试","殿试"],"subjects":["sishiwujing","wuju"],"admit":{"sishiwujing":0.05,"wuju":0.05},"yinShare":0.25,"juanShare":0.06,"minLearning":3,"office":"童试取秀才，乡试（子卯午酉，秋闱）取举人约百分之四五，会试（春闱）取贡士约百分之五至十，殿试不黜落、分三甲：一甲授翰林院修撰、编修，二甲三甲选庶吉士或授六部主事、知县。会试分南北卷；监生有恩监、荫监、例监（捐监），例监虽可应乡试，时称「杂流」。"},{"id":"qing_early","name":"清 · 沿明制与捐纳成系统","start":1644,"end":1900,"cycle":3,"openBase":1646,"stages":["童试","乡试","会试","殿试"],"subjects":["sishiwujing","wuju"],"admit":{"sishiwujing":0.055,"wuju":0.05},"yinShare":0.2,"juanShare":0.15,"minLearning":3,"office":"沿明四级与八股，满汉分榜旋复合榜，「旗人不占鼎甲」；一甲授翰林修撰、编修，余点庶吉士或授主事、知县。举人三科不第可赴「大挑」拣选知县、教职。荫监（恩荫、难荫）、例监（捐监）、捐官皆成定制，纳捐者多候补虚衔，士林轻之。"},{"id":"qing_reform","name":"清末新政 · 废八股与兴学堂","start":1901,"end":1904,"cycle":3,"openBase":1901,"stages":["童试","乡试","会试","殿试","学堂"],"subjects":["celun","wuju","xuetang"],"admit":{"celun":0.07,"wuju":0.05,"xuetang":0.1},"yinShare":0.18,"juanShare":0.15,"minLearning":3,"office":"1901 年废八股改试经义策论，1904 年颁癸卯学制，新式学堂毕业可授举人、进士出身；捐纳与荫监仍旧，旧制已至末路。"},{"id":"abolished","name":"科举既废 · 专办学堂","start":1905,"end":1912,"cycle":0,"openBase":1905,"stages":[],"subjects":[],"admit":{},"yinShare":0,"juanShare":0,"minLearning":0,"office":"光绪三十一年九月二日诏停乡会试及岁科试，自 605 年设进士科起的一千三百年科举终结，出仕改由新式学堂与留学出身。"}]}</script>
 <script type="application/json" id="yinbu-data">{"endYear":1905,"highRankTags":["gui","elite"],"midRankTags":["official"],"minWealth":{"high":6,"mid":4},"deathAge":{"high":[30,38],"mid":[26,36]},"youyou":{"startAge":6,"step":5},"youyouTexts":["父亲调任{to}，你随家眷一道上路。驿馆、渡口与沿途的风土，都一点点记进了心里。","父亲升迁赴{to}，家中车马齐整，你坐在车里翻书，间或掀帘看一眼外头的州县。","这一回随父亲到{to}，衙署旁的巷子、市集与学宫，你都慢慢走熟了。","父亲改任{to}，一路馆驿相迎，你不必为生计操心，只管跟着见识世面。"],"youyouSub":"仕宦人家的子弟，少年多半这样随父辗转，见闻比同龄人宽些。","mourningText":"父亲在{place}任上病故。往日随父宦游的日子到此为止，你依制在家守制。","mourningSub":"丧事办得体面，门第与旧属都还在，只是从此再没有父亲替你担着了。","yinText":"丧事刚过，家中便凭父亲的官爵替你报了荫补，不消再应科场，你由此踏进仕途。","offices":[{"max":221,"high":"以父勋袭爵，或以任子入郎，凭门第起家，不必由乡里推举。","mid":"以父任补一邑佐吏，沿袭父辈官属，慢慢熬出资历。"},{"max":618,"high":"门阀余荫，起家秘书郎、著作佐郎或州郡中正，清望自与寒门不同。","mid":"凭父祖官爵任子补州郡主簿、功曹，先入仕籍再图迁转。"},{"max":907,"high":"以父荫补秘书省校书郎，校雠秘阁典籍；清要之职不由科场而得。","mid":"凭父祖余荫补一州县佐贰或武职，不必由科场出身。"},{"max":1279,"high":"荫补太常寺太祝、将作监丞一类京职，然须历考课、得举主保荐方得改官，官、职、差遣三分。","mid":"以父荫补监当、监税或州县幕职，品级不高，须磨勘改官方入京朝。"},{"max":1367,"high":"以父荫补怯薛或世侯属官，班次视族属高下，汉人南人次于蒙古色目。","mid":"荫补州县教职、巡检等职，须凭资历依次候缺。"},{"max":1905,"high":"恩荫入国子监为荫监，候补县丞、主簿或教职，时称恩荫出身，不得翰林清选。","mid":"凭父祖恩荫入监为荫监，可候补佐贰杂职，升迁多受资荫限制。"}],"suppressEvents":["ch_child_chore","ch_child_book_old","ch_child_book_new","ch_teen_apprentice","ch_adult_job_old","ch_adult_job_republic","ch_adult_job_plan","ch_adult_job_reform","ch_adult_job_modern","ch_adult_famine","ch_neo_field","ch_neo_kiln","ch_pa_hunt"]}</script>
+  <script type="application/json" id="gender-data">{"femaleKeju":{"banStart":605,"banEnd":1905,"exception":{"start":1851,"end":1864,"era":"qing","name":"太平天国女科","note":"1853年定都天京后开女科，傅善祥中女状元，为帝制时代唯一一次正式女科"},"note":"605—1905 女子不得应科举、荫补与捐官；唯太平天国时期开女科"},"femaleOffice":[{"id":"fo_beiqi","title":"女侍中","name":"女侍中","era_ids":["nanbeichao"],"min_year":550,"max_year":577,"weight":8,"min_wealth":4,"min_learning":1,"require_tags_any":["official","gui","elite","noble"],"main":"内廷传下牒文，择贵戚世家女子入侍，你被点中，授女侍中。","sub":"北齐承鲜卑旧俗，内命妇与女侍中得预闻内廷之事，多出门第。","office":"以门第入内廷，授女侍中，预闻内政。"},{"id":"fo_tang","title":"尚宫局女官","name":"六尚女官","era_ids":["tang"],"min_year":618,"max_year":907,"weight":10,"min_wealth":4,"min_learning":2,"require_tags_any":["official","gui","elite","literacy"],"main":"尚宫局考选女官，你以世家出身、略通书算入选，掌内廷笺奏。","sub":"唐制尚宫、尚仪、尚服等六尚分职，女官得循资迁转，仍重门第。","office":"入尚宫局为女官，掌内廷文书笺奏。"},{"id":"fo_wancheng","title":"掖庭特起","name":"掌诏敕","era_ids":["tang"],"min_year":700,"max_year":760,"weight":1,"min_learning":3,"special":"wancheng","require_tags_any":["stigma","orphan","bookish","literacy","jian"],"main":"掖庭里你的诗文传到御前，天子惜才，特命掌诏敕，不复循门第之例。","sub":"上官婉儿以罪臣遗孤入掖庭而掌诏命，是唐代女官里罕见的特例。","office":"以文才特起，掌诏敕，时人比之上官婉儿。"},{"id":"fo_other","title":"内廷女史","name":"女史","era_ids":["sui","beisong","nansong","yuan","ming","qing"],"weight":1,"min_wealth":6,"min_learning":3,"require_tags_any":["official","gui","elite"],"main":"宫中挑识字且出身清白的女子充女史，你被族中举荐入内。","sub":"此后各朝女官渐成闲职，非世家勋贵难以得入，也难得预闻政事。","office":"以门第入内廷为女史，掌誊录与起居。"}],"femaleFlavor":[{"id":"fl_f_mulberry","title":"采桑","type":"flavor","main":"日头还没高，你挎着竹篓去桑园。","sub":"桑叶沾着露水，指尖绿了一上午。","age_range":[7,40],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming"],"weight":22,"require_gender":"female"},{"id":"fl_f_weeding","title":"薅草","type":"flavor","main":"田里的草长得快，你弯着腰一行行薅过去。","sub":"日头晒得后背发烫，裤脚全是泥。","age_range":[9,55],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing"],"weight":22,"require_gender":"female"},{"id":"fl_f_thresh","title":"晒谷","type":"flavor","main":"你把谷摊在场上，拿木耙一遍遍翻。","sub":"风起时糠皮扬开，满院子都是新粮的气味。","age_range":[10,60],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing"],"weight":20,"require_gender":"female"},{"id":"fl_f_pound","title":"舂米","type":"flavor","main":"石臼一声一声闷响，你扶着杵把米舂白。","sub":"臂膀酸得抬不起来，灶上却等着下锅。","age_range":[10,55],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming"],"weight":18,"require_gender":"female"},{"id":"fl_f_poultry","title":"喂鸡","type":"flavor","main":"天刚亮你就撒了把谷，鸡群围拢过来。","sub":"篱笆缝里还捡到两枚温热的蛋。","age_range":[6,35],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing"],"weight":16,"require_gender":"female"},{"id":"fl_f_field","title":"下地","type":"flavor","main":"春耕时你也能搭把手，扶犁或送饭到田头。","sub":"家里人手紧，能多干一样是一样。","age_range":[12,55],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming"],"weight":20,"require_gender":"female"},{"id":"fl_f_spin","title":"纺线","type":"flavor","main":"纺车吱呀转着，你把棉花抽成细细的线。","sub":"一锭接一锭绕满，窗外的天色慢慢暗了。","age_range":[8,60],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming"],"weight":24,"require_gender":"female"},{"id":"fl_f_weave","title":"织布","type":"flavor","main":"织机一梭一梭来回，布匹一寸寸长出来。","sub":"经线绷得紧，你盯着错了一根便拆半天。","age_range":[12,65],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming"],"weight":24,"require_gender":"female"},{"id":"fl_f_dye","title":"染布","type":"flavor","main":"布下进染缸，捞起来时颜色深了一层。","sub":"晾在竹竿上随风摆，院子里都是靛蓝味。","age_range":[14,55],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming"],"weight":16,"require_gender":"female"},{"id":"fl_f_sew","title":"缝补","type":"flavor","main":"灯下你穿针引线，把磨破的衣膝补厚。","sub":"针脚细密，一件旧衣裳又能多穿两年。","age_range":[8,65],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic"],"weight":20,"require_gender":"female"},{"id":"fl_f_embroidery","title":"女红","type":"flavor","main":"你伏在案上绣鞋面，针线走得不急不缓。","sub":"花样是照着邻里借来的样子描的。","age_range":[8,40],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming"],"weight":16,"require_gender":"female"},{"id":"fl_f_pregnant","title":"怀胎","type":"flavor","main":"入秋后你身子渐渐沉了，家里人说话都放轻了声。","sub":"灶上多添了一碗热汤，活计也分了些给别人。","age_range":[16,42],"era_pool":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":20,"require_gender":"female"},{"id":"fl_f_childbirth","title":"临盆","type":"flavor","main":"屋里守了一夜，天亮时听见一声啼哭。","sub":"接生的人把你扶稳，窗纸外已有人报信去了。","age_range":[16,42],"era_pool":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":20,"require_gender":"female"},{"id":"fl_f_confinement","title":"坐月子","type":"flavor","main":"你裹着被子靠在炕上，月子里不许沾凉水。","sub":"亲戚送来红糖与鸡蛋，屋里暖得发闷。","age_range":[16,42],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher"],"weight":18,"require_gender":"female"},{"id":"fl_f_nurture","title":"带孩子","type":"flavor","main":"你把孩子背在身上，一边淘米一边哄。","sub":"等他睡沉了，才腾出手把没做完的活补上。","age_range":[18,55],"era_pool":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":18,"require_gender":"female"},{"id":"fl_f_footbind","title":"裹脚","type":"flavor","main":"母亲替你缠了布，说大脚姑娘不好寻人家。","sub":"脚背一日比一日紧，走路得扶着墙慢慢挪。","age_range":[5,12],"era_pool":["nansong","yuan","ming","qing"],"weight":14,"require_gender":"female"},{"id":"fl_f_unbind","title":"放足","type":"flavor","main":"街上贴了放足的告示，你把缠了多年的布解开。","sub":"脚一时竟不敢落地，慢慢才重新学会走远路。","age_range":[12,45],"era_pool":["qing","republic"],"weight":12,"require_gender":"female"},{"id":"fl_f_girlschool","title":"女学","type":"flavor","main":"城里办起女子学堂，家里犹豫了几天还是让你去。","sub":"识得几个字后，你开始能自己读告示与书信。","age_range":[7,20],"era_pool":["qing","republic"],"weight":14,"require_gender":"female","min_year":1898,"max_year":1949},{"id":"fl_f_factory","title":"进厂","type":"flavor","main":"纺织厂招女工，你跟着同乡报了名。","sub":"机器声整日不停，下班时耳朵里还嗡嗡响。","age_range":[16,45],"era_pool":["republic","voucher"],"weight":16,"require_gender":"female"},{"id":"fl_f_halfsky","title":"下田","type":"flavor","main":"队里分了工，妇女也照样下田挣工分。","sub":"收工时晒得满脸通红，回家还得生火做饭。","age_range":[16,55],"era_pool":["voucher","reform"],"weight":16,"require_gender":"female"},{"id":"fl_f_office","title":"坐班","type":"flavor","main":"你在单位里管着档案与收发，日子按钟点走。","sub":"窗台上养了盆花，抽屉里锁着饭票。","age_range":[18,55],"era_pool":["voucher","reform","rush"],"weight":14,"require_gender":"female"},{"id":"fl_f_lady_read","title":"闺中读书","type":"flavor","main":"家中藏书不少，你跟着兄长认了几行字。","sub":"父亲说女子识字不为应考，只为明理。","age_range":[6,22],"era_pool":["xihan","donghan","nanbeichao","sui","tang","beisong","nansong","ming","qing"],"weight":14,"require_gender":"female","require_tags_any":["official","gui","elite","literacy","bookish"]},{"id":"fl_f_lady_manage","title":"理家","type":"flavor","main":"母亲把账册交到你手里，米面柴火都要盘算。","sub":"逢年过节待客、上下打点，你渐渐摸清了门道。","age_range":[16,50],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing"],"weight":14,"require_gender":"female","require_tags_any":["wealthy","official","gui","elite","landlord"]},{"id":"fl_f_lady_music","title":"习琴","type":"flavor","main":"请来的先生教了几个月琴，指法总算顺了。","sub":"逢着家宴抚一曲，满座都安静下来。","age_range":[8,28],"era_pool":["chunqiu","zhanguo","xihan","donghan","nanbeichao","sui","tang","beisong","nansong","ming","qing"],"weight":12,"require_gender":"female","require_tags_any":["gui","elite","wealthy","bookish"]}]}</script>
         
     <script id="engine">
     "use strict";
@@ -824,7 +825,8 @@
       guanyou:     { learning: 1, wealthShield: 1, risk: 0.85, moveChance: 0.03, score: 1,
         note: "随父宦游，父俸供养、见闻日广，劳作谋生与病痛都来得轻些；父丧后须丁忧去任" },
       mourning:    { risk: 0.9, score: -1, note: "父丧守制，丁忧期间不应科举、不谋新职，待荫补起复" },
-      prodigy:     { learning: 1, score: 1, note: "少慧早达，读书机缘频仍，科场亦占先；偶有神童召试特赐出身之遇" }
+      prodigy:     { learning: 1, score: 1, note: "少慧早达，读书机缘频仍，科场亦占先；偶有神童召试特赐出身之遇" },
+      nvguan:      { score: 2, wealthGain: 1, learning: 1, note: "以内廷女官掌笺奏仪制，门第或文才特起，位虽清贵却受宫闱所限" }
     });
     function effectOf(tags, field, mode = "sum") {
       const vals = (tags ?? []).map((t) => TAG_EFFECTS[t]?.[field]).filter((v) => typeof v === "number");
@@ -960,6 +962,7 @@
       return "补廪食饩，在学宫里熬着资历，等下一科再试。";
     }
     function buildKejuEvent(state, year, reg) {
+      const isFemaleKeju = state.gender === "female";
       const tags = state.tags ?? [];
       const cap = effectiveLearningCap(state);
       const cur = Math.min(state.stats.learning ?? 0, cap);
@@ -980,7 +983,8 @@
       for (const [id, def] of pickedSubs) {
         const chance = kejuChance(state, reg, id);
         const isMartial = id === "wuju";
-        const passMain = (isMartial ? "武场较技，你过关斩将，竟中了" : "放榜那日，你在名册里寻见了自己的名字，中了") + rank.name + "。";
+        const passMain = (isFemaleKeju ? "女科放榜那日，你在名册里寻见了自己的名字，中了女" :
+          (isMartial ? "武场较技，你过关斩将，竟中了" : "放榜那日，你在名册里寻见了自己的名字，中了")) + rank.name + "。";
         const office = kejuOffice(reg, target, def.name, "keju");
         const passOutcome = {
           main: passMain, sub: office, weight: Math.max(0.5, chance * 1000),
@@ -991,15 +995,15 @@
             path: "正途科举", office }
         };
         const failOutcome = {
-          main: isMartial
-            ? "武试的马枪与负重没能拔得头筹，你这一科落了榜。"
-            : "几场考下来，你的卷子终究没能中榜，回程的路走得慢。",
+          main: isFemaleKeju ? "女科几场考下来，你的卷子终究没能中榜，回程的路走得慢。"
+            : (isMartial ? "武试的马枪与负重没能拔得头筹，你这一科落了榜。"
+              : "几场考下来，你的卷子终究没能中榜，回程的路走得慢。"),
           sub: "书还得接着读，下一科再试便是。", weight: 1000,
           stat_mod: { will: -1 }, add_tags: ["bookish"],
           kejuResult: { kind: "fail", subject: def.name, rank: cur, name: "落第", target: cur,
             path: "正途科举", office: "名落孙山，仍以旧身分候下一科。" }
         };
-        options.push({ text: "应" + def.name + "（" + def.content + "）",
+        options.push({ text: "应" + (isFemaleKeju ? "女科·" : "") + def.name + "（" + def.content + "）",
           outcomes: [passOutcome, failOutcome] });
       }
       if ((reg.yinShare ?? 0) > 0 && !state.father?.yinGiven &&
@@ -1255,7 +1259,9 @@
       const start = world.initial_age ?? 0;
       return timelineAge + (identity.entry_age ?? start) - start;
     }
-    const FLAVOR_EVENTS = JSON.parse(document.getElementById("flavor-events-data").textContent);
+    const GENDER_DATA = JSON.parse(document.getElementById("gender-data").textContent);
+    const FLAVOR_EVENTS = [...JSON.parse(document.getElementById("flavor-events-data").textContent),
+      ...(GENDER_DATA.femaleFlavor ?? [])];
     const weightOf = (item) => item.weight ?? 1;
     const weights = (entries, label) => {
       if (!entries.every((item) => Number.isFinite(weightOf(item)) && weightOf(item) > 0)) {
@@ -1315,6 +1321,8 @@
       if (requirements.era_ids && !requirements.era_ids.includes(state.eraId)) return false;
       if ((requirements.exclude_era ?? []).includes(state.eraId)) return false;
       if (requirements.require_identity && !requirements.require_identity.includes(state.identityId)) return false;
+      if (requirements.require_gender && state.gender !== requirements.require_gender) return false;
+      if ((requirements.exclude_gender ?? []).includes(state.gender)) return false;
       const fired = state.triggeredEvents ?? [];
       if ((requirements.require_events ?? []).some((id) => !fired.includes(id))) return false;
       if ((requirements.exclude_events ?? []).some((id) => fired.includes(id))) return false;
@@ -1530,6 +1538,7 @@
       validateKeju();
       validateYinbu();
       validateLearningRarity();
+      validateGender();
     }
 
     function validateLearningRarity() {
@@ -1565,6 +1574,30 @@
         assert(STATUS_EVENTS.find((e) => e.id === id)?.min_aptitude === 2, "书香专属机缘门槛缺失：" + id);
     }
 
+    function validateGender() {
+      const assert = (condition, description) => { if (!condition) throw new Error(description); };
+      const eraIds = new Set(ERA_MACROS.all);
+      const ban = GENDER_DATA.femaleKeju;
+      assert(ban.banStart === 605 && ban.banEnd === 1905, "女子禁科年限应为 605—1905");
+      assert(ban.exception.start >= ban.banStart && ban.exception.end <= ban.banEnd,
+        "太平天国女科例外须落在禁科期内");
+      const ids = new Set();
+      for (const ev of GENDER_DATA.femaleFlavor) {
+        assert(ev.id && !ids.has(ev.id), "女性风味事件 ID 缺失或重复：" + ev.id);
+        ids.add(ev.id);
+        assert(ev.require_gender === "female", "女性风味事件须限定性别：" + ev.id);
+        for (const eraId of ev.era_pool ?? []) assert(eraIds.has(eraId), "女性风味事件年代无效：" + ev.id + "/" + eraId);
+      }
+      const foIds = new Set();
+      for (const fo of GENDER_DATA.femaleOffice) {
+        assert(fo.id && !foIds.has(fo.id), "女官条目 ID 缺失或重复：" + fo.id);
+        foIds.add(fo.id);
+        assert(fo.weight > 0 && fo.weight <= 15, "女官机缘须为小概率：" + fo.id);
+        for (const eraId of fo.era_ids ?? []) assert(eraIds.has(eraId), "女官年代无效：" + fo.id + "/" + eraId);
+        assert(fo.require_tags_any?.length, "女官须看出身：" + fo.id);
+      }
+      assert(TAG_EFFECTS.nvguan && TAG_DESC.nvguan, "女官标签缺少实效或释义");
+    }
     function validateYinbu() {
       const assert = (condition, description) => { if (!condition) throw new Error(description); };
       assert(YINBU.endYear === KEJU.endYear, "父荫终点与科举废止年份不一致");
@@ -2100,6 +2133,8 @@
 
       settleAuto(event) {
         const state = this.playerState;
+        if (event.id === "birth_boy") state.gender = "male";
+        else if (event.id === "birth_girl") state.gender = "female";
         let main = event.main ?? event.log ?? "";
         const subParts = [];
         if (event.sub) subParts.push(event.sub);
@@ -2437,6 +2472,9 @@
       planKeju(age) {
         const state = this.playerState;
         const year = (this.historyCtx?.birthYear ?? 2024) + age;
+        const gender = state.gender ?? "male";
+        const exc = GENDER_DATA.femaleKeju.exception;
+        if (gender === "female" && !(year >= exc.start && year <= exc.end)) return null;
         if (year < KEJU.startYear || year > KEJU.endYear || age < 18 || age > 45) return null;
         if ((state.kejuTries ?? 0) >= KEJU.maxTries) return null;
         if ((state.tags ?? []).includes("jian") || (state.tags ?? []).includes("stigma")) return null;
@@ -2487,6 +2525,38 @@
         return steps;
       }
 
+      // 女官制度：与时代紧密挂钩、几率极小；除上官婉儿式特例外一律看出身，哈希判定不耗随机流。
+      planFemaleOffice(age) {
+        const st = this.playerState;
+        if ((st.gender ?? "male") !== "female" || age < 16 || age > 40) return null;
+        const year = (this.historyCtx?.birthYear ?? 2024) + age;
+        if (year > GENDER_DATA.femaleKeju.banEnd) return null;
+        // 只排除已为女官或已有功名者；「official」在出生时也可能是官宦家门标签，不能据此挡住女官出身
+        if ((st.tags ?? []).includes("nvguan") || st.kejuRecord) return null;
+        for (const def of GENDER_DATA.femaleOffice) {
+          if (!(def.era_ids ?? []).includes(st.eraId)) continue;
+          if (Number.isFinite(def.min_year) && year < def.min_year) continue;
+          if (Number.isFinite(def.max_year) && year > def.max_year) continue;
+          // 每个女官条目独立哈希判定：否则唐的常例（weight 10）会吃掉上官婉儿特例（weight 1）的窗口
+          const roll = hashText(String(this.seed ?? st.identityId ?? "") + "|" + String(year) +
+            "|female_office|" + def.id) % 1000;
+          if (roll >= def.weight) continue;
+          if (Number.isFinite(def.min_wealth) && (st.stats.wealth ?? 0) < def.min_wealth) continue;
+          if (Number.isFinite(def.min_learning) && (st.stats.learning ?? 0) < def.min_learning) continue;
+          if (!conditionsMet(def, st)) continue;
+          return { source: "auto", event: {
+            id: "fo_" + def.id + ":" + age, title: def.title, type: "fate", femaleOfficeMode: true,
+            options: [{ text: def.special === "wancheng" ? "奉诏入掖庭" : "应内廷考选", outcomes: [{
+              main: def.main, sub: def.sub, weight: 100,
+              stat_mod: { learning: 1, wealth: 1 },
+              add_tags: ["nvguan", "official", "shi", "elite"],
+              office: def.office, name: def.name
+            }] }]
+          } };
+        }
+        return null;
+      }
+
       planYear(age) {
         const state = this.playerState;
         const inRange = (event) => age >= event.age_range[0] && age <= event.age_range[1];
@@ -2507,6 +2577,8 @@
         if (guanyouSteps.length) return guanyouSteps;
         const kejuEvent = this.planKeju(age);
         if (kejuEvent) { steps.push({ event: kejuEvent, source: "choice" }); return steps; }
+        const femaleOffice = this.planFemaleOffice(age);
+        if (femaleOffice) { steps.push(femaleOffice); return steps; }
         const auto = (this.world.auto_events ?? []).filter((event) => inRange(event) && conditionsMet(event, state) &&
           !this.seenDaily.has(dailyLogKey(event.log)));
         const flavor = FLAVOR_EVENTS.filter((event) => inRange(event) && conditionsMet(event, state) &&
@@ -2650,6 +2722,10 @@
         const year = (this.historyCtx?.birthYear ?? 2024) + state.age;
         if (event.kejuMode && outcome.kejuResult) applyKejuResult(state, outcome.kejuResult, changes, year);
         if (event.fatherMode === "death" && state.father) state.father.alive = false;
+        if (event.femaleOfficeMode && state.gender === "female") {
+          state.kejuRecord = { year, subject: "女官", name: outcome.name ?? "女官", path: "内廷女官",
+            office: outcome.office ?? "入内廷掌文书", rank: 5, kind: "nvguan" };
+        }
         if (event.fatherMode === "yin" && state.father) {
           state.father.yinGiven = true;
           const fr = outcome.fatherResult;
@@ -2765,6 +2841,17 @@
     // 更新日志：新版本写在最前面，CHANGELOG[0] 即首页显示的当前版本。
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
+      {
+        version: "v1.51",
+        date: "2026-12-23",
+        title: "性别入账 · 女子禁科与太平天国女科 · 女官制度 · 女性专属风味",
+        points: [
+          "出生定 gender：由 0 岁「降生」是男是女落定，不耗额外随机流；条件系统新增 require_gender／exclude_gender，女性专属事件只对女子开放。",
+          "605—1905 女子不得应科举、荫补与捐官；唯太平天国 1851—1864 开女科（1853 天京女科、傅善祥女状元），女子可应女科、得「女状元／女进士」等功名，文案与选项同步区分。",
+          "女官制度按时代分层且几率极小：北齐（550—577，女侍中，承鲜卑旧俗）、唐（618—907，尚宫局六尚女官）机会稍多，其余朝代近乎于无；除上官婉儿以罪臣遗孤特起掌诏敕外一律看出身与家资，入仕记入功名账本并写入「女官」状态标签与详情释义。",
+          "新增第 24 块 gender-data 与 24 条女性专属风味事件：采桑、薅草、晒谷、舂米、纺线、织布、染布、缝补、怀胎、临盆、坐月子、带孩子，以及裹脚、放足、女学、进厂、下田、坐班与书香官宦之家的闺中读书、理家、习琴，按时代与出身分层；新增 validateGender 校验铁律。"
+        ]
+      },
       {
         version: "v1.50",
         date: "2026-12-23",
@@ -3306,7 +3393,7 @@
         stigma: "成分牵累", strong: "体魄强", stubborn: "执拗", stutter: "口吃", tenant: "佃户",
         traveled: "见过远路", urban: "城居", wealthy: "殷实", worker: "做工",
         xiucai: "秀才", juren: "举人", jinshi: "进士", zhuangyuan: "状元",
-        wujuren: "武举", yinbu: "荫补", juanna: "捐纳", guanyou: "随父宦游", mourning: "丁忧"
+        wujuren: "武举", yinbu: "荫补", juanna: "捐纳", guanyou: "随父宦游", mourning: "丁忧", nvguan: "女官"
     };
     const birthTagLabel = (tag) => BIRTH_TAG_LABELS[tag] || "";
     const TAG_DESC = {
@@ -3333,6 +3420,7 @@
       resilient: "熬得住苦，压不垮也肯慢慢缓过来。", self_employed: "自己支摊开店，盈亏自负。",
       shang: "经商逐利，往来市井与商路。", shi: "士人，读书应举或以此立身。",
       prodigy: "少时便以神童闻名，读书机缘比旁人稠，科场亦占先机。",
+      nvguan: "以内廷女官掌笺奏或仪制，多出门第、罕由特起，是帝制时代女子少有的仕途。",
       sickly: "体弱，稍一操劳便要病一场。", smart: "聪慧，学东西比旁人快些。",
       ill_cold: "染了风寒，体魄越低越难熬过去，拖久了会耗损体魄。",
       ill_fever: "热病缠身，高烧耗气，体魄弱时更容易加重。",
