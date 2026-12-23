@@ -172,6 +172,7 @@
     .var-link[data-vtype="person"] { color: #6b46a8; }
     .var-link[data-vtype="era"] { color: #2c5a8c; }
     .var-link[data-vtype="tag"] { color: #862ea6; }
+    .var-link[data-vtype="ethnic"] { color: #1d6f63; }
     .poster .var-link[data-vtype="tag"] { color: #ffe0f5; }
     :root { --grade-0: #4e5052; --grade-1: #4aa8da; --grade-2: #b03fe4; --grade-3: #ffaf2d; --grade-4: #e03131; }
     [data-theme="dark"] { --grade-0: #f9fafb; --grade-1: #afe3ff; --grade-2: #e09eff; --grade-3: #ffe48d; --grade-4: #ff8787; }
@@ -190,6 +191,7 @@
     [data-theme="dark"] .var-link[data-vtype="person"] { color: #cbb4ff; }
     [data-theme="dark"] .var-link[data-vtype="era"] { color: #9ccbf5; }
     [data-theme="dark"] .var-link[data-vtype="tag"] { color: #f0a6ff; }
+    [data-theme="dark"] .var-link[data-vtype="ethnic"] { color: #8fe3d0; }
     [data-theme="dark"] .poster .var-link[data-vtype="tag"] { color: #ffe0f5; }
     #var-detail { width: min(460px, calc(100% - 24px)); max-height: 84vh; margin: auto; padding: 18px;
       border: 1px solid var(--border); border-radius: 16px; background: #faf9fd; color: var(--ink); overflow: auto; }
@@ -404,6 +406,9 @@
     .birth-certificate { border-top: 3px solid #937bc2; }
     .birth-certificate .heading { margin: 2px 0 12px; }
     .bc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .bc-item.bc-ethnic { grid-column: 1 / -1; }
+    .bc-stats { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e6dcf5; }
+    [data-theme="dark"] .bc-stats { border-top-color: #3d3757; }
     .bc-item { padding: 10px 12px; border-radius: 8px; background: #f4f0fb; border: 1px solid #e6dcf5; }
     .bc-label { display: block; font-size: .72rem; color: #7a6a95; margin-bottom: 3px; letter-spacing: .02em; }
     .bc-item b { font-size: 1rem; font-weight: 820; color: #2a2140; }
@@ -738,6 +743,7 @@
   <script type="application/json" id="keju-data">{"startYear":605,"endYear":1905,"maxTries":5,"subjects":{"jinshi":{"name":"进士科","content":"时务策、诗赋","since":605,"until":1901,"minLearning":4},"mingjing":{"name":"明经科","content":"帖经、墨义，试四书五经","since":605,"until":1127,"minLearning":3},"xiucai":{"name":"秀才科","content":"方略策五条","since":605,"until":650,"minLearning":4},"mingfa":{"name":"明法科","content":"律令、断案","since":622,"until":907,"minLearning":3},"mingshu":{"name":"明书科","content":"明字、书法字学","since":622,"until":907,"minLearning":2},"mingsuan":{"name":"明算科","content":"《九章算术》等算学","since":622,"until":907,"minLearning":2},"kaoyuanli":{"name":"开元礼科","content":"《开元礼》仪制","since":736,"until":907,"minLearning":3},"daoju":{"name":"道举科","content":"《老子》《庄子》","since":741,"until":907,"minLearning":3},"tongzi":{"name":"童子科","content":"幼童诵经","since":622,"until":907,"minLearning":2},"zhiju":{"name":"制举","content":"贤良方正、下笔万言等皇帝特诏","since":680,"until":1127,"minLearning":3},"bohongci":{"name":"博学宏词科","content":"诏敕表赞，择进士之尤者","since":738,"until":907,"minLearning":5},"wuju":{"name":"武举","content":"马射、步射、马枪、负重、武经","since":702,"until":1905,"minLearning":0,"needHealth":5},"jingyi":{"name":"经义","content":"四书五经义理、策论","since":1071,"until":1901,"minLearning":3},"sishiwujing":{"name":"四书五经（八股）","content":"四书五经命题八股文","since":1384,"until":1901,"minLearning":3},"celun":{"name":"经义策论","content":"废八股后试经义、时务策论","since":1901,"until":1904,"minLearning":3},"xuetang":{"name":"新式学堂","content":"癸卯学制，算学、格致、史地、外文","since":1904,"until":1905,"minLearning":2}},"regimes":[{"id":"sui","name":"隋 · 进士科初立","start":605,"end":618,"cycle":1,"openBase":605,"stages":["州郡荐举","省试"],"subjects":["jinshi","mingjing","xiucai"],"admit":{"jinshi":0.02,"mingjing":0.1,"xiucai":0.02},"yinShare":0.45,"juanShare":0,"minLearning":3,"office":"及第者由吏部注拟州县官，然隋代仍重州郡荐举，门第余荫未远。"},{"id":"tang_early","name":"唐初 · 投牒自举","start":619,"end":689,"cycle":1,"openBase":622,"stages":["解试","省试","吏部选试"],"subjects":["jinshi","mingjing","mingsuan","mingfa","mingshu","tongzi","xiucai","zhiju"],"admit":{"jinshi":0.02,"mingjing":0.12,"xiucai":0.015,"mingfa":0.09,"mingshu":0.08,"mingsuan":0.07,"tongzi":0.1,"zhiju":0.05},"yinShare":0.3,"juanShare":0,"minLearning":3,"office":"登第后仍须过吏部「身言书判」选试，中方授校书郎、县尉；落选者多入节度使幕府。行卷延誉、公卿荐举仍是入仕要津。"},{"id":"tang_wu","name":"武周至盛唐 · 殿试与武举","start":690,"end":735,"cycle":1,"openBase":690,"stages":["解试","省试","殿试","吏部选试"],"subjects":["jinshi","mingjing","wuju","mingsuan","mingfa","mingshu","tongzi","zhiju"],"admit":{"jinshi":0.025,"mingjing":0.13,"mingfa":0.09,"mingshu":0.08,"mingsuan":0.07,"tongzi":0.1,"zhiju":0.08,"wuju":0.08},"yinShare":0.3,"juanShare":0,"minLearning":3,"office":"殿试由天子亲策定名次，仍须吏部选试方授官；武举由兵部主考，高第者授折冲、果毅等武职。制举破格，白身亦可应。"},{"id":"tang_xuan","name":"唐玄宗以后 · 礼部主考与诗赋取士","start":736,"end":907,"cycle":1,"openBase":736,"stages":["解试","礼部试","殿试","吏部选试"],"subjects":["jinshi","mingjing","mingsuan","bohongci","wuju","mingfa","mingshu","kaoyuanli","daoju","tongzi","zhiju"],"admit":{"jinshi":0.02,"mingjing":0.12,"mingfa":0.08,"mingshu":0.07,"mingsuan":0.06,"kaoyuanli":0.08,"daoju":0.07,"tongzi":0.09,"zhiju":0.06,"bohongci":0.03,"wuju":0.07},"yinShare":0.32,"juanShare":0,"minLearning":3,"office":"贡举归礼部侍郎，进士重诗赋，「三十老明经，五十少进士」。中进士复登博学宏词科者，可径授集贤殿正字等清官；余仍待吏部选试。"},{"id":"wudai","name":"五代 · 科举未坠","start":908,"end":960,"cycle":1,"openBase":908,"stages":["解试","省试"],"subjects":["jinshi","mingjing","mingfa","mingsuan","zhiju"],"admit":{"jinshi":0.025,"mingjing":0.12,"mingfa":0.08,"mingsuan":0.06,"zhiju":0.05},"yinShare":0.45,"juanShare":0,"minLearning":3,"office":"武人秉政，取士规模减于唐，然贡举未绝；后周世宗颁贡举条式，为宋制所本。"},{"id":"song_early","name":"宋初 · 殿试定制","start":961,"end":976,"cycle":1,"openBase":961,"stages":["解试","省试","殿试"],"subjects":["jinshi","mingjing","mingfa","zhiju","wuju"],"admit":{"jinshi":0.04,"mingjing":0.1,"mingfa":0.09,"zhiju":0.05,"wuju":0.06},"yinShare":0.42,"juanShare":0,"minLearning":3,"office":"开宝六年后殿试为常制，及第者称「天子门生」，不得再拜考官为师门；登第即授官，不复试吏部。"},{"id":"song_expand","name":"北宋 · 扩招、糊名与荫补","start":977,"end":1065,"cycle":1,"openBase":977,"stages":["州试","省试","殿试"],"subjects":["jinshi","mingjing","mingfa","zhiju","wuju"],"admit":{"jinshi":0.08,"mingjing":0.14,"mingfa":0.11,"zhiju":0.06,"wuju":0.07},"yinShare":0.52,"juanShare":0.01,"minLearning":3,"office":"太平兴国二年一榜尽赐及第，进士分三甲，每科动辄数百人；殿试糊名，另开特奏名收屡试不第者。荫补之滥为历代之最，宰相大礼可荫十人，孤寒之士常十年不得一任。"},{"id":"song_reform","name":"北宋后期 · 三年一贡与改官","start":1066,"end":1127,"cycle":3,"openBase":1066,"stages":["州试","省试","殿试"],"subjects":["jinshi","jingyi","mingjing","zhiju","wuju"],"admit":{"jinshi":0.07,"jingyi":0.09,"mingjing":0.11,"zhiju":0.05,"wuju":0.07},"yinShare":0.52,"juanShare":0.01,"minLearning":3,"office":"治平三年定三年一贡；熙宁间行三舍法、罢诗赋改试经义策论。官、职、差遣三分：寄禄官定俸，馆职为清衔，差遣方掌实职。文官分选人（外官）、京官、升朝官，选人须磨勘并有五举主保荐「改官」方入京朝；进士出身升转优于荫补、进纳等杂流。"},{"id":"nansong","name":"南宋 · 特奏名与荫补","start":1128,"end":1278,"cycle":3,"openBase":1128,"stages":["州试","省试","殿试"],"subjects":["jinshi","jingyi","mingjing","zhiju","wuju"],"admit":{"jinshi":0.07,"jingyi":0.09,"mingjing":0.1,"zhiju":0.05,"wuju":0.06},"yinShare":0.55,"juanShare":0.02,"minLearning":3,"office":"沿三年一贡与殿试三甲，特奏名与荫补益滥，员多阙少，候差遣者常待二三年。"},{"id":"yuan_pre","name":"元初 · 科举停废","start":1279,"end":1312,"cycle":0,"openBase":1279,"stages":[],"subjects":[],"admit":{},"yinShare":0.85,"juanShare":0,"minLearning":0,"office":"灭宋后数十年不设科举，入仕多凭世荫、吏员出职与荐举。"},{"id":"yuan","name":"元 · 延祐复科与左右榜","start":1313,"end":1367,"cycle":3,"openBase":1315,"stages":["乡试","会试","殿试"],"subjects":["jingyi","wuju"],"admit":{"jingyi":0.03,"wuju":0.03},"yinShare":0.7,"juanShare":0,"minLearning":3,"office":"皇庆二年复科，以朱熹《四书集注》为定本；延祐二年首科分左右榜，蒙古色目居右榜（考两场），汉人南人居左榜（考三场），每科仅取进士数十人。科举出身品级不高，世荫与吏员仍是入仕大宗。"},{"id":"ming","name":"明 · 八股取士与四级考试","start":1368,"end":1643,"cycle":3,"openBase":1384,"stages":["童试","乡试","会试","殿试"],"subjects":["sishiwujing","wuju"],"admit":{"sishiwujing":0.05,"wuju":0.05},"yinShare":0.25,"juanShare":0.06,"minLearning":3,"office":"童试取秀才，乡试（子卯午酉，秋闱）取举人约百分之四五，会试（春闱）取贡士约百分之五至十，殿试不黜落、分三甲：一甲授翰林院修撰、编修，二甲三甲选庶吉士或授六部主事、知县。会试分南北卷；监生有恩监、荫监、例监（捐监），例监虽可应乡试，时称「杂流」。"},{"id":"qing_early","name":"清 · 沿明制与捐纳成系统","start":1644,"end":1900,"cycle":3,"openBase":1646,"stages":["童试","乡试","会试","殿试"],"subjects":["sishiwujing","wuju"],"admit":{"sishiwujing":0.055,"wuju":0.05},"yinShare":0.2,"juanShare":0.15,"minLearning":3,"office":"沿明四级与八股，满汉分榜旋复合榜，「旗人不占鼎甲」；一甲授翰林修撰、编修，余点庶吉士或授主事、知县。举人三科不第可赴「大挑」拣选知县、教职。荫监（恩荫、难荫）、例监（捐监）、捐官皆成定制，纳捐者多候补虚衔，士林轻之。"},{"id":"qing_reform","name":"清末新政 · 废八股与兴学堂","start":1901,"end":1904,"cycle":3,"openBase":1901,"stages":["童试","乡试","会试","殿试","学堂"],"subjects":["celun","wuju","xuetang"],"admit":{"celun":0.07,"wuju":0.05,"xuetang":0.1},"yinShare":0.18,"juanShare":0.15,"minLearning":3,"office":"1901 年废八股改试经义策论，1904 年颁癸卯学制，新式学堂毕业可授举人、进士出身；捐纳与荫监仍旧，旧制已至末路。"},{"id":"abolished","name":"科举既废 · 专办学堂","start":1905,"end":1912,"cycle":0,"openBase":1905,"stages":[],"subjects":[],"admit":{},"yinShare":0,"juanShare":0,"minLearning":0,"office":"光绪三十一年九月二日诏停乡会试及岁科试，自 605 年设进士科起的一千三百年科举终结，出仕改由新式学堂与留学出身。"}]}</script>
 <script type="application/json" id="yinbu-data">{"endYear":1905,"highRankTags":["gui","elite"],"midRankTags":["official"],"minWealth":{"high":6,"mid":4},"deathAge":{"high":[30,38],"mid":[26,36]},"youyou":{"startAge":6,"step":5},"youyouTexts":["父亲调任{to}，你随家眷一道上路。驿馆、渡口与沿途的风土，都一点点记进了心里。","父亲升迁赴{to}，家中车马齐整，你坐在车里翻书，间或掀帘看一眼外头的州县。","这一回随父亲到{to}，衙署旁的巷子、市集与学宫，你都慢慢走熟了。","父亲改任{to}，一路馆驿相迎，你不必为生计操心，只管跟着见识世面。"],"youyouSub":"仕宦人家的子弟，少年多半这样随父辗转，见闻比同龄人宽些。","mourningText":"父亲在{place}任上病故。往日随父宦游的日子到此为止，你依制在家守制。","mourningSub":"丧事办得体面，门第与旧属都还在，只是从此再没有父亲替你担着了。","yinText":"丧事刚过，家中便凭父亲的官爵替你报了荫补，不消再应科场，你由此踏进仕途。","offices":[{"max":221,"high":"以父勋袭爵，或以任子入郎，凭门第起家，不必由乡里推举。","mid":"以父任补一邑佐吏，沿袭父辈官属，慢慢熬出资历。"},{"max":618,"high":"门阀余荫，起家秘书郎、著作佐郎或州郡中正，清望自与寒门不同。","mid":"凭父祖官爵任子补州郡主簿、功曹，先入仕籍再图迁转。"},{"max":907,"high":"以父荫补秘书省校书郎，校雠秘阁典籍；清要之职不由科场而得。","mid":"凭父祖余荫补一州县佐贰或武职，不必由科场出身。"},{"max":1279,"high":"荫补太常寺太祝、将作监丞一类京职，然须历考课、得举主保荐方得改官，官、职、差遣三分。","mid":"以父荫补监当、监税或州县幕职，品级不高，须磨勘改官方入京朝。"},{"max":1367,"high":"以父荫补怯薛或世侯属官，班次视族属高下，汉人南人次于蒙古色目。","mid":"荫补州县教职、巡检等职，须凭资历依次候缺。"},{"max":1905,"high":"恩荫入国子监为荫监，候补县丞、主簿或教职，时称恩荫出身，不得翰林清选。","mid":"凭父祖恩荫入监为荫监，可候补佐贰杂职，升迁多受资荫限制。"}],"suppressEvents":["ch_child_chore","ch_child_book_old","ch_child_book_new","ch_teen_apprentice","ch_adult_job_old","ch_adult_job_republic","ch_adult_job_plan","ch_adult_job_reform","ch_adult_job_modern","ch_adult_famine","ch_neo_field","ch_neo_kiln","ch_pa_hunt"]}</script>
   <script type="application/json" id="gender-data">{"femaleKeju":{"banStart":605,"banEnd":1905,"exception":{"start":1851,"end":1864,"era":"qing","name":"太平天国女科","note":"1853年定都天京后开女科，傅善祥中女状元，为帝制时代唯一一次正式女科"},"note":"605—1905 女子不得应科举、荫补与捐官；唯太平天国时期开女科"},"femaleOffice":[{"id":"fo_beiqi","title":"女侍中","name":"女侍中","era_ids":["nanbeichao"],"min_year":550,"max_year":577,"weight":8,"min_wealth":4,"min_learning":1,"require_tags_any":["official","gui","elite","noble"],"main":"内廷传下牒文，择贵戚世家女子入侍，你被点中，授女侍中。","sub":"北齐承鲜卑旧俗，内命妇与女侍中得预闻内廷之事，多出门第。","office":"以门第入内廷，授女侍中，预闻内政。"},{"id":"fo_tang","title":"尚宫局女官","name":"六尚女官","era_ids":["tang"],"min_year":618,"max_year":907,"weight":10,"min_wealth":4,"min_learning":2,"require_tags_any":["official","gui","elite","literacy"],"main":"尚宫局考选女官，你以世家出身、略通书算入选，掌内廷笺奏。","sub":"唐制尚宫、尚仪、尚服等六尚分职，女官得循资迁转，仍重门第。","office":"入尚宫局为女官，掌内廷文书笺奏。"},{"id":"fo_wancheng","title":"掖庭特起","name":"掌诏敕","era_ids":["tang"],"min_year":700,"max_year":760,"weight":1,"min_learning":3,"special":"wancheng","require_tags_any":["stigma","orphan","bookish","literacy","jian"],"main":"掖庭里你的诗文传到御前，天子惜才，特命掌诏敕，不复循门第之例。","sub":"上官婉儿以罪臣遗孤入掖庭而掌诏命，是唐代女官里罕见的特例。","office":"以文才特起，掌诏敕，时人比之上官婉儿。"},{"id":"fo_other","title":"内廷女史","name":"女史","era_ids":["sui","beisong","nansong","yuan","ming","qing"],"weight":1,"min_wealth":6,"min_learning":3,"require_tags_any":["official","gui","elite"],"main":"宫中挑识字且出身清白的女子充女史，你被族中举荐入内。","sub":"此后各朝女官渐成闲职，非世家勋贵难以得入，也难得预闻政事。","office":"以门第入内廷为女史，掌誊录与起居。"}],"femaleFlavor":[{"id":"fl_f_mulberry","title":"采桑","type":"flavor","main":"日头还没高，你挎着竹篓去桑园。","sub":"桑叶沾着露水，指尖绿了一上午。","age_range":[7,40],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming"],"weight":22,"require_gender":"female"},{"id":"fl_f_weeding","title":"薅草","type":"flavor","main":"田里的草长得快，你弯着腰一行行薅过去。","sub":"日头晒得后背发烫，裤脚全是泥。","age_range":[9,55],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing"],"weight":22,"require_gender":"female"},{"id":"fl_f_thresh","title":"晒谷","type":"flavor","main":"你把谷摊在场上，拿木耙一遍遍翻。","sub":"风起时糠皮扬开，满院子都是新粮的气味。","age_range":[10,60],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing"],"weight":20,"require_gender":"female"},{"id":"fl_f_pound","title":"舂米","type":"flavor","main":"石臼一声一声闷响，你扶着杵把米舂白。","sub":"臂膀酸得抬不起来，灶上却等着下锅。","age_range":[10,55],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming"],"weight":18,"require_gender":"female"},{"id":"fl_f_poultry","title":"喂鸡","type":"flavor","main":"天刚亮你就撒了把谷，鸡群围拢过来。","sub":"篱笆缝里还捡到两枚温热的蛋。","age_range":[6,35],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing"],"weight":16,"require_gender":"female"},{"id":"fl_f_field","title":"下地","type":"flavor","main":"春耕时你也能搭把手，扶犁或送饭到田头。","sub":"家里人手紧，能多干一样是一样。","age_range":[12,55],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming"],"weight":20,"require_gender":"female"},{"id":"fl_f_spin","title":"纺线","type":"flavor","main":"纺车吱呀转着，你把棉花抽成细细的线。","sub":"一锭接一锭绕满，窗外的天色慢慢暗了。","age_range":[8,60],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming"],"weight":24,"require_gender":"female"},{"id":"fl_f_weave","title":"织布","type":"flavor","main":"织机一梭一梭来回，布匹一寸寸长出来。","sub":"经线绷得紧，你盯着错了一根便拆半天。","age_range":[12,65],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming"],"weight":24,"require_gender":"female"},{"id":"fl_f_dye","title":"染布","type":"flavor","main":"布下进染缸，捞起来时颜色深了一层。","sub":"晾在竹竿上随风摆，院子里都是靛蓝味。","age_range":[14,55],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming"],"weight":16,"require_gender":"female"},{"id":"fl_f_sew","title":"缝补","type":"flavor","main":"灯下你穿针引线，把磨破的衣膝补厚。","sub":"针脚细密，一件旧衣裳又能多穿两年。","age_range":[8,65],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic"],"weight":20,"require_gender":"female"},{"id":"fl_f_embroidery","title":"女红","type":"flavor","main":"你伏在案上绣鞋面，针线走得不急不缓。","sub":"花样是照着邻里借来的样子描的。","age_range":[8,40],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming"],"weight":16,"require_gender":"female"},{"id":"fl_f_pregnant","title":"怀胎","type":"flavor","main":"入秋后你身子渐渐沉了，家里人说话都放轻了声。","sub":"灶上多添了一碗热汤，活计也分了些给别人。","age_range":[16,42],"era_pool":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":20,"require_gender":"female"},{"id":"fl_f_childbirth","title":"临盆","type":"flavor","main":"屋里守了一夜，天亮时听见一声啼哭。","sub":"接生的人把你扶稳，窗纸外已有人报信去了。","age_range":[16,42],"era_pool":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":20,"require_gender":"female"},{"id":"fl_f_confinement","title":"坐月子","type":"flavor","main":"你裹着被子靠在炕上，月子里不许沾凉水。","sub":"亲戚送来红糖与鸡蛋，屋里暖得发闷。","age_range":[16,42],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher"],"weight":18,"require_gender":"female"},{"id":"fl_f_nurture","title":"带孩子","type":"flavor","main":"你把孩子背在身上，一边淘米一边哄。","sub":"等他睡沉了，才腾出手把没做完的活补上。","age_range":[18,55],"era_pool":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":18,"require_gender":"female"},{"id":"fl_f_footbind","title":"裹脚","type":"flavor","main":"母亲替你缠了布，说大脚姑娘不好寻人家。","sub":"脚背一日比一日紧，走路得扶着墙慢慢挪。","age_range":[5,12],"era_pool":["nansong","yuan","ming","qing"],"weight":14,"require_gender":"female"},{"id":"fl_f_unbind","title":"放足","type":"flavor","main":"街上贴了放足的告示，你把缠了多年的布解开。","sub":"脚一时竟不敢落地，慢慢才重新学会走远路。","age_range":[12,45],"era_pool":["qing","republic"],"weight":12,"require_gender":"female"},{"id":"fl_f_girlschool","title":"女学","type":"flavor","main":"城里办起女子学堂，家里犹豫了几天还是让你去。","sub":"识得几个字后，你开始能自己读告示与书信。","age_range":[7,20],"era_pool":["qing","republic"],"weight":14,"require_gender":"female","min_year":1898,"max_year":1949},{"id":"fl_f_factory","title":"进厂","type":"flavor","main":"纺织厂招女工，你跟着同乡报了名。","sub":"机器声整日不停，下班时耳朵里还嗡嗡响。","age_range":[16,45],"era_pool":["republic","voucher"],"weight":16,"require_gender":"female"},{"id":"fl_f_halfsky","title":"下田","type":"flavor","main":"队里分了工，妇女也照样下田挣工分。","sub":"收工时晒得满脸通红，回家还得生火做饭。","age_range":[16,55],"era_pool":["voucher","reform"],"weight":16,"require_gender":"female"},{"id":"fl_f_office","title":"坐班","type":"flavor","main":"你在单位里管着档案与收发，日子按钟点走。","sub":"窗台上养了盆花，抽屉里锁着饭票。","age_range":[18,55],"era_pool":["voucher","reform","rush"],"weight":14,"require_gender":"female"},{"id":"fl_f_lady_read","title":"闺中读书","type":"flavor","main":"家中藏书不少，你跟着兄长认了几行字。","sub":"父亲说女子识字不为应考，只为明理。","age_range":[6,22],"era_pool":["xihan","donghan","nanbeichao","sui","tang","beisong","nansong","ming","qing"],"weight":14,"require_gender":"female","require_tags_any":["official","gui","elite","literacy","bookish"]},{"id":"fl_f_lady_manage","title":"理家","type":"flavor","main":"母亲把账册交到你手里，米面柴火都要盘算。","sub":"逢年过节待客、上下打点，你渐渐摸清了门道。","age_range":[16,50],"era_pool":["xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing"],"weight":14,"require_gender":"female","require_tags_any":["wealthy","official","gui","elite","landlord"]},{"id":"fl_f_lady_music","title":"习琴","type":"flavor","main":"请来的先生教了几个月琴，指法总算顺了。","sub":"逢着家宴抚一曲，满座都安静下来。","age_range":[8,28],"era_pool":["chunqiu","zhanguo","xihan","donghan","nanbeichao","sui","tang","beisong","nansong","ming","qing"],"weight":12,"require_gender":"female","require_tags_any":["gui","elite","wealthy","bookish"]}]}</script>
+  <script type="application/json" id="ethnic-data">{"note":"民族仅作身份展示与风味依据，零四维数值加成；特殊朝代的制度性不平等列入路线图 DLC 单独处理。","groups":{"huaxia":{"name":"诸夏","desc":"礼乐冠裳、城邑田畴，自认华夏之民，与四夷相对而言。","source":"先秦文献·华夏夷狄之辨"},"dongyi":{"name":"东夷","desc":"居东方滨海，善射与制陶，殷周之际与诸夏往来频仍。","source":"《后汉书·东夷传》"},"xirong":{"name":"西戎","desc":"居关陇以西，牧猎相杂，与周秦汉的边疆授信和和亲相伴。","source":"《史记·匈奴列传》"},"beidi":{"name":"北狄","desc":"居北方草原，逐水草而居，骑射相尚。","source":"《史记·匈奴列传》"},"nanman":{"name":"南蛮","desc":"居江汉以南，稻作与舟楫为生，部落林立。","source":"《后汉书·南蛮传》"},"baiyue":{"name":"百越","desc":"散居东南与岭南，断发文身、善舟楫，稻作与渔猎并重。","source":"《史记·货殖列传》《越绝书》"},"bashu":{"name":"巴蜀","desc":"居四川盆地，凿井煮盐、栈道通秦，自有文字与礼俗源流。","source":"《华阳国志》"},"han":{"name":"汉","desc":"编户齐民、书同文行同伦，以农桑与科举仕进为常道。","source":"《汉书·地理志》"},"xiongnu":{"name":"匈奴","desc":"北方草原游牧帝国，穹庐毡帐、以骑射立国。","source":"《史记·匈奴列传》"},"qiang":{"name":"羌","desc":"居河湟陇右，牧猎兼营，部落分散而与中原久有战和。","source":"《后汉书·西羌传》"},"xianbei":{"name":"鲜卑","desc":"起于东北草原，魏晋南北朝入主中原，改汉姓、行均田，与诸夏深度融合。","source":"《魏书·序纪》"},"di":{"name":"氐","desc":"居陇右巴蜀间，农耕兼山居，前秦苻氏即出此族。","source":"《晋书·苻坚载记》"},"jie":{"name":"羯","desc":"随匈奴内迁，居并州一带，后赵石氏所出。","source":"《晋书·石勒载记》"},"wuhuan":{"name":"乌桓","desc":"居辽西辽东，善骑射，汉末内附充边骑。","source":"《后汉书·乌桓传》"},"fuyu":{"name":"夫余","desc":"居松嫩平原，农耕兼畜牧，与汉魏辽东郡往来密切。","source":"《后汉书·夫余传》"},"gaogouli":{"name":"高句丽","desc":"居辽东与鸭绿江流域，山城依托，与中原王朝时战时和。","source":"《三国志·高句丽传》"},"mohe":{"name":"靺鞨","desc":"居黑龙江与图们江流域，渔猎兼农耕，渤海国所出。","source":"《旧唐书·靺鞨传》"},"tufan":{"name":"吐蕃","desc":"起于青藏高原，赞普统辖，农牧兼营，与唐长期和战会盟。","source":"《旧唐书·吐蕃传》"},"tujue":{"name":"突厥","desc":"漠北与西域草原游牧政权，以骑射与狼图腾立族。","source":"《隋书·突厥传》"},"huihe":{"name":"回鹘","desc":"漠北回鹘汗国之后西迁西域，渐转农耕与商贾，为今维吾尔先民主干。","source":"《旧唐书·回纥传》"},"khitan":{"name":"契丹","desc":"起于辽西，兼牧农与城郭，建立辽朝，行南北面官因俗而治。","source":"《辽史·太祖纪》"},"dangxiang":{"name":"党项","desc":"居河套与河西，西夏所出，兼牧农、信佛、创西夏文。","source":"《宋史·夏国传》"},"nuzhen":{"name":"女真","desc":"起于白山黑水，渔猎兼农耕，金朝与后清皆出此系。","source":"《金史·世纪》"},"mongol":{"name":"蒙古","desc":"起于漠北草原，群组千户、骑射征伐，建立元朝与四大汗国。","source":"《元史·太祖纪》"},"semu":{"name":"色目","desc":"元代对西域与中亚诸族的统称，回回、畏兀儿、乃蛮等皆在其列，多司理财与技艺。","source":"《元史·百官志》"},"manzhou":{"name":"满洲","desc":"以建州女真为核心，八旗编户，入关后建立清朝，行旗民分治。","source":"《清史稿·太祖纪》"},"hui":{"name":"回","desc":"西北与内地信仰伊斯兰教的族群，元代称回回，明清渐成今日回族格局。","source":"《元史·世祖纪》"},"zang":{"name":"藏","desc":"居青藏高原，农牧兼营、政教相合，元明清纳入中央治下。","source":"《元史·释老传》"},"miao":{"name":"苗","desc":"居湘黔桂滇山地，刀耕火种与梯田并存，服饰与芦笙自成体系。","source":"《明史·贵州土司传》"},"yao":{"name":"瑶","desc":"散居南岭与湘桂山地，山地耕猎与盘瓠传说相承。","source":"《后汉书·南蛮传》"},"yi":{"name":"彝","desc":"居川滇黔凉山一带，山地农牧与火把节、毕摩文字相承。","source":"《史记·西南夷列传》"},"bai":{"name":"白","desc":"居洱海与滇西，稻作与商贸并重，南诏大理多出其地。","source":"《蛮书》"},"zhuang":{"name":"壮","desc":"居岭南与桂西，稻作与歌圩相传，为岭南百越后裔主干。","source":"《史记·南越列传》"},"tujia":{"name":"土家","desc":"居武陵山区，吊脚楼与摆手舞相承，明清多隶土司。","source":"《明史·湖广土司传》"},"she":{"name":"畲","desc":"散居闽浙粤赣山地，山耕与盘瓠图腾相承。","source":"《福建通志》"},"li":{"name":"黎","desc":"居海南岛，稻作与椰棉并生，织锦尤为著名。","source":"《后汉书·南蛮传》"},"gaoshan":{"name":"高山族","desc":"中国台湾地区南岛语系原住民族，部落各有语言与祭仪，散居中央山脉与东海岸。","source":"《台湾府志》·中国台湾地区民族志"},"chaoxian":{"name":"朝鲜","desc":"居东北延边与鸭绿江以北，稻作与村落礼俗自成体系，清末民初多有迁入。","source":"《清史稿·朝鲜传》"},"hezhen":{"name":"赫哲","desc":"居黑龙江下游与乌苏里江，渔猎为生，以鱼皮制衣著称。","source":"《清史稿·黑龙江传》"},"evenki":{"name":"鄂伦春","desc":"居大兴安岭，以狍皮为衣、骑猎为业，近世定居。","source":"《清史稿·黑龙江传》"}},"bands":[{"id":"prehistoric","name":"史前","era_ids":["paleo","neolithic"],"note":"史前按考古学文化群留白，不硬套后世族名；本版不显示民族。","by_region":{}},{"id":"preqin","name":"夏商周","era_ids":["xia","shang","xizhou","chunqiu","zhanguo"],"by_region":{"north":[["huaxia",55],["beidi",25],["xirong",20]],"northeast":[["dongyi",50],["fuyu",30],["huaxia",20]],"east":[["huaxia",70],["dongyi",30]],"central":[["huaxia",65],["nanman",20],["baiyue",15]],"northwest":[["xirong",55],["qiang",30],["huaxia",15]],"southwest":[["bashu",55],["nanman",30],["qiang",15]],"south":[["baiyue",55],["nanman",35],["huaxia",10]],"taiwan":[["baiyue",50],["gaoshan",50]]}},{"id":"qinhan","name":"秦汉","era_ids":["qin","xihan","xin","donghan"],"by_region":{"north":[["han",65],["xiongnu",35]],"northeast":[["han",45],["fuyu",30],["wuhuan",25]],"east":[["han",90],["dongyi",10]],"central":[["han",85],["nanman",15]],"northwest":[["han",50],["qiang",30],["xiongnu",20]],"southwest":[["han",45],["bashu",35],["qiang",20]],"south":[["han",60],["baiyue",40]],"taiwan":[["gaoshan",85],["baiyue",15]]}},{"id":"weijin","name":"魏晋南北朝","era_ids":["sanguo","xijin","dongjin","nanbeichao"],"by_region":{"north":[["han",40],["xianbei",35],["jie",15],["xiongnu",10]],"northeast":[["xianbei",50],["fuyu",25],["gaogouli",25]],"east":[["han",80],["xianbei",20]],"central":[["han",75],["nanman",25]],"northwest":[["han",40],["di",30],["qiang",20],["xianbei",10]],"southwest":[["han",45],["bashu",30],["di",15],["qiang",10]],"south":[["han",65],["baiyue",25],["nanman",10]],"taiwan":[["gaoshan",90],["baiyue",10]]}},{"id":"suitang","name":"隋唐五代","era_ids":["sui","tang","wudai"],"by_region":{"north":[["han",65],["tujue",20],["xianbei",15]],"northeast":[["han",40],["mohe",35],["gaogouli",25]],"east":[["han",92],["baiyue",8]],"central":[["han",88],["nanman",12]],"northwest":[["han",45],["tujue",30],["huihe",15],["qiang",10]],"southwest":[["han",40],["tufan",30],["bashu",20],["bai",10]],"south":[["han",70],["baiyue",30]],"taiwan":[["gaoshan",95],["han",5]]}},{"id":"songliao","name":"宋辽金夏","era_ids":["beisong","nansong"],"by_region":{"north":[["han",55],["khitan",30],["nuzhen",15]],"northeast":[["khitan",45],["nuzhen",35],["han",20]],"east":[["han",95],["baiyue",5]],"central":[["han",92],["yao",8]],"northwest":[["han",40],["dangxiang",35],["huihe",15],["tufan",10]],"southwest":[["han",45],["tufan",25],["bai",20],["yi",10]],"south":[["han",80],["baiyue",12],["li",8]],"taiwan":[["gaoshan",95],["han",5]]}},{"id":"yuan","name":"元","era_ids":["yuan"],"by_region":{"north":[["han",50],["mongol",30],["khitan",10],["nuzhen",10]],"northeast":[["mongol",40],["nuzhen",35],["han",25]],"east":[["han",85],["mongol",15]],"central":[["han",88],["miao",7],["yao",5]],"northwest":[["huihe",35],["mongol",30],["han",20],["qiang",15]],"southwest":[["han",40],["tufan",30],["bai",15],["yi",15]],"south":[["han",85],["zhuang",10],["li",5]],"taiwan":[["gaoshan",98],["han",2]]}},{"id":"ming","name":"明","era_ids":["ming"],"by_region":{"north":[["han",85],["mongol",10],["hui",5]],"northeast":[["han",50],["nuzhen",35],["mongol",15]],"east":[["han",95],["she",5]],"central":[["han",85],["tujia",8],["miao",7]],"northwest":[["han",55],["hui",35],["mongol",10]],"southwest":[["han",45],["miao",20],["yi",15],["bai",12],["tufan",8]],"south":[["han",72],["zhuang",15],["yao",8],["li",5]],"taiwan":[["gaoshan",90],["han",10]]}},{"id":"qing","name":"清","era_ids":["qing"],"by_region":{"north":[["han",70],["manzhou",20],["mongol",7],["hui",3]],"northeast":[["manzhou",45],["han",35],["mongol",10],["hezhen",5],["evenki",5]],"east":[["han",96],["she",4]],"central":[["han",85],["tujia",8],["miao",7]],"northwest":[["han",45],["hui",35],["mongol",15],["tufan",5]],"southwest":[["han",45],["miao",18],["yi",15],["zang",12],["bai",7],["tujia",3]],"south":[["han",75],["zhuang",14],["yao",6],["li",5]],"taiwan":[["han",65],["gaoshan",35]]}},{"id":"modern","name":"民国至今","era_ids":["republic","voucher","reform","rush","now"],"by_region":{"north":[["han",92],["hui",4],["mongol",3],["manzhou",1]],"northeast":[["han",80],["manzhou",10],["chaoxian",6],["mongol",2],["hezhen",1],["evenki",1]],"east":[["han",98],["she",2]],"central":[["han",92],["tujia",4],["miao",4]],"northwest":[["han",68],["hui",22],["mongol",5],["zang",5]],"southwest":[["han",64],["miao",12],["yi",10],["zang",6],["zhuang",4],["bai",4]],"south":[["han",84],["zhuang",10],["yao",3],["li",3]],"taiwan":[["han",97],["gaoshan",3]]}}]}</script>
         
     <script id="engine">
     "use strict";
@@ -872,6 +878,27 @@
       const h = hashText(String(seed ?? 0) + "|" + String(worldId ?? "") + "|father|" +
         String(state.identityId ?? "") + "|" + rank);
       return { rank, deathAge: lo + (h % (hi - lo + 1)), alive: true, yinGiven: false };
+    }
+    // 民族身份：由出生地地理分区 × 出生年代双约束 + 独立哈希派生，不消耗任何随机流。
+    // 只作身份展示与风味依据，绝不带 stat_mod／家资／科举加成；史前按考古学文化群留白。
+    function ethnicOf(birthYear, eraId, region, seed, worldId) {
+      const band = (ETHNIC_DATA.bands ?? []).find((b) => (b.era_ids ?? []).includes(eraId));
+      if (!band) return null;
+      const entries = band.by_region?.[region];
+      if (!entries?.length) return null;
+      const groups = ETHNIC_DATA.groups;
+      const total = entries.reduce((sum, [, w]) => sum + w, 0);
+      const roll = hashText(String(seed ?? 0) + "|" + String(worldId ?? "") + "|ethnic|" +
+        String(band.id) + "|" + String(region ?? "")) % total;
+      let acc = 0;
+      for (const [gid, w] of entries) {
+        acc += w;
+        if (roll < acc) {
+          const g = groups[gid];
+          return g ? { id: gid, name: g.name, desc: g.desc, source: g.source, band: band.name, region } : null;
+        }
+      }
+      return null;
     }
     function regimeForYear(year) {
       return KEJU.regimes.find((r) => year >= r.start && year <= r.end) || null;
@@ -1260,6 +1287,7 @@
       return timelineAge + (identity.entry_age ?? start) - start;
     }
     const GENDER_DATA = JSON.parse(document.getElementById("gender-data").textContent);
+    const ETHNIC_DATA = JSON.parse(document.getElementById("ethnic-data").textContent);
     const FLAVOR_EVENTS = [...JSON.parse(document.getElementById("flavor-events-data").textContent),
       ...(GENDER_DATA.femaleFlavor ?? [])];
     const weightOf = (item) => item.weight ?? 1;
@@ -1539,6 +1567,7 @@
       validateYinbu();
       validateLearningRarity();
       validateGender();
+      validateEthnic();
     }
 
     function validateLearningRarity() {
@@ -1574,6 +1603,38 @@
         assert(STATUS_EVENTS.find((e) => e.id === id)?.min_aptitude === 2, "书香专属机缘门槛缺失：" + id);
     }
 
+    function validateEthnic() {
+      const assert = (condition, description) => { if (!condition) throw new Error(description); };
+      const eraIds = new Set(ERA_MACROS.all);
+      const regions = new Set(["east","north","northwest","south","southwest","central","northeast","taiwan"]);
+      const groups = ETHNIC_DATA.groups ?? {};
+      const bands = ETHNIC_DATA.bands ?? [];
+      assert(bands.length > 0, "民族时段带不能为空");
+      const seenEras = new Set(), seenBand = new Set();
+      for (const band of bands) {
+        assert(band.id && !seenBand.has(band.id), "民族时段带 ID 缺失或重复：" + band.id);
+        seenBand.add(band.id);
+        for (const eraId of band.era_ids ?? []) {
+          assert(eraIds.has(eraId) && !seenEras.has(eraId), "民族时段带年代无效或重叠：" + band.id + "/" + eraId);
+          seenEras.add(eraId);
+        }
+        for (const [region, entries] of Object.entries(band.by_region ?? {})) {
+          assert(regions.has(region), "民族地域无效：" + band.id + "/" + region);
+          assert(Array.isArray(entries) && entries.length, "民族候选池为空：" + band.id + "/" + region);
+          for (const [gid, w] of entries) {
+            assert(groups[gid], "民族候选引用了不存在的族群：" + gid);
+            assert(Number.isFinite(w) && w > 0, "民族权重必须大于 0：" + gid);
+          }
+        }
+      }
+      for (const [gid, g] of Object.entries(groups)) {
+        assert(g.name && g.desc && g.source, "民族条目缺少名称／释义／史料：" + gid);
+        assert(!g.stat_mod && g.wealth === undefined && g.learning === undefined,
+          "民族不得带四维数值加成：" + gid);
+      }
+      const pre = bands.find((b) => b.id === "prehistoric");
+      assert(pre && Object.keys(pre.by_region ?? {}).length === 0, "史前须按考古学文化群留白");
+    }
     function validateGender() {
       const assert = (condition, description) => { if (!condition) throw new Error(description); };
       const eraIds = new Set(ERA_MACROS.all);
@@ -2083,6 +2144,8 @@
           triggeredEvents: [],
           historyLogs: []
         };
+        this.playerState.ethnic = ethnicOf(this.playerState.birthYear, eraId,
+          birthPoint?.region, this.seed, world.world_id);
         this.playerState.father = makeFather(this.playerState, this.historyCtx?.birthYear,
           this.seed, world.world_id);
         this.yearQueue = null;
@@ -2841,6 +2904,17 @@
     // 更新日志：新版本写在最前面，CHANGELOG[0] 即首页显示的当前版本。
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
+      {
+        version: "v1.52",
+        date: "2026-12-23",
+        title: "民族身份入账 · 投胎揭晓收拢民族与五维",
+        points: [
+          "新增第 25 块 ethnic-data：40 个族群与 10 个年代时段带，按「投胎城市地理分区 × 出生年代」双约束加权抽取，独立哈希派生、出生定死、迁移不改，不消耗 birthRandom／lifeRandom／countyRandom，固定种子与存档回放逐字节一致。",
+          "民族只作身份展示与风味依据，零四维数值加成；史前与新石器按考古学文化群留白，不硬套后世族名；中国台湾高山族、港澳台按中国领土内民族与地区表述。",
+          "投胎揭晓卡重排：出生地／出生年代／出身／词条／民族一屏看全，初始五维从页面下边收进出生证明卡内，民族可点开详情卡看身份释义、史料与时代依据；新增 validateEthnic 校验铁律。",
+          "特殊朝代的制度性不平等（元代四等人制、清代旗民分治、辽南北面官、金猛安谋克、土司与改土归流等）如实反映、特殊对待，列入路线图 DLC 单独规划。"
+        ]
+      },
       {
         version: "v1.51",
         date: "2026-12-23",
@@ -3744,6 +3818,14 @@
         const tags = (item.add_tags || []).filter(tagLabel);
         if (tags.length) lines.push('<p class="vd-line"><span class="vd-label">带标签 · </span>' +
           tags.map((tag) => tagLink(tag)).join("、") + "</p>");
+      } else if (info.kind === "ethnic") {
+        const g = ETHNIC_DATA.groups[info.id];
+        if (!g) return;
+        title.textContent = g.name;
+        lines.push(line("身份释义 · ", g.desc));
+        lines.push(line("史料依据 · ", g.source));
+        if (info.band) lines.push(line("所处时代 · ", info.band));
+        lines.push(line("说明 · ", "民族只作身份与风味依据，不作四维数值优劣加成。"));
       } else if (info.kind === "tag") {
         const tag = String(info.tag ?? "");
         title.textContent = tagLabel(tag) || tag;
@@ -4994,7 +5076,10 @@ const mapRegions = [
         (birthEra ? '<div class="bc-item"><span class="bc-label">出生年代</span><b>' + text(formatEraTitle(birthEra)) + '</b></div>' : '') +
         '<div class="bc-item bc-grade-' + (game.identity.grade ?? 0) + '"><span class="bc-label">出身</span><b class="var-link grade-link" data-grade="' + (game.identity.grade ?? 0) + '" data-vtype="identity" data-vinfo="' + encodeURIComponent(JSON.stringify({ kind: "identity", id: game.identity.id })) + '">' + text(game.identity.blind_name ?? game.identity.name) + '</b></div>' +
         '<div class="bc-item bc-grade-' + (game.trait.grade ?? 0) + '"><span class="bc-label">词条</span><b class="var-link grade-link" data-grade="' + (game.trait.grade ?? 0) + '" data-vtype="trait" data-vinfo="' + encodeURIComponent(JSON.stringify({ kind: "trait", id: game.trait.id })) + '">' + text(game.trait.blind_name ?? game.trait.name) + '</b></div>' +
-        '</div></div>' +
+        (game.playerState?.ethnic ? '<div class="bc-item bc-ethnic"><span class="bc-label">民族</span><b class="var-link" data-vtype="ethnic" data-vinfo="' + encodeURIComponent(JSON.stringify({ kind: "ethnic", id: game.playerState.ethnic.id, band: game.playerState.ethnic.band })) + '">' + text(game.playerState.ethnic.name) + '</b></div>' : '') +
+        '</div>' +
+        '<div class="bc-stats"><p class="eyebrow">初始五维</p>' + renderMetrics() + '</div>' +
+        '</div>' +
         (birthEra ? '<div class="card draw era-reveal"><p class="eyebrow">出生年代</p><h2>' + text(formatEraTitle(birthEra)) + '</h2>' + (birthEra.placeHint ? '<p class="small">' + text(birthEra.placeHint) + '</p>' : '') + '<p class="small muted">' + text(birthEra.note) + '</p></div>' : '') +
         (birthEra ? renderEraArchive(birthEra) : '') +
         '<div class="card world-card rounded-2xl shadow-sm"><p class="eyebrow">出生地风物</p>' +
@@ -5005,7 +5090,7 @@ const mapRegions = [
         '<div class="ws-item cultural"><div class="ws-label">人文风景名胜</div><div class="ws-text">' +
         text(game.world.cultural_scenery || "—") + '</div></div>' +
         '</div></div>' +
-        renderMetrics() + button("begin", "开启人生", true) + '</section>';
+        button("begin", "开启人生", true) + '</section>';
     }
 
     function logChanges(log) {
