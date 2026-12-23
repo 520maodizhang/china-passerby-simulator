@@ -216,7 +216,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.64</b></span>
+      <span class="chip">当前版本 <b>v1.65</b></span>
       <span class="chip">更新于 <b>2026-12-23</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -235,7 +235,7 @@
       <span>点选直达 · 全书六个板块</span>
     </div>
     <div class="toc-grid">
-      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M64 全部里程碑，按时间正序</span></span></a>
+      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M65 全部里程碑，按时间正序</span></span></a>
       <a class="toc-item" href="#todo"><span class="toc-no">02</span><span><span class="toc-t">未来开发计划</span><span class="toc-d">P0 核心缺口 / P1 体验深化 / P2 系统完善 / P3 下一阶段主线 / 纲 因果串联随行</span></span></a>
       <a class="toc-item" href="#trait-mech"><span class="toc-no">03</span><span><span class="toc-t">初始词条 · 现在怎么跑的</span><span class="toc-d">从抽取、词条池到展示的完整链路</span></span></a>
       <a class="toc-item" href="#identity-research"><span class="toc-no">04</span><span><span class="toc-t">中国人身份谱系 · 考据</span><span class="toc-d">四民、门阀、良贱、户籍与参考文献</span></span></a>
@@ -256,6 +256,7 @@
       <a href="#m62">M62 历史人物浅互动</a>
       <a href="#m63">M63 家族</a>
       <a href="#m64">M64 家族排行与特殊时期</a>
+      <a href="#m65">M65 双生夭折与计划生育</a>
     </div>
   </nav>
 
@@ -272,7 +273,7 @@
     <div class="sec-head">
       <span class="no">01 / DONE</span>
       <h2>已经做完的事</h2>
-      <span class="desc">六十四个里程碑 M1—M64，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族账本；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63—M64 为 P3 家族账本与排行因果</span>
+      <span class="desc">六十五个里程碑 M1—M65，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族账本；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63—M65 为 P3 家族账本、排行因果与双生／计划生育政策锚点</span>
     </div>
 
     <div class="timeline">
@@ -885,6 +886,18 @@
             <li><b>回归</b>：v1.64 专项 5 项与 v1.21—v1.63 全量 42 个脚本零失败、无 pageerror。</li>
           </ul>
         </div>
+        <div class="card" id="m65">
+          <div class="ms-top"><h3>双生夭折与计划生育 · 词条↔账本↔出生事件焊死／政策年份锚点</h3><span class="tag done">已完成</span><span class="tag milestone">M65</span></div>
+          <ul class="ms-list">
+            <li><b>双胞胎词条先抽出</b>：<code>tr_twin</code> 与家族账本焊死，抽到词条时账本必给一名孪生同胞，不再与出生事件里独立的 3‰ 抽签各走各路；孪生同胞标 <code>twin</code>、<code>twinLoss</code>，可与「家族」详情卡联动。</li>
+            <li><b>双生夭折概率挂在孪生同胞头上</b>：28 时代新增 <code>twin_loss</code>（围产期双胎之一未保住率，史前 45%→当代 5%，考据双胎早产与低出生体重风险），由 <code>kinOf</code> 独立哈希判定；出生事件只呈现账本结果、不另掷骰子，严格守住「历史是骨骼不是骰子」。</li>
+            <li><b>出生事件与称谓</b>：新增 <code>birth_twin_loss</code>（双胎之一落地未保住），改造 <code>birth_twin</code> 为孪生存活白描，按 <code>twin_lost</code>／<code>twin_alive</code> 确定性命中；性别仍由降生事件定夺，详情卡标「孪生（落地未保住）」，孪生同胞夭折后不再播「一同长大」的 <code>ke_twin_bond</code>。</li>
+            <li><b>计划生育年份锚点</b>：1978 起「晚稀少」、1982 独生子女入宪、2013 单独二孩、2016 全面二孩；1982—2012 出生者独生率强制至少 92%（2013—2015 为 85%），政策严期不再大面积超生，当代按全面二孩／三孩回落，历史政策是骨骼、不是时代一刀切。</li>
+            <li><b>幺儿超生与独生子女描述</b>：<code>tr_youngest</code> 在 1978—2015 必带 <code>overbirth_youngest</code> 标记，出生事件与家族事件写明托人具结、缴罚款留下一胎，详情卡标「计划生育超生」；余下非独生另有「多出来的一胎」白描，独生子女另有领证白描事件。</li>
+            <li><b>校验焊死</b>：<code>validateKin</code> 要求双胞胎词条联动、双生围产夭折与账本年龄一致、政策年份独生率、幺儿超生标记与出生事件状态引用合法；独立哈希派生不耗主随机流，<code>kin</code> 不进存档 checkpoint，旧存档缺省容忍。</li>
+            <li><b>回归</b>：v1.65 专项 5 项与 v1.21—v1.64 全量 43 个脚本零失败、无 pageerror。</li>
+          </ul>
+        </div>
       </div>
 
     </div>
@@ -1271,7 +1284,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.63 · 开发路线图更新于 2026-12-23</div>
+  <div style="margin-top:6px">当前版本 v1.65 · 开发路线图更新于 2026-12-23</div>
 </footer>
 
 </body>
