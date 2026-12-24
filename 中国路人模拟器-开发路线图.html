@@ -216,7 +216,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.69</b></span>
+      <span class="chip">当前版本 <b>v1.70</b></span>
       <span class="chip">更新于 <b>2026-12-23</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -235,7 +235,7 @@
       <span>点选直达 · 全书六个板块</span>
     </div>
     <div class="toc-grid">
-      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M69 全部里程碑，按时间正序</span></span></a>
+      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M70 全部里程碑，按时间正序</span></span></a>
       <a class="toc-item" href="#todo"><span class="toc-no">02</span><span><span class="toc-t">未来开发计划</span><span class="toc-d">P0 核心缺口 / P1 体验深化 / P2 系统完善 / P3 下一阶段主线 / 纲 因果串联随行</span></span></a>
       <a class="toc-item" href="#trait-mech"><span class="toc-no">03</span><span><span class="toc-t">初始词条 · 现在怎么跑的</span><span class="toc-d">从抽取、词条池到展示的完整链路</span></span></a>
       <a class="toc-item" href="#identity-research"><span class="toc-no">04</span><span><span class="toc-t">中国人身份谱系 · 考据</span><span class="toc-d">四民、门阀、良贱、户籍与参考文献</span></span></a>
@@ -261,6 +261,7 @@
       <a href="#m67">M67 生计与赋役 · 家计账本</a>
       <a href="#m68">M68 家计账本接进死亡风险</a>
       <a href="#m69">M69 律法与刑责 · 礼法账本</a>
+      <a href="#m70">M70 礼法后果接进死亡检定</a>
     </div>
   </nav>
 
@@ -277,7 +278,7 @@
     <div class="sec-head">
       <span class="no">01 / DONE</span>
       <h2>已经做完的事</h2>
-      <span class="desc">六十九个里程碑 M1—M69，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族账本；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63—M66 为 P3 家族账本、排行因果、双生／计划生育政策锚点与双生夭折归「你」，M67 为生计与赋役家计账本，M68 把家计因果接进死亡风险权重，M69 落地律法与刑责礼法账本</span>
+      <span class="desc">七十个里程碑 M1—M70，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族账本；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63—M66 为 P3 家族账本、排行因果、双生／计划生育政策锚点与双生夭折归「你」，M67 为生计与赋役家计账本，M68 把家计因果接进死亡风险权重，M69 落地律法与刑责礼法账本，M70 把礼法资格接进死亡检定</span>
     </div>
 
     <div class="timeline">
@@ -939,6 +940,14 @@
             <li><b>校验与回归</b>：<code>conditionsMet</code> 增 <code>require_law</code>／<code>exclude_law</code>；<code>validateLaw</code> 焊死 28 时代规则、状态门槛、变量绑定、资格不碰四维、派生确定性与平年不误触发；v1.69 专项 5 项与 v1.21—v1.68 全量 47 个脚本零失败、无 pageerror，<code>law</code> 不进 <code>lifeCheckpoint</code>，旧存档缺省容忍。</li>
           </ul>
         </div>
+        <div class="card" id="m70">
+          <div class="ms-top"><h3>礼法后果接进死亡检定 · 族规裁处→连坐→流放</h3><span class="tag done">已完成</span><span class="tag milestone">M70</span></div>
+          <ul class="ms-list">
+            <li><b>资格接进风险</b>：新增 <code>lawRiskMultiplier</code>，只在历史轨道战乱年、且律例确有连坐／流放条款时抬升死亡风险，八议赎刑可抵（1.02×）、编户连坐 1.25×、强宗族族规裁处 1.35×、贱籍最重 1.65×；与家计风险乘子分维叠加，<code>riskModifier</code> 与 <code>rollAccidentYear</code> 同乘。平年、未成年、法律平等年代恒为 1。</li>
+            <li><b>死亡白描</b>：<code>mortality-data</code> 增 3 条礼法死亡（连坐受戮、族规重处、流配道死），以 <code>require_law</code> 的 <code>law_war</code> 门槛硬锁在历史战乱年；八议荫庇与法律平等年代不入池，不造无因之死。</li>
+            <li><b>详情卡与校验</b>：律法详情卡补「后果」一行白描，不暴露数值与轨道标签；<code>validateLaw</code> 焊死平年／未成年／法律平等恒不抬升、战乱年逐级抬升与死亡白描门槛；v1.70 专项 5 项与 v1.21—v1.69 全量 48 个脚本零失败、无 pageerror。</li>
+          </ul>
+        </div>
       </div>
 
     </div>
@@ -1325,7 +1334,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.69 · 开发路线图更新于 2026-12-24</div>
+  <div style="margin-top:6px">当前版本 v1.70 · 开发路线图更新于 2026-12-24</div>
 </footer>
 
 </body>
