@@ -845,6 +845,29 @@
       prodigy:     { learning: 1, score: 1, note: "少慧早达，读书机缘频仍，科场亦占先；偶有神童召试特赐出身之遇" },
       nvguan:      { score: 2, wealthGain: 1, learning: 1, note: "以内廷女官掌笺奏仪制，门第或文才特起，位虽清贵却受宫闱所限" }
     });
+    // 纲 · 一生二：状态词条真实牵动哪块账本、改变什么。与 TAG_EFFECTS 同源，
+    // 由 tagLedgerOf 统一消费，不改四维、不耗主随机流、不另立风险乘子档位。
+    const TAG_LEDGER = Object.freeze({
+      wealthy:    { econ: "家资护垫", note: "手头宽裕，荒岁不易欠租、开仓更易及身" },
+      juanna:     { econ: "家资护垫", note: "捐纳家底厚，荒岁有一层缓冲" },
+      guanyou:    { econ: "家资护垫", note: "父俸供养，荒岁不轻至欠租流离" },
+      poor:       { econ: "家计单薄", note: "手头拮据，荒岁更易交不起租" },
+      xiucai:     { law: "功名优容", note: "秀才免差徭、见官不跪，刑责多得一分周旋" },
+      juren:      { law: "功名优容", note: "举人入士绅，连坐流放之际堪以身份相抵" },
+      jinshi:     { law: "功名优容", note: "进士清望，律例优容更厚" },
+      zhuangyuan: { law: "功名优容", note: "状元及第，刑名之上别有一分体恤" },
+      wujuren:    { mil: "武举将校", note: "武举及第，战时按将校督率，不轻冒锋镝" }
+    });
+    function tagLedgerOf(state) {
+      const out = { econ: new Set(), law: new Set(), mil: new Set() };
+      for (const tag of state?.tags ?? []) {
+        const entry = TAG_LEDGER[tag];
+        if (entry) for (const key of ["econ", "law", "mil"]) {
+          if (entry[key]) out[key].add(entry[key]);
+        }
+      }
+      return out;
+    }
     function effectOf(tags, field, mode = "sum") {
       const vals = (tags ?? []).map((t) => TAG_EFFECTS[t]?.[field]).filter((v) => typeof v === "number");
       if (!vals.length) return mode === "product" ? 1 : 0;
@@ -1609,9 +1632,13 @@
       if (high) flags.add("grain_high");
       const reliefOpen = high && !!e.relief && wealth >= 3;
       if (reliefOpen) flags.add("relief_open");
+      const tl = tagLedgerOf(state);
+      if (tl.econ.has("家资护垫")) flags.add("econ_shield");
+      if (tl.econ.has("家计单薄")) flags.add("econ_fragile");
+      const arrearsCap = flags.has("econ_shield") ? 3 : flags.has("econ_fragile") ? 5 : 4;
       if (adult && (e.tenure === "owner" || e.tenure === "tenant")) {
         if (!high || reliefOpen) flags.add("rent_due");
-        if (high && !reliefOpen && wealth <= 4) {
+        if (high && !reliefOpen && wealth <= arrearsCap) {
           flags.add("rent_arrears");
           if (e.landMu > 0) flags.add("land_sold");
           if (!reliefOpen && !flags.has("clan_buffer")) flags.add("fleeing");
@@ -1681,7 +1708,9 @@
       else flags.add("law_ordinary");
       const strongClan = state.kin?.clan === "strong";
       if (strongClan && (l.rule?.clanPower ?? 0) >= 5) flags.add("law_clan_court");
-      if (l.redeem && (flags.has("law_privileged") || (state.stats?.wealth ?? 5) >= 7)) flags.add("law_redeem");
+      const tl = tagLedgerOf(state);
+      if (tl.law.has("功名优容")) flags.add("law_merit");
+      if (l.redeem && (flags.has("law_privileged") || flags.has("law_merit") || (state.stats?.wealth ?? 5) >= 7)) flags.add("law_redeem");
       const active = disastersForState(state);
       const war = active.has("war");
       if (war) flags.add("law_war");
@@ -1699,6 +1728,7 @@
       if (!ls.has("law_implicated") && !ls.has("law_exile_risk")) return 1;
       if (ls.has("law_privileged")) return ls.has("law_redeem") ? 1.02 : 1.12;
       if (ls.has("law_base")) return 1.65;
+      if (ls.has("law_merit") && ls.has("law_redeem")) return 1.12;
       if (ls.has("law_clan_court")) return 1.35;
       return 1.25;
     }
@@ -1741,7 +1771,9 @@
       if (adult && !flags.has("mil_female_bar")) flags.add("mil_liable");
       if (m.soldier) flags.add("mil_soldier");
       if (m.hereditary && m.soldier) flags.add("mil_hereditary");
-      if (m.officer) flags.add("mil_officer");
+      const tl = tagLedgerOf(state);
+      if (tl.mil.has("武举将校")) flags.add("mil_merit_officer");
+      if (m.officer || flags.has("mil_merit_officer")) flags.add("mil_officer");
       if (m.meritBirth) flags.add("mil_merit");
       if (m.soldier && age >= 45) flags.add("mil_veteran");
       if (war && flags.has("mil_liable")) flags.add("mil_called");
@@ -2302,6 +2334,47 @@
       for (const [tag, eff] of Object.entries(TAG_EFFECTS)) {
         assert(typeof eff.note === "string" && eff.note.trim(), "状态实效缺少说明：" + tag);
       }
+      // 纲 · 一生二铁律：TAG_LEDGER 声明的账本触手必须在对应账本里真实改变状态，不许死词条
+      for (const [tag, entry] of Object.entries(TAG_LEDGER)) {
+        assert(TAG_EFFECTS[tag], "账本触手词条不在实效总表：" + tag);
+        assert(typeof entry.note === "string" && entry.note.trim(), "账本触手缺少说明：" + tag);
+        const books = Object.keys(entry).filter((k) => k !== "note");
+        assert(books.length === 1 && ["econ", "law", "mil"].includes(books[0]),
+          "账本触手须恰好指向一块账本：" + tag);
+      }
+      const econProbe = { birthYear: -624, age: 30, eraId: "chunqiu", stats: { wealth: 4 },
+        econ: { tax: "贡赋", tenure: "owner", landMu: 8, rent: 2, relief: "" },
+        kin: { clan: "weak" }, tags: [] };
+      assert(economyStatus(econProbe).flags.has("rent_arrears"), "荒岁探针未命中欠租");
+      for (const tag of ["wealthy", "juanna", "guanyou"]) {
+        assert(!economyStatus({ ...econProbe, tags: [tag] }).flags.has("rent_arrears"),
+          "家资护垫未截断欠租：" + tag);
+      }
+      const poorProbe = { ...econProbe, stats: { wealth: 5 } };
+      assert(!economyStatus(poorProbe).flags.has("rent_arrears"), "家计单薄探针基准有误");
+      assert(economyStatus({ ...poorProbe, tags: ["poor"] }).flags.has("rent_arrears"),
+        "家计单薄未抬升欠租");
+      const warRule = LAW_DATA.eraRules.beisong;
+      const lawProbe = { birthYear: 1096, age: 30, eraId: "beisong", stats: { wealth: 3 },
+        kin: { clan: "weak" }, tags: [],
+        law: { code: warRule.code, status: warRule.status, penalties: warRule.penalties,
+          exile: warRule.exile, redeem: warRule.redeem, femaleGate: warRule.femaleGate,
+          legalEquality: false, standing: "ordinary", rule: warRule } };
+      assert(!lawStatus(lawProbe).flags.has("law_redeem"), "功名优容探针基准有误");
+      for (const tag of ["xiucai", "juren", "jinshi", "zhuangyuan"]) {
+        assert(lawStatus({ ...lawProbe, tags: [tag] }).flags.has("law_redeem"),
+          "功名优容未开赎刑：" + tag);
+      }
+      const milRule = MIL_DATA.eraRules.beisong;
+      const milProbe = { birthYear: 1096, age: 30, eraId: "beisong", gender: "male",
+        stats: { wealth: 5 }, tags: [],
+        mil: { system: milRule.system, term: milRule.term, frontline: milRule.frontline,
+          merit: milRule.merit, liableAge: milRule.liableAge, hereditary: false,
+          femaleBar: milRule.femaleBar, civicEqual: milRule.civicEqual,
+          soldier: false, officer: false, meritBirth: false, rule: milRule } };
+      assert(!militaryStatus(milProbe).flags.has("mil_officer"), "武举将校探针基准有误");
+      assert(militaryStatus({ ...milProbe, tags: ["wujuren"] }).flags.has("mil_officer"),
+        "武举将校未入将校档");
     }
 
 
@@ -4096,6 +4169,17 @@
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
       {
+        version: "v1.72",
+        date: "2026-12-24",
+        title: "纲 · 一生二 · 三块账本挂进状态词条实效",
+        points: [
+          "立 TAG_LEDGER 总表与 tagLedgerOf 统一消费：9 条状态词条真实牵动家计／律法／兵役三块账本，同一个状态同时改变多线后果，不改四维、不耗主随机流、不另立风险乘子档位。",
+          "家计：家资护垫（wealthy／juanna／guanyou）把荒岁欠租门槛从家资≤4 收紧到≤3，家计单薄（poor）放宽到≤5；律法：功名优容（xiucai／juren／jinshi／zhuangyuan）开赎刑，连坐可按身份相抵；兵役：武举将校（wujuren）战时代入将校督率档。",
+          "validateTagEffects 焊死「无死词条」铁律：TAG_LEDGER 声明的每条触手都必须恰好指向一块账本，且探针实测带词条与不带词条在对应账本状态上有真实差异，否则开屏自检报错。",
+          "状态词条详情卡加「牵动的账本」，家计／律法／兵役详情卡各加「状态牵动」一行，可查同一个状态如何牵动多条线；不暴露数值与轨道标签。"
+        ]
+      },
+      {
         version: "v1.71",
         date: "2026-12-24",
         title: "兵役与军功 · 从征兵到公民兵役",
@@ -5270,6 +5354,8 @@
             if (es.flags.has("relief_open")) chain.push("开仓赈济");
             if (chain.length) lines.push(line("此刻 · ", chain.join(" → ")));
           } else lines.push(line("此刻 · ", es.flags.has("stable") ? "年景平常，赋役如常" : "随家计营生"));
+          if (es.flags.has("econ_shield")) lines.push(line("状态牵动 · ", "家资护垫，荒岁不易欠租"));
+          if (es.flags.has("econ_fragile")) lines.push(line("状态牵动 · ", "家计单薄，荒岁更易欠租"));
           if (e.rule?.note) lines.push(line("时代风貌 · ", e.rule.note));
         }
       } else if (info.kind === "law") {
@@ -5300,6 +5386,7 @@
             : mul > 1 ? "八议赎刑可抵，罪罚得缓"
             : "刑责如常，不因身份加等";
           lines.push(line("后果 · ", consequence));
+          if (ls.flags.has("law_merit")) lines.push(line("状态牵动 · ", "功名优容，刑责多得一分周旋"));
           if (l.rule?.note) lines.push(line("时代风貌 · ", l.rule.note));
         }
       } else if (info.kind === "mil") {
@@ -5326,6 +5413,7 @@
             : mul > 1.2 ? "应征上阵，矢石在前"
             : mul > 1 ? "将校督率，不轻冒锋镝"
             : "未见战事征召，风险如常"));
+          if (ms.flags.has("mil_merit_officer")) lines.push(line("状态牵动 · ", "武举将校，战时按将校督率"));
           if (m.rule?.note) lines.push(line("时代风貌 · ", m.rule.note));
         }
       } else if (info.kind === "era") {
@@ -5391,6 +5479,7 @@
         title.textContent = tagLabel(tag) || tag;
         if (TAG_DESC[tag]) lines.push(line("状态释义 · ", TAG_DESC[tag]));
         if (TAG_EFFECTS[tag]?.note) lines.push(line("它带来的 · ", TAG_EFFECTS[tag].note));
+        if (TAG_LEDGER[tag]?.note) lines.push(line("牵动的账本 · ", TAG_LEDGER[tag].note));
         const held = game.playerState?.tags?.includes(tag);
         lines.push(line("此刻 · ", held ? "你正带着这个状态" : "你还没有这个状态"));
         const rel = (getTagEventIndex().get(tag) ?? { source: [], require: [], exclude: [], resolve: [] });

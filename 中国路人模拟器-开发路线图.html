@@ -216,7 +216,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.71</b></span>
+      <span class="chip">当前版本 <b>v1.72</b></span>
       <span class="chip">更新于 <b>2026-12-23</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -235,7 +235,7 @@
       <span>点选直达 · 全书六个板块</span>
     </div>
     <div class="toc-grid">
-      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M71 全部里程碑，按时间正序</span></span></a>
+      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M72 全部里程碑，按时间正序</span></span></a>
       <a class="toc-item" href="#todo"><span class="toc-no">02</span><span><span class="toc-t">未来开发计划</span><span class="toc-d">P0 核心缺口 / P1 体验深化 / P2 系统完善 / P3 下一阶段主线 / 纲 因果串联随行</span></span></a>
       <a class="toc-item" href="#trait-mech"><span class="toc-no">03</span><span><span class="toc-t">初始词条 · 现在怎么跑的</span><span class="toc-d">从抽取、词条池到展示的完整链路</span></span></a>
       <a class="toc-item" href="#identity-research"><span class="toc-no">04</span><span><span class="toc-t">中国人身份谱系 · 考据</span><span class="toc-d">四民、门阀、良贱、户籍与参考文献</span></span></a>
@@ -263,6 +263,7 @@
       <a href="#m69">M69 律法与刑责 · 礼法账本</a>
       <a href="#m70">M70 礼法后果接进死亡检定</a>
       <a href="#m71">M71 兵役与军功</a>
+      <a href="#m72">M72 三块账本挂进状态词条实效</a>
     </div>
   </nav>
 
@@ -279,7 +280,7 @@
     <div class="sec-head">
       <span class="no">01 / DONE</span>
       <h2>已经做完的事</h2>
-      <span class="desc">七十一个里程碑 M1—M71，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族账本；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63—M66 为 P3 家族账本、排行因果、双生／计划生育政策锚点与双生夭折归「你」，M67 为生计与赋役家计账本，M68 把家计因果接进死亡风险权重，M69 落地律法与刑责礼法账本，M70 把礼法资格接进死亡检定，M71 落地兵役与军功</span>
+      <span class="desc">七十二个里程碑 M1—M72，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族账本；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63—M66 为 P3 家族账本、排行因果、双生／计划生育政策锚点与双生夭折归「你」，M67 为生计与赋役家计账本，M68 把家计因果接进死亡风险权重，M69 落地律法与刑责礼法账本，M70 把礼法资格接进死亡检定，M71 落地兵役与军功，M72 把家计／律法／兵役三块账本挂进「纲」的状态词条实效</span>
     </div>
 
     <div class="timeline">
@@ -957,6 +958,14 @@
             <li><b>白描与详情卡</b>：新增 21 条兵役与军功白描事件，<code>planMilitaryEvent</code> 一年至多一条、独立 <code>milRandom</code> 派生，无选项无好感无数值加成；<code>{mil}</code> 可点开「兵役」详情卡；<code>validateMilitary</code> 焊死资格不碰四维、状态门槛与风险截断；v1.71 专项 5 项与 v1.21—v1.70 全量 49 个脚本零失败、无 pageerror，<code>mil</code> 不进 <code>lifeCheckpoint</code>。</li>
           </ul>
         </div>
+        <div class="card" id="m72">
+          <div class="ms-top"><h3>纲 · 一生二 · 三块账本挂进状态词条实效</h3><span class="tag done">已完成</span><span class="tag milestone">M72</span></div>
+          <ul class="ms-list">
+            <li><b>TAG_LEDGER 总表</b>：立状态词条×账本触手总表与 <code>tagLedgerOf</code> 统一消费，9 条状态词条真实牵动家计／律法／兵役三块账本，同一个状态同时改变多线后果；不改四维、不耗主随机流、不另立风险乘子档位。</li>
+            <li><b>三块账本的状态实效</b>：家计——家资护垫（<code>wealthy</code>／<code>juanna</code>／<code>guanyou</code>）把荒岁欠租门槛从家资≤4 收紧到≤3，家计单薄（<code>poor</code>）放宽到≤5；律法——功名优容（<code>xiucai</code>／<code>juren</code>／<code>jinshi</code>／<code>zhuangyuan</code>）开赎刑、连坐乘子降到 1.12×；兵役——武举将校（<code>wujuren</code>）战时代入将校督率档 1.12×。</li>
+            <li><b>无死词条铁律与详情卡</b>：<code>validateTagEffects</code> 焊死「声明必消费」，探针实测带词条与不带词条在对应账本状态上有真实差异，否则开屏自检报错；状态词条详情卡加「牵动的账本」，家计／律法／兵役详情卡各加「状态牵动」一行，不暴露数值与轨道标签；v1.72 专项 5 项与 v1.21—v1.71 全量 50 个脚本零失败、无 pageerror。</li>
+          </ul>
+        </div>
       </div>
 
     </div>
@@ -1030,7 +1039,7 @@
       <div class="phase-label p4"><div class="big">纲</div><div class="t">因果串联 · 随 P3 生长，不单独抢跑</div></div>
       <div class="plan-list">
         <div class="plan"><h4>道 · 因果为骨，不掷无因之骰 <span class="pill">总纲</span></h4><p>「历史是骨骼，不是骰子」落到统一因果语法：<b>条件 → 状态 → 后果</b>。一切事件继续走 <code>conditionsMet</code> 分层、<code>weightedPick</code> 加权与独立哈希派生，历史轨零骰子、确定性逐条播报；本模块不新增独立随机源，只把现有点状事件组织成可回溯的因果网，杜绝「只按年份窗口掷骰子」。</p></div>
-        <div class="plan"><h4>一生二 · 状态词条的真实作用 <span class="pill">机制</span></h4><p>现有 28 种状态词条已参与 <code>effectOf</code>／<code>riskModifier</code>／<code>learningBias</code>／<code>conditionsMet</code>，但出口分散、部分仍偏装饰。拟立 <code>tag-effects</code> 总表，为每条状态词条写明它真实改变什么——资格闸门、事件权重、病死／意外风险、文本分叉或解锁后续，并让「命硬」「体弱」「疯了」「守制」「家学渊源」等各有可查的机制闭环；校验器焊死「无死标签」铁律：凡挂在任何事件上的词条必须有真实消费出口，否则报错。</p></div>
+        <div class="plan"><h4>一生二 · 状态词条的真实作用 <span class="pill">机制</span></h4><p><code>TAG_EFFECTS</code> 总表已让 44 种状态词条真实修饰死亡／染病／痊愈／心志／学识／家资／迁移／评分，<code>validateTagEffects</code> 焊死「无死标签」铁律；M72 进一步立 <code>TAG_LEDGER</code> 把家计／律法／兵役三块账本挂进状态词条实效，9 条词条同时牵动多线后果、探针实测「声明必消费」，详情卡可查「牵动的账本」与「状态牵动」。</p></div>
         <div class="plan"><h4>二生三 · 回响：一次选择，多年后兑现 <span class="pill">延迟后果</span></h4><p>当前选择当场结算 <code>stat_mod</code>／<code>add_tags</code>，「回响」再把后果沿时间铺开：新增 <code>echo-data</code> 与延迟兑现队列，由独立哈希派生触发年份，让「幼时读过书」在多年后回响为「应科举／做先生」，「父丧」回响为「丁忧去任→家计承压」，「随父宦游」回响为「荫补起复」。与现有 <code>historyEcho</code>（近 2 年历史事件渗进日常副文本的文本余波）严格区分：那是文本层短回响，这是机制层多年回响，不耗主随机流、不改历史轨。</p></div>
         <div class="plan"><h4>三生万物 · 事件联系网与 P3 诸账本 <span class="pill">串联</span></h4><p>在事件间声明「前提／解锁／互斥／加权／串联」五类关系，把孤立抽签连成因果链，复用 <code>yearQueue</code> 一年多播与既有优先级链，不打乱主随机流顺序。家族、生计、律法、兵役、医疫、求学六块（见上 P3）将随本纲逐步<b>相互作用、相互串联</b>：亲属存亡决定继承与连坐，家计营生决定求医与逃荒，师承学籍决定科举与历史人物浅互动，礼法身份决定赋役与刑责——同一个状态牵动多条线，多条线汇成一个人一生。全链独立哈希派生、主随机流零消耗，固定种子与存档回放逐字节一致。</p></div>
       </div>
@@ -1343,7 +1352,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.71 · 开发路线图更新于 2026-12-24</div>
+  <div style="margin-top:6px">当前版本 v1.72 · 开发路线图更新于 2026-12-24</div>
 </footer>
 
 </body>
