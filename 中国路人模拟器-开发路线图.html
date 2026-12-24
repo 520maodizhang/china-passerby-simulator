@@ -216,7 +216,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.67</b></span>
+      <span class="chip">当前版本 <b>v1.68</b></span>
       <span class="chip">更新于 <b>2026-12-23</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -235,7 +235,7 @@
       <span>点选直达 · 全书六个板块</span>
     </div>
     <div class="toc-grid">
-      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M67 全部里程碑，按时间正序</span></span></a>
+      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M68 全部里程碑，按时间正序</span></span></a>
       <a class="toc-item" href="#todo"><span class="toc-no">02</span><span><span class="toc-t">未来开发计划</span><span class="toc-d">P0 核心缺口 / P1 体验深化 / P2 系统完善 / P3 下一阶段主线 / 纲 因果串联随行</span></span></a>
       <a class="toc-item" href="#trait-mech"><span class="toc-no">03</span><span><span class="toc-t">初始词条 · 现在怎么跑的</span><span class="toc-d">从抽取、词条池到展示的完整链路</span></span></a>
       <a class="toc-item" href="#identity-research"><span class="toc-no">04</span><span><span class="toc-t">中国人身份谱系 · 考据</span><span class="toc-d">四民、门阀、良贱、户籍与参考文献</span></span></a>
@@ -259,6 +259,7 @@
       <a href="#m65">M65 双生夭折与计划生育</a>
       <a href="#m66">M66 双生夭折归「你」</a>
       <a href="#m67">M67 生计与赋役 · 家计账本</a>
+      <a href="#m68">M68 家计账本接进死亡风险</a>
     </div>
   </nav>
 
@@ -275,7 +276,7 @@
     <div class="sec-head">
       <span class="no">01 / DONE</span>
       <h2>已经做完的事</h2>
-      <span class="desc">六十七个里程碑 M1—M67，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族账本；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63—M66 为 P3 家族账本、排行因果、双生／计划生育政策锚点与双生夭折归「你」，M67 为生计与赋役家计账本</span>
+      <span class="desc">六十八个里程碑 M1—M68，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族账本；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63—M66 为 P3 家族账本、排行因果、双生／计划生育政策锚点与双生夭折归「你」，M67 为生计与赋役家计账本，M68 把家计因果接进死亡风险权重</span>
     </div>
 
     <div class="timeline">
@@ -920,6 +921,14 @@
             <li><b>回归</b>：v1.67 专项 5 项与 v1.21—v1.66 全量 45 个脚本零失败、无 pageerror。</li>
           </ul>
         </div>
+        <div class="card" id="m68">
+          <div class="ms-top"><h3>家计账本接进死亡风险 · 荒岁极处真正抬高死亡</h3><span class="tag done">已完成</span><span class="tag milestone">M68</span></div>
+          <ul class="ms-list">
+            <li><b>两条死亡检定同接</b>：新增 <code>econRiskMultiplier</code>，按「欠租 1.2×→卖地 1.3×→逃荒 1.7×→荒岁极处 2.4×」逐级取最高档、互斥不叠乘，<code>riskModifier</code> 与 <code>rollAccidentYear</code> 同乘，让「逃荒／荒岁极处」真正抬高荒岁死亡，而不只是文本分叉。</li>
+            <li><b>截断与守恒</b>：常平仓开仓赈济系数回到 1，宗族帮衬截断逃荒与极处的最高档；平年与未成年（未立户）恒为 1，不误触发。因果仍由历史轨道灾情锚点驱动，严格守住「历史是骨骼不是骰子」，独立哈希派生不耗主随机流。</li>
+            <li><b>校验与回归</b>：<code>validateEconomy</code> 焊死逐级抬升、赈济／宗族截断、平年与未成年不抬升；v1.68 专项 5 项与 v1.21—v1.67 全量 46 个脚本零失败、无 pageerror，固定种子与存档回放逐字节一致。</li>
+          </ul>
+        </div>
       </div>
 
     </div>
@@ -981,7 +990,7 @@
     <div class="phase">
       <div class="phase-label p3"><div class="big">P3</div><div class="t">下一阶段主线 · 优先推进</div></div>
       <div class="plan-list">
-        <div class="plan"><h4>生计与赋役 · 家计账本 <span class="pill">已完成（M67）</span></h4><p>第 28 块 <code>economy-data</code> 已落地：28 时代田亩、自耕／佃／雇、地租、历朝税制（租庸调→两税→一条鞭→摊丁入亩→公粮→免农业税）、粮价与常平仓赈济，出生一次由独立哈希派生，成年立户后随家资与 19 个灾情锚点实时求值；「荒岁断粮」已从纯死亡概率升级为「粮价涨→交不起租→卖地→逃荒→荒岁极处」的逐级经济因果链，开仓赈济与宗族帮衬可截断，20 条家计白描事件与「家计」详情卡联动。详见 M67。</p></div>
+        <div class="plan"><h4>生计与赋役 · 家计账本 <span class="pill">已完成（M67）</span></h4><p>第 28 块 <code>economy-data</code> 已落地：28 时代田亩、自耕／佃／雇、地租、历朝税制（租庸调→两税→一条鞭→摊丁入亩→公粮→免农业税）、粮价与常平仓赈济，出生一次由独立哈希派生，成年立户后随家资与 19 个灾情锚点实时求值；「荒岁断粮」已从纯死亡概率升级为「粮价涨→交不起租→卖地→逃荒→荒岁极处」的逐级经济因果链，开仓赈济与宗族帮衬可截断，20 条家计白描事件与「家计」详情卡联动，M68 进一步把「逃荒／荒岁极处」接进疾病与意外两条死亡检定、真正抬高荒岁死亡。详见 M67、M68。</p></div>
         <div class="plan"><h4>律法与刑责 · 礼法账本 <span class="pill">新增体系</span></h4><p>良贱考据、民族制度 DLC、浸猪笼已铺底，但「谁受哪套律例」尚未成体系。拟新增 <code>law-data</code>：八议、官当、赎刑、良贱不同罚、族规与国法、流放充军、连坐。沿用民族制度 DLC 的取向——制度性不平等只改资格与措辞，不碰四维天赋，不作族群优劣。</p></div>
         <div class="plan"><h4>兵役与军功 <span class="pill">新增体系</span></h4><p>身份池已有兵匪、募兵、军户之子等，但「服什么役、能否上阵、军功能否改身份」没有链条。拟按征兵→府兵→募兵→卫所→八旗／绿营→近现代征兵分期，接历史轨战乱事件与民族制度 DLC，军功按史实改身份与功名账本，不改四维数值。</p></div>
         <div class="plan"><h4>医疫与求医 <span class="pill">新增体系</span></h4><p>已有 13 条年代化疾病与疫病死亡，但「治不治得起」尚未成链。拟把病死从纯概率接上求医、用药、隔离、接种、巫医与医术随代进步，按时代 × 家资 × 所在地决定能否延医，体魄与「命硬／体弱」等标签继续修饰风险，白描不渲染血腥。</p></div>
@@ -1306,7 +1315,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.67 · 开发路线图更新于 2026-12-24</div>
+  <div style="margin-top:6px">当前版本 v1.68 · 开发路线图更新于 2026-12-24</div>
 </footer>
 
 </body>
