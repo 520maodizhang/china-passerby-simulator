@@ -216,7 +216,7 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.75</b></span>
+      <span class="chip">当前版本 <b>v1.76</b></span>
       <span class="chip">更新于 <b>2026-12-25</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
@@ -235,7 +235,7 @@
       <span>点选直达 · 全书六个板块</span>
     </div>
     <div class="toc-grid">
-      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M75 全部里程碑，按时间正序</span></span></a>
+      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M76 全部里程碑，按时间正序</span></span></a>
       <a class="toc-item" href="#todo"><span class="toc-no">02</span><span><span class="toc-t">未来开发计划</span><span class="toc-d">P0 核心缺口 / P1 体验深化 / P2 系统完善 / P3 下一阶段主线 / 纲 因果串联随行</span></span></a>
       <a class="toc-item" href="#trait-mech"><span class="toc-no">03</span><span><span class="toc-t">初始词条 · 现在怎么跑的</span><span class="toc-d">从抽取、词条池到展示的完整链路</span></span></a>
       <a class="toc-item" href="#identity-research"><span class="toc-no">04</span><span><span class="toc-t">中国人身份谱系 · 考据</span><span class="toc-d">四民、门阀、良贱、户籍与参考文献</span></span></a>
@@ -267,6 +267,7 @@
       <a href="#m73">M73 医疫与求医</a>
       <a href="#m74">M74 求学阶梯 · 选官三千年</a>
       <a href="#m75">M75 二生三 · 回响与三生万物 · 事件联系网</a>
+      <a href="#m76">M76 地理沿革 · 各朝各代地方管理制度</a>
     </div>
   </nav>
 
@@ -283,7 +284,7 @@
     <div class="sec-head">
       <span class="no">01 / DONE</span>
       <h2>已经做完的事</h2>
-      <span class="desc">七十五个里程碑 M1—M75，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族账本；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63—M66 为 P3 家族账本、排行因果、双生／计划生育政策锚点与双生夭折归「你」，M67 为生计与赋役家计账本，M68 把家计因果接进死亡风险权重，M69 落地律法与刑责礼法账本，M70 把礼法资格接进死亡检定，M71 落地兵役与军功，M72 把家计／律法／兵役三块账本挂进「纲」的状态词条实效，M73 落地医疫与求医，M74 落地求学阶梯与二十六中选官制度，M75 落地二生三回响与三生万物事件联系网</span>
+      <span class="desc">七十六个里程碑 M1—M76，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族账本；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63—M66 为 P3 家族账本、排行因果、双生／计划生育政策锚点与双生夭折归「你」，M67 为生计与赋役家计账本，M68 把家计因果接进死亡风险权重，M69 落地律法与刑责礼法账本，M70 把礼法资格接进死亡检定，M71 落地兵役与军功，M72 把家计／律法／兵役三块账本挂进「纲」的状态词条实效，M73 落地医疫与求医，M74 落地求学阶梯与二十六中选官制度，M75 落地二生三回响与三生万物事件联系网，M76 落地地理沿革与各朝各代地方管理制度</span>
     </div>
 
     <div class="timeline">
@@ -993,6 +994,14 @@
             <li><b>五类关系统一消费</b>：<code>linkGate</code> 让前提／解锁／互斥真实改变事件池，<code>linkWeight</code> 让加权关系真实改变抽取权重，<code>chainTargets</code> 供详情卡与校验回溯；<code>{echo}</code> 可点开「回响」详情卡查看在途与已兑现，状态词条详情卡新增「多年回响」一行；<code>validateEcho</code> 焊死事件 ID 存在性、五类齐全与「声明必消费」探针，<code>echoQueue</code>／<code>echoFired</code> 不进 <code>lifeCheckpoint</code>。</li>
           </ul>
         </div>
+        <div class="card" id="m76">
+          <div class="ms-top"><h3>地理沿革 · 各朝各代地方管理制度</h3><span class="tag done">已完成</span><span class="tag milestone">M76</span></div>
+          <ul class="ms-list">
+            <li><b>第 34 块 admin-data</b>：28 时代地方管理制度与名字风味，方国林立→分封诸侯（大小诸侯、五等爵）→郡县制→郡国并行→州县制→封王藩国→道州县制→行省制度→省府县制→省市县制；逐代写明层级、最高一级、基层单位、长官称谓、治所与地名取义，制度年代硬边界不混写。</li>
+            <li><b>与 389 城结合</b>：39 座历史名城（镐京、长安、洛邑、建康、临安、大都、平江、番禺、刺桐等）有逐年精确的「道／路／省 · 府／州／郡 · 县」隶属风味，其余 350 城回退为「制度通名＋当时称谓」，绝不臆造上级专名；地点详情卡新增「地方建制」「属县」，把 <code>county-data</code> 的古县名一并列入，389 城皆有落脚。</li>
+            <li><b>白描与校验</b>：新增 35 条地方制度白描，由 <code>planAdminEvent</code> 一年至多一条、独立 <code>adminRandom</code> 派生，无选项无好感无数值加成、不改历史轨、不耗主随机流；<code>{admin}</code> 可点开「地方建制」详情卡对照时代制度、此刻此地与属县；<code>validateAdmin</code> 焊死 28 时代、制度年代窗口、39 城隶属区间无缝、事件池跨制度隔离与声明必消费，<code>admin</code> 不进 <code>lifeCheckpoint</code>。</li>
+          </ul>
+        </div>
       </div>
 
     </div>
@@ -1037,6 +1046,7 @@
       <div class="phase-label p1"><div class="big">P1</div><div class="t">体验深化</div></div>
       <div class="plan-list">
         <div class="plan"><h4>当代地域标签 <span class="pill">地理</span></h4><p>把地理判定延伸到改革开放后的当代：按省份触发深圳特区、浦东开发、乡镇企业、国企改制、打工潮等地域标签，让「近处更细」延续到当下。</p></div>
+        <div class="plan"><h4>地理沿革 · 地方管理制度与名字风味 <span class="pill">已完成（M76）</span></h4><p>第 34 块 <code>admin-data</code>：28 时代十类地方制度（方国、分封诸侯、郡县、郡国并行、封王、州县、道州县、行省、省府县、省市县）与地名取义，39 座历史名城逐年精确隶属，389 城皆有「地方建制」与「属县」可查；35 条白描由独立 <code>adminRandom</code> 派生，纯风味不改四维、不耗主随机流、不改历史轨。</p></div>
         <div class="plan"><h4>补全小政权与割据年代 <span class="pill">地理</span></h4><p>十六国、十国、辽金西夏等继续细分；把「无政权覆盖区」的回退也做成有内容的边缘叙事，而不是空档。</p></div>
         <div class="plan"><h4>名言贯穿全流程 <span class="pill">文案</span></h4><p>随机古人名言目前只在首页。延伸到「开始投胎」的瞬间与揭晓页收尾，用一句古人感悟给每段人生开场合上。</p></div>
       </div>
@@ -1379,7 +1389,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.75 · 开发路线图更新于 2026-12-25</div>
+  <div style="margin-top:6px">当前版本 v1.76 · 开发路线图更新于 2026-12-25</div>
 </footer>
 
 </body>
