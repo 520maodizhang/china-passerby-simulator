@@ -216,8 +216,8 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.73</b></span>
-      <span class="chip">更新于 <b>2026-12-23</b></span>
+      <span class="chip">当前版本 <b>v1.74</b></span>
+      <span class="chip">更新于 <b>2026-12-25</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
     </div>
@@ -235,7 +235,7 @@
       <span>点选直达 · 全书六个板块</span>
     </div>
     <div class="toc-grid">
-      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M73 全部里程碑，按时间正序</span></span></a>
+      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M74 全部里程碑，按时间正序</span></span></a>
       <a class="toc-item" href="#todo"><span class="toc-no">02</span><span><span class="toc-t">未来开发计划</span><span class="toc-d">P0 核心缺口 / P1 体验深化 / P2 系统完善 / P3 下一阶段主线 / 纲 因果串联随行</span></span></a>
       <a class="toc-item" href="#trait-mech"><span class="toc-no">03</span><span><span class="toc-t">初始词条 · 现在怎么跑的</span><span class="toc-d">从抽取、词条池到展示的完整链路</span></span></a>
       <a class="toc-item" href="#identity-research"><span class="toc-no">04</span><span><span class="toc-t">中国人身份谱系 · 考据</span><span class="toc-d">四民、门阀、良贱、户籍与参考文献</span></span></a>
@@ -265,6 +265,7 @@
       <a href="#m71">M71 兵役与军功</a>
       <a href="#m72">M72 三块账本挂进状态词条实效</a>
       <a href="#m73">M73 医疫与求医</a>
+      <a href="#m74">M74 求学阶梯 · 选官三千年</a>
     </div>
   </nav>
 
@@ -281,7 +282,7 @@
     <div class="sec-head">
       <span class="no">01 / DONE</span>
       <h2>已经做完的事</h2>
-      <span class="desc">七十三个里程碑 M1—M73，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族账本；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63—M66 为 P3 家族账本、排行因果、双生／计划生育政策锚点与双生夭折归「你」，M67 为生计与赋役家计账本，M68 把家计因果接进死亡风险权重，M69 落地律法与刑责礼法账本，M70 把礼法资格接进死亡检定，M71 落地兵役与军功，M72 把家计／律法／兵役三块账本挂进「纲」的状态词条实效，M73 落地医疫与求医</span>
+      <span class="desc">七十四个里程碑 M1—M74，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族账本；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63—M66 为 P3 家族账本、排行因果、双生／计划生育政策锚点与双生夭折归「你」，M67 为生计与赋役家计账本，M68 把家计因果接进死亡风险权重，M69 落地律法与刑责礼法账本，M70 把礼法资格接进死亡检定，M71 落地兵役与军功，M72 把家计／律法／兵役三块账本挂进「纲」的状态词条实效，M73 落地医疫与求医，M74 落地求学阶梯与二十六中选官制度</span>
     </div>
 
     <div class="timeline">
@@ -975,6 +976,14 @@
             <li><b>白描与详情卡</b>：新增 20 条医疫求医白描，<code>planHealthEvent</code> 一年至多一条、独立 <code>healthRandom</code> 派生，无选项无好感无数值加成，不渲染血腥；<code>{health}</code> 可点开「医疫」详情卡；<code>validateHealth</code> 焊死医术随代进步、派生确定性与风险截断；v1.73 专项 5 项与 v1.21—v1.72 全量 51 个脚本零失败、无 pageerror，<code>health</code> 不进 <code>lifeCheckpoint</code>。</li>
           </ul>
         </div>
+        <div class="card" id="m74">
+          <div class="ms-top"><h3>求学阶梯 · 选官三千年</h3><span class="tag done">已完成</span><span class="tag milestone">M74</span></div>
+          <ul class="ms-list">
+            <li><b>第 32 块 school-data</b>：28 时代求学阶梯（火塘口传→庠序私学→太学国子监→书院社学→新式学堂→义务教育与新高考）与 26 种选官制度及方式：世卿世禄、乡举里选、养士客卿、军功爵、辟署、察举、征辟、任子、九品中正、科举、制举、门荫恩荫、荐举保荐、流外入流、捐纳例监、学堂奖励出身、留学、文官考试、保举、工农兵推荐、统包统分、高考统招、考公考编、自考成考、强基综评、选调生。</li>
+            <li><b>制度严格分年代、不混写</b>：察举限两汉（先荐举后策问，非自由投考）、九品中正限 220—589（中正评品、家世为重）、科举限 605—1905（自由投考、中第即得功名并可径授官）、推荐制限 1966—1976（无统一高考）、高考 1977 起只定升学不授官，入公职另走 1993 年起的考公考编；详情卡逐条写明「凭什么选」「制度分界」，并单列科举与高考之别。</li>
+            <li><b>门路派生与串联</b>：<code>schoolOf</code> 出生一次依时代 × 家资 × 性别 × 独立哈希派生，不改四维、不耗主随机流；<code>schoolStatus</code> 按年龄与状态词条实时求值，<code>TAG_LEDGER</code> 扩出求学触手（家资／贱籍／功名／神童真实改变入学门路）；新增 64 条求学白描，由 <code>planSchoolEvent</code> 一年至多一条、独立 <code>schoolRandom</code> 派生，<code>{school}</code> 可点开「求学」详情卡并列出师承交集；<code>validateSchool</code> 焊死制度年代硬边界与事件池跨制度隔离；v1.74 专项 5 项与 v1.21—v1.73 全量 52 个脚本零失败、无 pageerror，<code>school</code> 不进 <code>lifeCheckpoint</code>。</li>
+          </ul>
+        </div>
       </div>
 
     </div>
@@ -1040,7 +1049,7 @@
         <div class="plan"><h4>律法与刑责 · 礼法账本 <span class="pill">已完成（M69）</span></h4><p>第 29 块 <code>law-data</code> 已落地：28 时代律例与身份法口径，八议、官当、赎刑、良贱不同罚、族规与国法、流放充军、连坐按既有身份池静态判资格，民国以后归法律平等；制度性不平等只改资格与措辞，不碰四维天赋、不作族群优劣，20 条礼法白描事件与「律法」详情卡联动。详见 M69。</p></div>
         <div class="plan"><h4>兵役与军功 <span class="pill">已完成（M71）</span></h4><p>第 30 块 <code>military-data</code> 已落地：28 时代役制分期、役期、上阵资格与军功口径，静态判资格不改四维，军功按史实改身份与功名措辞，战乱年被征上阵逐级抬升死亡风险，21 条白描与「兵役」详情卡联动。详见 M71。</p></div>
         <div class="plan"><h4>医疫与求医 <span class="pill">已完成（M73）</span></h4><p>第 31 块 <code>health-data</code> 已落地：28 时代医术、隔离与接种考据，按家资与时代派生就医条件，病死接上求医／用药／隔离／接种／巫医，痊愈率与染病率随就医与防疫加减，20 条白描与「医疫」详情卡联动。详见 M73。</p></div>
-        <div class="plan"><h4>求学阶梯 <span class="pill">新增体系</span></h4><p>家学渊源、神童、学识刻度与科举已落地，但「从蒙学到出口」缺一条阶梯。拟补蒙学→私塾／社学→书院→官学／国学→女学／新式学堂／留学的分叉，复用 <code>female_gate</code> 与 <code>learningCapForAge</code>，接科举、荫补与职业出口，礼教规范与下层生计照旧分开；「与历史人物的浅互动」里从孔子、朱熹、王阳明及各大书院求学的白描事件挂在同一条求学链路上，只记交集不另开数值。</p></div>
+        <div class="plan"><h4>求学阶梯 <span class="pill">已完成（M74）</span></h4><p>第 32 块 <code>school-data</code> 已落地：28 时代求学阶梯 × 26 种选官制度与方式，严格按年代分界（察举／九品中正／科举／推荐制／高考／考公互不混写），<code>schoolOf</code> 独立派生门路、<code>schoolStatus</code> 接状态词条，64 条白描与「求学」详情卡、师承交集联动。详见 M74。</p></div>
       </div>
     </div>
 
@@ -1048,14 +1057,14 @@
       <div class="phase-label p4"><div class="big">纲</div><div class="t">因果串联 · 随 P3 生长，不单独抢跑</div></div>
       <div class="plan-list">
         <div class="plan"><h4>道 · 因果为骨，不掷无因之骰 <span class="pill">总纲</span></h4><p>「历史是骨骼，不是骰子」落到统一因果语法：<b>条件 → 状态 → 后果</b>。一切事件继续走 <code>conditionsMet</code> 分层、<code>weightedPick</code> 加权与独立哈希派生，历史轨零骰子、确定性逐条播报；本模块不新增独立随机源，只把现有点状事件组织成可回溯的因果网，杜绝「只按年份窗口掷骰子」。</p></div>
-        <div class="plan"><h4>一生二 · 状态词条的真实作用 <span class="pill">机制</span></h4><p><code>TAG_EFFECTS</code> 总表已让 44 种状态词条真实修饰死亡／染病／痊愈／心志／学识／家资／迁移／评分，<code>validateTagEffects</code> 焊死「无死标签」铁律；M72 进一步立 <code>TAG_LEDGER</code> 把家计／律法／兵役三块账本挂进状态词条实效，9 条词条同时牵动多线后果、探针实测「声明必消费」，详情卡可查「牵动的账本」与「状态牵动」。</p></div>
+        <div class="plan"><h4>一生二 · 状态词条的真实作用 <span class="pill">机制</span></h4><p><code>TAG_EFFECTS</code> 总表已让 44 种状态词条真实修饰死亡／染病／痊愈／心志／学识／家资／迁移／评分，<code>validateTagEffects</code> 焊死「无死标签」铁律；M72 进一步立 <code>TAG_LEDGER</code> 把家计／律法／兵役三块账本挂进状态词条实效，M74 扩入求学门路，13 条词条同时牵动多线后果、探针实测「声明必消费」，详情卡可查「牵动的账本」与「状态牵动」。</p></div>
         <div class="plan"><h4>二生三 · 回响：一次选择，多年后兑现 <span class="pill">延迟后果</span></h4><p>当前选择当场结算 <code>stat_mod</code>／<code>add_tags</code>，「回响」再把后果沿时间铺开：新增 <code>echo-data</code> 与延迟兑现队列，由独立哈希派生触发年份，让「幼时读过书」在多年后回响为「应科举／做先生」，「父丧」回响为「丁忧去任→家计承压」，「随父宦游」回响为「荫补起复」。与现有 <code>historyEcho</code>（近 2 年历史事件渗进日常副文本的文本余波）严格区分：那是文本层短回响，这是机制层多年回响，不耗主随机流、不改历史轨。</p></div>
         <div class="plan"><h4>三生万物 · 事件联系网与 P3 诸账本 <span class="pill">串联</span></h4><p>在事件间声明「前提／解锁／互斥／加权／串联」五类关系，把孤立抽签连成因果链，复用 <code>yearQueue</code> 一年多播与既有优先级链，不打乱主随机流顺序。家族、生计、律法、兵役、医疫、求学六块（见上 P3）将随本纲逐步<b>相互作用、相互串联</b>：亲属存亡决定继承与连坐，家计营生决定求医与逃荒，师承学籍决定科举与历史人物浅互动，礼法身份决定赋役与刑责——同一个状态牵动多条线，多条线汇成一个人一生。全链独立哈希派生、主随机流零消耗，固定种子与存档回放逐字节一致。</p></div>
       </div>
     </div>
 
     <div class="note">
-      说明：以上为规划方向，非排期承诺；已完成条目标出对应里程碑，可到上方「已经做完的事」查看细节。优先级随实际开发节奏调整，P0 剩余的民族制度 DLC 与时代 × 出身风味事件矩阵彼此耦合，将分开单独推进。优先级已调整：<b>P3 诸账本提为下一阶段主线</b>，其中「家族与代际」已于 M63 落地（生计赋役、律法刑责等块将建于其上）；「纲 · 因果串联」暂不单独抢跑框架，随 P3 内容推进逐步长出状态词条实效、回响与事件联系网——道生一，一生二，二生三，三生万物；「与历史人物的浅互动」已于 M62 落地，P3 其余条目（生计赋役、律法刑责、兵役军功、医疫求医、求学阶梯）尚未立项，本轮只登记方向、不改引擎。
+      说明：以上为规划方向，非排期承诺；已完成条目标出对应里程碑，可到上方「已经做完的事」查看细节。优先级随实际开发节奏调整，P0 剩余的民族制度 DLC 与时代 × 出身风味事件矩阵彼此耦合，将分开单独推进。优先级已调整：<b>P3 诸账本提为下一阶段主线</b>，其中「家族与代际」已于 M63 落地（生计赋役、律法刑责等块将建于其上）；「纲 · 因果串联」暂不单独抢跑框架，随 P3 内容推进逐步长出状态词条实效、回响与事件联系网——道生一，一生二，二生三，三生万物；「与历史人物的浅互动」已于 M62 落地，P3 六块（家族与代际、生计赋役、律法刑责、兵役军功、医疫求医、求学阶梯）已全部落地；「纲」的下一阶段是让六块账本在多年尺度上相互兑现与串联。
     </div>
   </section>
 
@@ -1361,7 +1370,7 @@
 <footer>
   <div class="line"></div>
   <div>中国路人模拟器 · <b>官方人生模拟 · 制作者 · Flashover</b></div>
-  <div style="margin-top:6px">当前版本 v1.73 · 开发路线图更新于 2026-12-24</div>
+  <div style="margin-top:6px">当前版本 v1.74 · 开发路线图更新于 2026-12-25</div>
 </footer>
 
 </body>
