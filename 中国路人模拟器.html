@@ -767,6 +767,8 @@
     <script type="application/json" id="hukou-data">{"version":1,"note":"户籍与人身控制：28 时代在籍／脱籍／寄籍／客籍／冒籍、户等、籍贯与现居分离及迁徙合法性，独立 hukouRandom 派生，纯资格与措辞分叉、不改四维、不耗主随机流、不改历史轨","flags":["hk_registered","hk_unregistered","hk_absent","hk_guest","hk_false","hk_pass","hk_illegal_move","hk_baojia","hk_upper","hk_lower","hk_shield","hk_fragile","hk_stable"],"eraRules":{"paleo":{"system":"血缘部落·无籍","register":"部落成员","pass":null,"baojia":false,"source":"旧石器聚落考古","note":"随群而居，无国家户籍编审"},"neolithic":{"system":"氏族聚落·无籍","register":"氏族成员","pass":null,"baojia":false,"source":"仰韶半坡聚落考古","note":"聚落按氏族归属，尚无版籍"},"xia":{"system":"贡赋之民·初编","register":"部落贡籍","pass":"邑符","baojia":false,"source":"《尚书·禹贡》","note":"按部落与田赋征贡，版籍初萌"},"shang":{"system":"甲骨登民·邑籍","register":"邑人","pass":"传","baojia":false,"source":"甲骨文与《尚书·酒诰》","note":"王畿与方国各辖其民，出行有传"},"xizhou":{"system":"编户版籍·国人野人","register":"版籍","pass":"传符","baojia":false,"source":"《周礼·秋官》·《国语》","note":"国人野人分治，户籍与井田、兵役相配"},"chunqiu":{"system":"户籍渐立·按邑征","register":"邑籍","pass":"传符","baojia":false,"source":"《左传》·《管子》","note":"各国编户以征兵赋，人口流动渐频"},"zhanguo":{"system":"编户齐民·什伍连坐","register":"户籍","pass":"传","baojia":true,"source":"商鞅变法·睡虎地秦简","note":"什伍编组，告奸连坐，户籍与授田军功绑定"},"qin":{"system":"编户齐民·连坐","register":"秦户籍","pass":"传","baojia":true,"source":"里耶秦简·睡虎地秦简","note":"户籍登年龄田宅，无传不得远行，什伍连坐"},"xihan":{"system":"编户齐民·案户比民","register":"汉户籍","pass":"传","baojia":true,"source":"《汉书·食货志》·居延汉简","note":"每年案户比民，户籍定赋役，流民称亡命"},"xin":{"system":"王田编户","register":"新户籍","pass":"传","baojia":true,"source":"《汉书·王莽传》","note":"户籍与王田相配，禁买卖流徙"},"donghan":{"system":"编户·豪强荫户","register":"汉户籍","pass":"传","baojia":true,"source":"《后汉书》","note":"国家编户与豪强荫户并行，户口隐漏渐多"},"sanguo":{"system":"屯田户·军户民户","register":"屯籍","pass":"传符","baojia":true,"source":"《三国志》","note":"军户、民户、屯户分籍，兵民分离"},"xijin":{"system":"黄籍白籍·土断","register":"黄籍／白籍","pass":"传符","baojia":true,"source":"《晋书·食货志》·土断","note":"永嘉南渡后侨户持白籍，土断渐并入黄籍"},"dongjin":{"system":"黄白籍·土断","register":"黄籍／白籍","pass":"传符","baojia":true,"source":"《晋书·桓温传》","note":"侨置郡县与土断并行，户籍不清"},"nanbeichao":{"system":"编户·荫户","register":"户籍","pass":"传符","baojia":true,"source":"《魏书·食货志》","note":"均田与三长制重整户籍，世家荫户仍盛"},"sui":{"system":"籍帐·大索貌阅","register":"籍帐","pass":"过所","baojia":true,"source":"《隋书·食货志》","note":"大索貌阅、输籍定样，严查隐户，行过所"},"tang":{"system":"户籍·团貌过所","register":"唐户籍","pass":"过所","baojia":true,"source":"《唐六典》·《唐律疏议》","note":"三年一造户籍，出行须过所，保伍相保"},"wudai":{"system":"户籍散佚·版籍不实","register":"户籍","pass":"过所","baojia":true,"source":"《旧五代史》","note":"战乱版籍散佚，户口隐漏"},"beisong":{"system":"主户客户·保甲","register":"主户／客户","pass":"公据","baojia":true,"source":"《宋史·食货志》·保甲法","note":"有产为主户、无产为客户，保甲编联，迁徙给公据"},"nansong":{"system":"主户客户·保甲","register":"主户／客户","pass":"公据","baojia":true,"source":"《宋史·兵志》","note":"主客户之别与保甲相沿，侨居者称寄居"},"yuan":{"system":"诸色户计·籍贯分等","register":"军户匠户灶户等","pass":"引","baojia":true,"source":"《元史·食货志》","note":"户籍按职业与民族分诸色户计，世代相承"},"ming":{"system":"黄册里甲·路引","register":"黄册","pass":"路引","baojia":true,"source":"《明史·食货志》·《大明律》","note":"十年一造黄册，里甲互保，出行须路引，无引按逃民论"},"qing":{"system":"保甲册·旗民分籍","register":"保甲册／旗籍","pass":"路引","baojia":true,"source":"《清史稿·食货志》·保甲法","note":"旗民分籍，保甲连坐，摊丁入亩后户口松绑"},"republic":{"system":"保甲户籍·身份证","register":"保甲册","pass":"通行证","baojia":true,"source":"1931《户籍法》·民国保甲","note":"保甲与户籍法并行，战乱迁徙给通行证"},"voucher":{"system":"城乡户籍·单位人","register":"城市／农村户口","pass":"介绍信","baojia":true,"source":"1958《户口登记条例》","note":"城乡二元户籍确立，迁徙须单位介绍信与户口迁移证"},"reform":{"system":"户籍松动·暂住证","register":"城市／农村户口","pass":"暂住证","baojia":true,"source":"1984 允许农民进城落户·暂住证","note":"自理口粮户口与暂住证，打工潮起而户籍仍分城乡"},"rush":{"system":"户口迁移·居住证","register":"户口簿","pass":"居住证","baojia":false,"source":"2014 户籍制度改革·居住证","note":"取消暂住证改居住证，农业与非农户口统一登记"},"now":{"system":"城乡统一户籍·居住证","register":"居民户口簿","pass":"居住证","baojia":false,"source":"2014《关于进一步推进户籍制度改革的意见》","note":"统一登记为居民户口，随迁落户与居住证并行"}},"events":[{"id":"hk_birth_register","title":"落籍报户","hukou_var":"birth","main":"添了丁口，家里托人去里正处报上，{hukou}从此登进了册子，往后赋役、入学都从这一页起算。","sub":"册页上一行小字，把一个人和一座城拴在了一起。","age_range":[0,4],"era_ids":["zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":64,"require_hukou":["hk_registered"]},{"id":"hk_absent_register","title":"寄籍他乡","hukou_var":"absent","main":"人已在外乡落脚，{hukou}却还挂在原籍，每逢编审都得托人来回跑一趟。","sub":"出门报备写的是寄居，口音却一年比一年像本地人。","age_range":[16,70],"era_ids":["qin","xihan","donghan","tang","beisong","nansong","ming","qing","republic","voucher","reform"],"weight":48,"require_hukou":["hk_absent"]},{"id":"hk_guest_status","title":"客籍落脚","hukou_var":"guest","main":"隔着州府换了地界，{hukou}按客籍另册登记，本地的田赋与差徭另有一套算法。","sub":"集市上听得出你是外来的，办事时也要多问一句保人。","age_range":[16,70],"era_ids":["xijin","dongjin","beisong","nansong","yuan","ming","qing","republic","reform","rush","now"],"weight":46,"require_hukou":["hk_guest"]},{"id":"hk_road_pass","title":"请给路引","hukou_var":"pass","main":"要出远门，先去衙门请了{hukou}，路上过关验过才准通行，少一页文书便寸步难行。","sub":"关津的吏员把文书翻来覆去看了两遍，才抬手放行。","age_range":[16,65],"era_ids":["shang","xizhou","chunqiu","zhanguo","qin","xihan","sanguo","xijin","dongjin","sui","tang","beisong","yuan","ming","qing","republic"],"weight":46,"require_hukou":["hk_pass"]},{"id":"hk_no_pass","title":"无引被查","hukou_var":"nopass","main":"走得急没办下{hukou}，半道被巡卒拦住，按无籍流民盘问了好一阵才放行。","sub":"那一夜在驿亭外蹲到天亮，才明白一纸文书比盘缠更要紧。","age_range":[16,65],"era_ids":["zhanguo","qin","xihan","donghan","sui","tang","ming","qing","republic","voucher"],"weight":36,"require_hukou":["hk_illegal_move"]},{"id":"hk_false_exam","title":"冒籍应举","hukou_var":"false","main":"籍贯填的是别处，{hukou}经不起逐项核对，考场外有人认出了乡音，一场风波差点连累保人。","sub":"考棚的门没进成，倒先领教了籍册的厉害。","age_range":[16,40],"era_ids":["beisong","nansong","ming","qing"],"weight":28,"require_hukou":["hk_false"],"min_year":605,"max_year":1905},{"id":"hk_unregistered","title":"脱籍流民","hukou_var":"unregistered","main":"年景坏，一家子离了原籍，{hukou}就此脱了册，成了官府册页上找不见的人。","sub":"不纳赋也不受赈，落脚全凭哪家肯收留，夜里睡得轻。","age_range":[16,70],"era_ids":["xihan","donghan","sanguo","dongjin","wudai","beisong","nansong","yuan","ming","qing","republic"],"weight":42,"require_hukou":["hk_unregistered"]},{"id":"hk_baojia_joined","title":"编入保甲","hukou_var":"baojia","main":"十户编作一甲，{hukou}挂上了保甲册，谁家添丁谁家走人，邻里都比自家人先知道。","sub":"甲首挨户点卯时，邻里之间那点隐私也就没剩多少了。","age_range":[16,70],"era_ids":["zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic"],"weight":44,"require_hukou":["hk_baojia"]},{"id":"hk_baojia_implicate","title":"保甲连坐","hukou_var":"implicate","main":"邻舍出了事，{hukou}连在一处，保甲册上相邻几户一并被传到案前问话。","sub":"明明没做过什么，却替别人担了一回惊吓，回家话也少了。","age_range":[18,70],"era_ids":["zhanguo","qin","xihan","sui","tang","beisong","ming","qing","republic"],"weight":36,"require_hukou":["hk_baojia"],"require_law":["law_implicated"]},{"id":"hk_household_upper","title":"上户当差","hukou_var":"upper","main":"田产列的靠前，{hukou}定在上等，催征与差徭先落到你家门上，体面与负担是一体的。","sub":"里正进门时客套三分，纸上的数目却一分不让。","age_range":[18,70],"era_ids":["xihan","donghan","beisong","nansong","yuan","ming","qing","republic"],"weight":42,"require_hukou":["hk_upper"]},{"id":"hk_household_lower","title":"下户输赋","hukou_var":"lower","main":"{hukou}排在下等，赋额虽轻，遇上加派却最先撑不住，年年都在温饱线上掂量。","sub":"免了些差事，也少了些说话的分量，逢事只随大流点头。","age_range":[18,70],"era_ids":["xihan","donghan","beisong","nansong","yuan","ming","qing","republic"],"weight":44,"require_hukou":["hk_lower"]},{"id":"hk_tuandan","title":"土断入籍","hukou_var":"tuandan","main":"朝廷行土断，侨置的户口一并查实，{hukou}按现在住的地方重新编定，白籍改归黄籍。","sub":"旧籍作废，从此算作此地编户，赋役也照本地来。","age_range":[16,70],"era_ids":["xijin","dongjin"],"weight":62,"min_year":330,"max_year":420},{"id":"hk_maoyue","title":"大索貌阅","hukou_var":"maoyue","main":"官府挨户核年纪、验面貌，{hukou}里隐漏的丁口被一一清出，籍帐重造过一遍。","sub":"灶膛边翻出多少年前的旧册，和眼前这张对不上号了。","age_range":[16,70],"era_ids":["sui"],"weight":66},{"id":"hk_three_years","title":"三年一造籍","hukou_var":"zaoji","main":"三年一造户籍，{hukou}随丁口增减重写，里正挨家收验，新生与亡故都落进册里。","sub":"纸墨味飘过半条巷子，谁家添了丁、谁家走了人，都记在这一页。","age_range":[16,70],"era_ids":["tang"],"weight":46},{"id":"hk_huangce","title":"黄册造报","hukou_var":"huangce","main":"十年一大造黄册，{hukou}连着田宅一并报上去，里甲层层画押，册子送进库里存着。","sub":"黄纸糊的封皮厚厚一摞，压在里正案头，谁也不敢填错一笔。","age_range":[16,70],"era_ids":["ming"],"weight":52},{"id":"hk_luyin","title":"路引在身","hukou_var":"luyin","main":"出门前把{hukou}请了下来，写明去处与归期，过关投宿都得亮给值守的人看。","sub":"路引折成小卷塞在贴身衣袋里，比银子还不敢弄丢。","age_range":[16,65],"era_ids":["ming","qing"],"weight":44,"require_hukou":["hk_pass"]},{"id":"hk_qimin","title":"旗民分籍","hukou_var":"qimin","main":"{hukou}分着旗籍与民籍，办的事、走的衙门、领的口粮都不在一处，隔一条街却是两套册子。","sub":"同为城里人，逢红白事请不请得动彼此，也要先看这一页籍。","age_range":[16,70],"era_ids":["qing"],"weight":46},{"id":"hk_intro_letter","title":"介绍信与迁移证","hukou_var":"intro","main":"迁徙要凭单位开出的{hukou}，一张纸定下能否落户口、能否分到粮与住处。","sub":"公章盖得端端正正，揣在兜里走的却是往后几十年的路。","age_range":[16,70],"era_ids":["voucher","reform"],"weight":56,"require_hukou":["hk_absent"],"min_year":1958,"max_year":1995},{"id":"hk_temp_residence","title":"暂住与居住证","hukou_var":"temp","main":"人在城里住下，{hukou}还落在乡下，先办暂住、后换居住证，孩子入学与看病都跟着这一张纸走。","sub":"城里的楼越盖越高，纸上的地址却总写着另一个村名。","age_range":[18,70],"era_ids":["reform","rush","now"],"weight":54,"require_hukou":["hk_guest"],"min_year":1984},{"id":"hk_hukou_stable","title":"户籍如常","hukou_var":"stable","main":"{hukou}这些年没挪过，编审时照旧画押，籍贯与落脚本是同一处，日子也就少了许多周折。","sub":"册页上那几行字常年不改，反倒成了最不起眼的一桩安稳。","age_range":[16,70],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":46,"require_hukou":["hk_stable"]}]}</script>
     <script type="application/json" id="tax-data">{"version":1,"note":"赋役与财政传导：28 时代正额／加耗／杂派／力役／折色，与货币银价、土地、户籍、家计、律法联动；独立 taxRandom 派生，纯资格与措辞分叉、不改四维、不耗主随机流、不改历史轨","flags":["tax_due","tax_levy","tax_surcharge","tax_silver_burden","tax_exempt","tax_arrears","tax_sell_land","tax_flee","tax_resist","tax_penalty","tax_stable","tax_shield","tax_fragile"],"eraRules":{"paleo":{"system":"无赋·随群共食","base":0,"surcharge":0,"levy":0,"inKind":"无","silver":false,"source":"旧石器聚落考古","note":"狩猎采集，随群迁徙，无赋无役"},"neolithic":{"system":"贡赋初萌·聚落共纳","base":1,"surcharge":0,"levy":1,"inKind":"实物","silver":false,"source":"仰韶半坡聚落考古","note":"聚落向首领贡纳少量粮猎，力役共担"},"xia":{"system":"贡赋什一·井田雏形","base":2,"surcharge":1,"levy":2,"inKind":"实物","silver":false,"source":"《孟子·滕文公上》","note":"什一之贡，田赋与力役相配"},"shang":{"system":"助法籍田·贡助并行","base":2,"surcharge":1,"levy":3,"inKind":"力役","silver":false,"source":"《孟子·滕文公上》·甲骨田猎","note":"助耕公田以代赋，王事征发另计"},"xizhou":{"system":"井田彻法·什一而赋","base":3,"surcharge":1,"levy":3,"inKind":"实物","silver":false,"source":"《周礼·地官》·《孟子》","note":"彻法什一，国人服兵役力役，野人助耕公田"},"chunqiu":{"system":"初税亩·按亩征赋","base":4,"surcharge":2,"levy":4,"inKind":"实物","silver":false,"source":"《春秋》鲁宣公十五年","note":"私田合法后按亩征税，征伐频仍力役渐重"},"zhanguo":{"system":"授田征赋·尽地力","base":5,"surcharge":3,"levy":5,"inKind":"实物","silver":false,"source":"《商君书·垦令》·《汉书·食货志》","note":"按户授田相应纳粟服役，军功爵可抵徭役"},"qin":{"system":"田租口赋·更卒徭役","base":6,"surcharge":4,"levy":7,"inKind":"实物","silver":false,"source":"睡虎地秦简·里耶秦简","note":"田租口赋并重，更卒、正卒、戍卒力役极重"},"xihan":{"system":"三十税一·算赋口赋","base":4,"surcharge":2,"levy":5,"inKind":"实物","silver":false,"source":"《汉书·食货志》","note":"田租轻而人头税重，力役岁有定日"},"xin":{"system":"王田贡赋·禁买卖","base":4,"surcharge":2,"levy":5,"inKind":"实物","silver":false,"source":"《汉书·王莽传》","note":"王田之下赋役依新制，旋即纷乱"},"donghan":{"system":"三十税一·更赋代役","base":4,"surcharge":3,"levy":5,"inKind":"实物","silver":false,"source":"《后汉书·食货志》","note":"田租仍轻，豪强隐户使编户实负偏重"},"sanguo":{"system":"屯田输租·军役并重","base":5,"surcharge":4,"levy":8,"inKind":"实物","silver":false,"source":"《三国志·魏书·任峻传》","note":"民屯输租与军屯并立，战乱力役最繁"},"xijin":{"system":"占田课田·户调绢布","base":5,"surcharge":4,"levy":6,"inKind":"实物","silver":false,"source":"《晋书·食货志》","note":"课田定租、户调征绢，世家荫户转嫁赋役"},"dongjin":{"system":"度田税米·侨置优复","base":5,"surcharge":4,"levy":6,"inKind":"实物","silver":false,"source":"《晋书·食货志》·《宋书》","note":"度田收租，侨户暂得优复，土断后一并征派"},"nanbeichao":{"system":"均田租调·三长催征","base":5,"surcharge":4,"levy":6,"inKind":"实物","silver":false,"source":"《魏书·食货志》","note":"均田配租调，三长制严核隐户，绢布与粟并输"},"sui":{"system":"均田租庸调·义仓","base":5,"surcharge":3,"levy":6,"inKind":"实物","silver":false,"source":"《隋书·食货志》","note":"租粟调绢、服役义仓，大索貌阅以实赋源"},"tang":{"system":"租庸调→两税·折钱","base":6,"surcharge":4,"levy":5,"inKind":"实物／钱","silver":false,"source":"《旧唐书·食货志》·两税法","note":"建中两税唯以资产为宗，钱重物轻之弊渐起"},"wudai":{"system":"两税重敛·藩镇截留","base":7,"surcharge":6,"levy":7,"inKind":"实物／钱","silver":false,"source":"《旧五代史·食货志》","note":"藩镇自征赋税，正额之外加耗频仍"},"beisong":{"system":"两税·青苗·经总制钱","base":7,"surcharge":7,"levy":5,"inKind":"钱／钞","silver":false,"source":"《宋史·食货志》","note":"两税之外青苗、役钱、经总制钱层出，折钱折钞"},"nansong":{"system":"经总制钱·和籴和买","base":8,"surcharge":8,"levy":6,"inKind":"钱／钞","silver":false,"source":"《宋史·食货志》·《梦粱录》","note":"南渡后杂派最繁，和籴和买扰民，折会子输纳"},"yuan":{"system":"科差·包银·钞法","base":7,"surcharge":7,"levy":7,"inKind":"钞／实物","silver":false,"source":"《元史·食货志》","note":"科差包银与丝料并存，中统钞、至元钞屡变"},"ming":{"system":"一条鞭法·折银征解","base":7,"surcharge":6,"levy":5,"inKind":"银","silver":true,"source":"《明史·食货志》·一条鞭","note":"赋役合并折银，官收官解，辽饷剿饷练饷随后加派"},"qing":{"system":"摊丁入亩·火耗养廉","base":7,"surcharge":6,"levy":4,"inKind":"银","silver":true,"source":"《清史稿·食货志》","note":"丁银并入田赋，耗羡归公养廉，银贵钱贱抬升实负"},"republic":{"system":"田赋预征·苛捐杂税","base":8,"surcharge":9,"levy":6,"inKind":"银元／法币","silver":false,"source":"民国《财政年鉴》·田赋预征","note":"田赋数年预征，厘金杂捐林立，币制屡改"},"voucher":{"system":"公粮统购·农业税","base":6,"surcharge":3,"levy":6,"inKind":"实物","silver":false,"source":"1950《农业税条例》·统购统销","note":"交纳公粮、统购余粮，工农产品剪刀差支撑积累"},"reform":{"system":"提留统筹→减免农业税","base":4,"surcharge":2,"levy":3,"inKind":"实物／货币","silver":false,"source":"1983 家庭联产承包·2006 免农业税","note":"村提留乡统筹渐重，2006 年起废止农业税"},"rush":{"system":"免农业税·种粮补贴","base":1,"surcharge":0,"levy":1,"inKind":"货币","silver":false,"source":"2006 全国免征农业税·惠农补贴","note":"田赋归零，反有补贴，农户负担大减"},"now":{"system":"农业税取消·税负转居","base":1,"surcharge":0,"levy":0,"inKind":"货币","silver":false,"source":"现行税制·个人所得税与流转税","note":"无田赋，居家者以收入与消费纳税，赋役与田脱钩"}},"events":[{"id":"tx_shiyi","title":"什一而赋","tax_var":"shiyi","main":"{tax}按什一收，丰年多缴些，歉年也照田亩核算，里正拿着木尺一笔笔量过去。","sub":"缴完粮站在仓门口，筐底总算还剩下一层，够撑到下一季。","age_range":[18,70],"era_ids":["xia","shang","xizhou"],"weight":86,"require_tax":["tax_due"]},{"id":"tx_chumu","title":"初税亩","tax_var":"chumu","main":"按亩起征之后，{tax}再不问公田私田，私田头一回也被登进征册。","sub":"从前只替公田出力，如今自家开出的荒地也要按丘算赋了。","age_range":[18,70],"era_ids":["chunqiu"],"weight":96},{"id":"tx_gengzu","title":"更卒与口赋","tax_var":"gengzu","main":"{tax}里最重的不是田租，是按丁口算的钱与一年一度的更卒，轮到谁谁就得打包上路。","sub":"临走前把锄头靠在门后，不知道回来时田埂还是不是原来的样子。","age_range":[18,55],"era_ids":["qin","xihan","xin","donghan"],"weight":92,"require_tax":["tax_levy"]},{"id":"tx_zuyongdiao","title":"租庸调","tax_var":"zuyongdiao","main":"{tax}分作三样：纳粟、输绢、服役，绢交不上便折成布，役不愿赴便纳钱代雇。","sub":"三样都摊在一年里，一样也躲不开，只盼蚕桑与秋粮都赶得上。","age_range":[18,65],"era_ids":["sui","tang"],"weight":98,"require_tax":["tax_due"]},{"id":"tx_liangshui","title":"两税折钱","tax_var":"liangshui","main":"改行两税之后，{tax}一年分夏秋两次催征，按资产定等，钱重物轻时缴起来格外费力。","sub":"从前按丁纳粮，如今连屋舍牲口都折进等第，估起来全凭胥吏一支笔。","age_range":[18,70],"era_ids":["tang","wudai"],"weight":104,"min_year":780},{"id":"tx_qingmiao","title":"青苗钱","tax_var":"qingmiao","main":"春耕前官府贷了钱粮，{tax}到秋后连本带息一并催还，说是救急，也成了定例。","sub":"借时是青黄不接的救命钱，还时却嫌它来得太快、算得太紧。","age_range":[18,70],"era_ids":["beisong"],"weight":84},{"id":"tx_jingzongzhi","title":"经总制钱","tax_var":"jingzongzhi","main":"正赋之外又添杂派，{tax}里经总制钱、役钱、和买一样样叠上来，名目比田垄还密。","sub":"吏员念出一长串名目，听完只记得比去年又多了一两项。","age_range":[18,70],"era_ids":["beisong","nansong"],"weight":96,"require_tax":["tax_surcharge"]},{"id":"tx_hexi","title":"和籴和买","tax_var":"hexi","main":"官府按官价收粮收绢，{tax}之外还要输纳和籴，市价高时反倒按低价强取。","sub":"说是买卖，钱却迟迟不发下来，只给一纸待支的凭据。","age_range":[18,70],"era_ids":["nansong"],"weight":88,"require_tax":["tax_surcharge"]},{"id":"tx_kecha","title":"科差包银","tax_var":"kecha","main":"{tax}按户等征科差、包银与丝料，纸钞发得勤，折起来却一年一个价。","sub":"昨日一锭钞能换的米，今日少了半斗，完税时还得再添。","age_range":[18,70],"era_ids":["yuan"],"weight":96,"require_tax":["tax_due"]},{"id":"tx_yitiaobian","title":"一条鞭折银","tax_var":"yitiaobian","main":"赋役合并，{tax}一律折成银子官收官解，再不必一家家去应差，可银子得先换成现钱。","sub":"役是免了，每到开征却要四处凑银，卖粮的钱总赶不上银价抬得快。","age_range":[18,70],"era_ids":["ming"],"weight":110,"min_year":1581},{"id":"tx_liaoxiang","title":"辽饷加派","tax_var":"liaoxiang","main":"{tax}正额之外又加辽饷、剿饷、练饷，一亩地加过一遭又加一遭，田契上写着也不作数了。","sub":"里正来催第二回时，家里才明白去年那张完票已经不算数。","age_range":[18,70],"era_ids":["ming"],"weight":92,"require_tax":["tax_surcharge"],"min_year":1618},{"id":"tx_tanding","title":"摊丁入亩","tax_var":"tanding","main":"丁银并进田赋，{tax}只按田亩输纳，没田的人家不再单出一笔人头钱。","sub":"乡里为丁税愁了一辈子的人，这年头一回松了口气。","age_range":[18,70],"era_ids":["qing"],"weight":96,"min_year":1723},{"id":"tx_huohao","title":"火耗养廉","tax_var":"huohao","main":"碎银熔铸成锭有折耗，{tax}便在正额之外另收火耗，说是归公养廉，落到手里仍是一笔加派。","sub":"秤星明明定得清楚，交上去却总比秤上多出那么一点。","age_range":[18,70],"era_ids":["qing"],"weight":88,"require_tax":["tax_surcharge"],"min_year":1723},{"id":"tx_yin_gui","title":"银贵完赋","tax_var":"silver","main":"银价一年贵过一年，{tax}却照旧折银征收，卖粮换钱再换银，来回折了两道，实负沉了不少。","sub":"去年两担谷完得起的赋，今年得添到三担，仓里的人也不肯通融。","age_range":[18,70],"era_ids":["ming","qing"],"weight":92,"require_tax":["tax_silver_burden"]},{"id":"tx_yuzheng","title":"田赋预征","tax_var":"yuzheng","main":"{tax}连往后几年的份额都预征了，今年的票还没捂热，来年的催差又站到了门口。","sub":"算盘打不到头，索性不再问这是哪一年的赋，只知道又该交了。","age_range":[18,70],"era_ids":["republic"],"weight":98,"require_tax":["tax_surcharge"]},{"id":"tx_gongliang","title":"缴纳公粮","tax_var":"gongliang","main":"秋收过秤，{tax}按定率交作公粮，余粮再按统购售给粮站，留下的是一家人的口粮与种子。","sub":"晒场上的谷堆一点点矮下去，会计在账簿上把数与去年对了一遍。","age_range":[18,70],"era_ids":["voucher"],"weight":96,"require_tax":["tax_due"]},{"id":"tx_tiliu","title":"提留统筹","tax_var":"tiliu","main":"{tax}之外村里还收提留、乡里收统筹，修路、办学、供养五保都从这上面出。","sub":"钱数不大，可年年到时都来收，家里总要提前盘算半季。","age_range":[18,70],"era_ids":["voucher","reform"],"weight":84,"require_tax":["tax_surcharge"],"max_year":2005},{"id":"tx_miannong","title":"免征农业税","tax_var":"miannong","main":"新令下来，{tax}里的田赋一项从此免了，种地不再往县里缴粮，村里也不再为催粮跑断腿。","sub":"老账本翻到最后一页，那一栏第一次空了下来，有人反复摸了两遍纸。","age_range":[18,70],"era_ids":["reform","rush","now"],"weight":100,"min_year":2006},{"id":"tx_youmian","title":"功名优免","tax_var":"exempt","main":"名下有功名在册，{tax}的差徭得以优免，见官不跪，催征的人进门前也先问一声身份。","sub":"同样一条巷子，别家门上贴着催票，自家门前却安静些。","age_range":[18,70],"era_ids":["ming","qing","xihan","donghan","beisong","nansong","yuan"],"weight":78,"require_tax":["tax_exempt"]},{"id":"tx_qianfu","title":"欠赋追比","tax_var":"arrears","main":"年景不济，{tax}终究没能缴齐，册上记了欠数，差役隔几日便来催比一回。","sub":"家里把能变卖的都掂量了一遍，最先想到的总是那几亩田。","age_range":[18,70],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":92,"require_tax":["tax_arrears"]},{"id":"tx_maitian","title":"欠赋卖田","tax_var":"sell","main":"为了补上{tax}的亏空，田契最终还是押给了人，签字时手指在亩数上停了很久。","sub":"田是卖掉了，欠册却还得等来年才是干净的一页。","age_range":[18,70],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":86,"require_tax":["tax_sell_land"]},{"id":"tx_taoji","title":"避赋逃籍","tax_var":"flee","main":"{tax}催得紧，一家子趁夜离了原籍，册页上从此少了这户，也少了赈济与编审的份。","sub":"路上不敢走大驿，落脚也不敢报真名，连孩子都学会了压低声音。","age_range":[18,70],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":80,"require_tax":["tax_flee"]},{"id":"tx_kangzu","title":"抗租抗赋","tax_var":"resist","main":"加派一叠接着一叠，{tax}实在缴不出，村里有人聚到仓前不肯画押，风声一时紧得很。","sub":"那一夜谁都没睡踏实，知道这一闹，往后的日子再也回不到从前。","age_range":[18,70],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":72,"require_tax":["tax_resist"]},{"id":"tx_yingbi","title":"输纳如常","tax_var":"stable","main":"{tax}按册缴清，完票收进木匣，里正画过押便没再上门，一年里算不得什么大事。","sub":"太平时候的安稳往往就是这样：没有人来打扰，也就记不起这一桩。","age_range":[18,70],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":96,"require_tax":["tax_stable"]}]}</script>
     <script type="application/json" id="currency-data">{"version":1,"note":"货币与购买力：28 时代货币本位、折算口径、名义与实际购买力双账计，改币与通胀可吞掉积蓄、银贵抬升折银实负；独立 currencyRandom 派生，纯资格与措辞分叉、不改四维、不耗主随机流、不改历史轨","flags":["cur_stable","cur_silver_dear","cur_inflow","cur_paper","cur_reform","cur_inflation","cur_hyperinflation","cur_savings_wiped","cur_barter","cur_shield","cur_fragile"],"eraRules":{"paleo":{"standard":"贝帛相易·无铸币","unit":"贝／兽皮","convert":"以物易物","silver":0,"stability":8,"source":"旧石器聚落考古","note":"随群共食，珍贝与兽皮只作装饰与零星交换"},"neolithic":{"standard":"粟帛为货","unit":"粟／布帛","convert":"按斗尺相折","silver":0,"stability":8,"source":"仰韶半坡聚落考古","note":"聚落定居，粮食与布帛兼作 计价尺度"},"xia":{"standard":"贝币与铜块","unit":"贝／铜","convert":"以枚计","silver":0,"stability":7,"source":"二里头遗址","note":"贝币出现，铜块按重量相易"},"shang":{"standard":"铜贝与青铜块","unit":"铜贝","convert":"按重量相折","silver":0,"stability":7,"source":"殷墟出土","note":"铜贝行于王畿，青铜礼器兼作重货"},"xizhou":{"standard":"铸币初行·刀布圜钱","unit":"布币／刀币／圜钱","convert":"按各国形制","silver":0,"stability":6,"source":"《周礼·地官》·泉府","note":"列国铸币形制各异，钱文记地或记重"},"chunqiu":{"standard":"各国铸币·斤两各异","unit":"布币／刀币／圜钱","convert":"随国异制","silver":0,"stability":5,"source":"《管子》·列国钱币","note":"商旅过境须换钱，轻重随国而别"},"zhanguo":{"standard":"半两钱·圜钱统一","unit":"半两","convert":"以铢两定重","silver":0,"stability":6,"source":"《史记·平准书》","note":"秦并天下，圜钱形制归一"},"qin":{"standard":"秦半两·重如其文","unit":"半两","convert":"十二铢为一枚","silver":0,"stability":5,"source":"睡虎地秦简·《史记·平准书》","note":"半两钱通行郡县，私铸与减重时有禁令"},"xihan":{"standard":"五铢钱·轻重得宜","unit":"五铢","convert":"五铢一枚，千钱为贯","silver":0,"stability":8,"source":"《汉书·食货志》","note":"五铢行用七百余年，轻重适中，币值最稳"},"xin":{"standard":"宝货制·错刀契刀","unit":"宝货","convert":"五物六名二十八品","silver":0,"stability":2,"source":"《汉书·王莽传》","note":"屡改币制、名目繁复，百姓眩晕，交易几近停摆"},"donghan":{"standard":"五铢复行·钱帛兼用","unit":"五铢／缣帛","convert":"钱帛相折","silver":0,"stability":7,"source":"《后汉书·食货志》","note":"东汉复行五铢，大额交易仍以缣帛计"},"sanguo":{"standard":"谷帛为市·钱行渐衰","unit":"谷／帛／钱","convert":"以谷帛计价","silver":0,"stability":3,"source":"《三国志》·魏晋钱谷","note":"战乱钱谷并贵，实物交换回潮，铸钱多废"},"xijin":{"standard":"魏晋钱帛·租调折绢","unit":"钱／绢","convert":"绢布代钱","silver":0,"stability":4,"source":"《晋书·食货志》","note":"绢布充作尺度，税赋亦以实物折纳"},"dongjin":{"standard":"南朝钱制·铁钱滥铸","unit":"钱／铁钱／绢","convert":"大小钱并行","silver":0,"stability":3,"source":"《宋书·食货志》","note":"铁钱与剪凿劣钱充斥，市肆论贯不论成色"},"nanbeichao":{"standard":"北魏太和五铢·绢布","unit":"五铢／绢布","convert":"钱绢相折","silver":0,"stability":5,"source":"《魏书·食货志》","note":"太和铸钱，民间仍多用绢布估直"},"sui":{"standard":"开皇五铢·通五铢","unit":"五铢","convert":"千钱为贯","silver":0,"stability":8,"source":"《隋书·食货志》","note":"隋初统一铸币，重定五铢，商旅称便"},"tang":{"standard":"开元通宝·钱帛并行","unit":"开元通宝／绢","convert":"十文为一钱，千文一贯","silver":0,"stability":7,"source":"《旧唐书·食货志》","note":"开元通宝不记重量，以文计值，钱帛并行"},"wudai":{"standard":"杂铸钱·铁钱通行","unit":"钱／铁钱","convert":"诸镇自铸","silver":0,"stability":3,"source":"《旧五代史·食货志》","note":"藩镇各铸钱货，铁钱铅钱杂出，币制分裂"},"beisong":{"standard":"交子会子·铜钱本位","unit":"铜钱／交子／会子","convert":"钞引兑钱，钱本铜","silver":1,"stability":5,"source":"《宋史·食货志》","note":"四川交子始行，官置会子务，钞引可兑铜钱"},"nansong":{"standard":"会子关子·纸币增发","unit":"会子／铜钱","convert":"纸币日多，兑钱渐难","silver":1,"stability":3,"source":"《宋史·食货志》·南宋","note":"南渡后军费浩繁，会子印造日增，折价渐低"},"yuan":{"standard":"中统钞至元钞·纸本位","unit":"中统钞／至元钞","convert":"钞为本位，银为准备","silver":2,"stability":3,"source":"《元史·食货志》","note":"纸钞通行天下，屡发新钞，物价随钞法起伏"},"ming":{"standard":"白银货币化·一条鞭折银","unit":"白银／铜钱","convert":"银一两兑钱千文上下","silver":9,"stability":6,"source":"《明史·食货志》·美洲白银","note":"美洲白银大量流入，赋役折银，银钱比价随海外而动"},"qing":{"standard":"银钱双轨·银贵钱贱","unit":"银两／银元／制钱","convert":"银钱比价随外流浮动","silver":9,"stability":4,"source":"《清史稿·食货志》·道光银贵","note":"道光后白银外流，银贵钱贱，纳银完赋者负担骤增"},"republic":{"standard":"银元铜元→法币·金圆券","unit":"银元／法币／金圆券","convert":"1935 法币、1948 金圆券","silver":5,"stability":1,"source":"民国币制改革·《财政年鉴》","note":"废两改元、法币改革，金圆券恶性通胀吞尽积蓄"},"voucher":{"standard":"人民币·票证配给","unit":"人民币／粮布票","convert":"工资与票证双轨","silver":0,"stability":8,"source":"1955 新人民币发行","note":"新币值稳定，粮布票与工资并行，物价长期平抑"},"reform":{"standard":"人民币·价格双轨","unit":"人民币","convert":"计划价与市场价并行","silver":0,"stability":6,"source":"1980 年代价格改革","note":"计划内平价与市价并行，票证渐退，物价渐活"},"rush":{"standard":"人民币·市场定价","unit":"人民币","convert":"浮动汇率与物价闯关","silver":0,"stability":6,"source":"1994 汇率并轨·分税制","note":"汇率并轨、市场定价，住房与教育等支出渐重"},"now":{"standard":"人民币·移动支付","unit":"人民币／电子货币","convert":"电子记账，通胀温和","silver":0,"stability":7,"source":"现行货币制度","note":"钱多作账面数字，移动支付普及，物价总体温和"}},"events":[{"id":"cu_beibi","title":"贝帛相易","currency_var":"barter","main":"{currency}没有定数，换一把粟、换半匹布，全看双方手里缺什么，谈拢了才算数。","sub":"一只贝串了绳挂在檐下，既是零钱，也是家里为数不多的体面。","age_range":[8,60],"era_ids":["paleo","neolithic"],"weight":70,"require_currency":["cur_barter"]},{"id":"cu_daobu","title":"刀布异制","currency_var":"exchange","main":"出了本邑，{currency}就得换过一遭，布币到了刀币的地界按斤两重估，平白折去一截。","sub":"背着一串钱走了半天路，到集上先找兑钱的摊子，问清今日的折法。","age_range":[16,70],"era_ids":["xizhou","chunqiu","zhanguo"],"weight":82,"require_currency":["cur_stable"]},{"id":"cu_banliang","title":"秦半两通行","currency_var":"banliang","main":"{currency}归了半两制，郡县市肆一般轻重，行旅携带也省了许多换算的口舌。","sub":"钱文一样、分量一样，头一回觉得走出乡界也不算远。","age_range":[16,70],"era_ids":["qin"],"weight":86},{"id":"cu_wuzhu","title":"五铢钱稳","currency_var":"wuzhu","main":"{currency}是五铢，轻重适中最耐使，攒满一贯用绳穿起，压在箱底也踏实。","sub":"这钱行了几代人的工夫，市上收钱只需掂一掂、数一数。","age_range":[16,70],"era_ids":["xihan","donghan","sui"],"weight":92,"require_currency":["cur_stable"]},{"id":"cu_baohuo","title":"宝货屡改","currency_var":"reform","main":"王莽一朝改了好几回{currency}，契刀错刀刚认熟又作废，手里的旧钱一夜成了废铜。","sub":"把钱罐倒出来一枚枚分挑，分不清哪样还能拿去换米。","age_range":[16,70],"era_ids":["xin"],"weight":100,"require_currency":["cur_reform"]},{"id":"cu_gubo","title":"谷帛为价","currency_var":"barter","main":"钱越来越难使，{currency}干脆按谷帛论价，一斗米、一匹绢成了市集上真正认的数。","sub":"账记在粮囤与布箱上，比记在钱串上更叫人安心。","age_range":[16,70],"era_ids":["sanguo","xijin","dongjin"],"weight":84,"require_currency":["cur_barter"]},{"id":"cu_tieqian","title":"铁钱充斥","currency_var":"inflation","main":"{currency}里铁钱、劣钱越铸越多，一贯钱掂着沉甸甸，买东西却要推着车去。","sub":"钱不值钱，偏又搬不动，市上渐渐有人宁可拿绢布换货。","age_range":[16,70],"era_ids":["dongjin","nanbeichao","wudai"],"weight":88,"require_currency":["cur_inflation"]},{"id":"cu_kaiyuan","title":"开元通宝","currency_var":"kaiyuan","main":"{currency}换了开元通宝，不按斤两只按文数，十文为一钱、千文为一贯，算账清爽了许多。","sub":"钱面上不刻重量，只铸年号，拿在手里反倒像换了新朝的气象。","age_range":[16,70],"era_ids":["tang"],"weight":92,"require_currency":["cur_stable"]},{"id":"cu_jiaozi","title":"交子会子","currency_var":"paper","main":"{currency}里添了交子会子，一张纸便能抵一贯铜钱，远行不必再背沉甸甸的钱串。","sub":"纸钞折好塞进怀里，轻是轻了，却总忍不住多摸一回还在不在。","age_range":[18,70],"era_ids":["beisong","nansong"],"weight":98,"require_currency":["cur_paper"],"min_year":1023},{"id":"cu_huizi","title":"会子折价","currency_var":"inflation","main":"会子印得一年多过一年，{currency}兑钱越来越难，市上收钞先要问一句今日折几成。","sub":"同一张纸，月初还能换一斗米，月末便只肯给半斗了。","age_range":[18,70],"era_ids":["nansong"],"weight":92,"require_currency":["cur_inflation"]},{"id":"cu_zhongtong","title":"中统至元钞","currency_var":"paper","main":"{currency}以纸钞为本位，中统钞行久又发至元钞，新钞一出，旧钞便得折价换过。","sub":"柜上贴着新旧折算的榜文，看的人挤成一团，谁都怕慢了一步。","age_range":[18,70],"era_ids":["yuan"],"weight":90,"require_currency":["cur_paper"]},{"id":"cu_baiyin","title":"白银入市","currency_var":"inflow","main":"美洲白银顺着海路源源进来，{currency}渐渐以银两计价，一条鞭折银之后，完赋也离不得银子。","sub":"银锭熔了又称、称了又封，库房里安静得只听见秤砣落盘。","age_range":[18,70],"era_ids":["ming"],"weight":104,"require_currency":["cur_inflow"],"min_year":1570},{"id":"cu_yin_gui","title":"银贵钱贱","currency_var":"silver","main":"银价一年抬过一年，{currency}里的制钱换不便银，卖粮得钱再换银完赋，一进一出蚀掉大半。","sub":"攒了一柜子的铜钱，一到开征却换不够那几两银子。","age_range":[18,70],"era_ids":["ming","qing"],"weight":100,"require_currency":["cur_silver_dear"]},{"id":"cu_yinyuan","title":"废两改元","currency_var":"reform","main":"{currency}从银两改成银元，秤银的戥子搁到了一边，圆圆的洋钱一枚枚数着更省事。","sub":"老掌柜还习惯先掂分量，年轻人却只管数枚数了。","age_range":[18,70],"era_ids":["republic"],"weight":90,"require_currency":["cur_reform"],"min_year":1933},{"id":"cu_fabi","title":"法币改革","currency_var":"reform","main":"一纸法令收了银元，{currency}改用不兑现的法币，家里的现银得限期换成纸票。","sub":"把银元一摞摞抱去兑钱庄，换回来的纸捏着轻飘飘的，心里也空了一块。","age_range":[18,70],"era_ids":["republic"],"weight":104,"require_currency":["cur_reform"],"min_year":1935,"max_year":1948},{"id":"cu_jinyuan","title":"金圆券","currency_var":"hyper","main":"{currency}又换成金圆券，限价收尽民间金银，不到一年纸票便涨得一日一个样，积蓄眼见化成了废纸。","sub":"头天领的工钱，隔夜就买不回同样的米，一叠钞票捆着还没用尽就没了分量。","age_range":[18,70],"era_ids":["republic"],"weight":118,"require_currency":["cur_hyperinflation"],"min_year":1948,"max_year":1949},{"id":"cu_savings_gone","title":"积蓄荡尽","currency_var":"wiped","main":"半生攒下的{currency}名义上还躺在匣子里，实际却连几袋米都换不来，一辈子的省吃俭用被一轮改币抹平了。","sub":"把旧钞摊在桌上数了又数，数得清张数，数不清还能买回什么。","age_range":[25,75],"era_ids":["republic"],"weight":108,"require_currency":["cur_savings_wiped"]},{"id":"cu_xinrenminbi","title":"新人民币","currency_var":"reform","main":"{currency}换了新人民币，旧币按万比一折收，物价随之稳住，粮布票与工资一道撑起日常。","sub":"街口的价牌重新刷过一遍，头一回不用天天惦记明早米价。","age_range":[10,70],"era_ids":["voucher"],"weight":98,"require_currency":["cur_reform"],"min_year":1955,"max_year":1965},{"id":"cu_piaozheng","title":"票证与工资","currency_var":"voucher","main":"{currency}的数目按月发下，粮票布票另算，钱够不够是一回事，票够不够又是另一回事。","sub":"钱包里夹着几张花花绿绿的票，买米时先摸票、再摸钱，两样缺一不可。","age_range":[10,70],"era_ids":["voucher"],"weight":94,"require_currency":["cur_stable"]},{"id":"cu_shuanggui","title":"价格双轨","currency_var":"dual","main":"{currency}还是那张人民币，同一件货却分计划价与市场价，托人买平价与去自由市场掏高价，是两样过法。","sub":"同样一袋化肥，条子上的数和柜台上的数差着一大截。","age_range":[18,70],"era_ids":["reform"],"weight":92,"require_currency":["cur_inflation"],"min_year":1980,"max_year":1994},{"id":"cu_zhifubao","title":"移动支付","currency_var":"digital","main":"{currency}渐渐成了手机里的一串数字，赶集买菜不必找零，连乡下的小摊也贴上了二维码。","sub":"出门只带一部手机，钱看不见摸不着，月底翻账单才知道花在了哪里。","age_range":[16,70],"era_ids":["rush","now"],"weight":96,"require_currency":["cur_stable"],"min_year":2014},{"id":"cu_jiaoyi","title":"市价平稳","currency_var":"stable","main":"{currency}这些年没大起大落，米价布价只跟着年成慢慢挪，攒下的钱放着也不至于 一下子缩水。","sub":"钱搁在柜里不声不响，倒比什么风声都让人安心。","age_range":[18,70],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":94,"require_currency":["cur_stable"]}]}</script>
+    <script type="application/json" id="market-data">{"version":"v1.82","note":"市场、物价与商道：以城市为节点派生粮布盐铁价差、运道通达与商路兴衰","flags":["mkt_monopoly","mkt_toll","mkt_port","mkt_frontier","mkt_guild","mkt_state_shop","mkt_online","mkt_famine_price","mkt_arbitrage","mkt_trader","mkt_smuggle","mkt_shield","mkt_fragile","mkt_stable"],"eraRules":{"paleo":{"system":"随群共食·无市","route":"徒步行走","monopoly":0,"toll":0,"openness":0,"source":"旧石器聚落考古","note":"随兽群迁徙，器物随身，无所谓市集与运道"},"neolithic":{"system":"聚落互换·以物易物","route":"村径相通","monopoly":0,"toll":0,"openness":1,"source":"仰韶半坡聚落考古","note":"邻聚之间以粟易陶、以兽皮换石斧，交换只在近处"},"xia":{"system":"市廛初设·日中为市","route":"牛车短途","monopoly":1,"toll":1,"openness":2,"source":"《周易·系辞》·《周礼·地官》","note":"日中为市，致天下之民，聚天下之货，交易而退"},"shang":{"system":"关市讥而不征","route":"驿传初具","monopoly":2,"toll":1,"openness":3,"source":"《孟子·梁惠王下》","note":"关市只稽查不重征，行旅持符节过关"},"xizhou":{"system":"列国互市·榷关渐起","route":"车马并驿","monopoly":3,"toll":3,"openness":4,"source":"《左传》·《管子》","note":"列国各设关津，盐铁之利渐归官守，商旅过境须验传"},"chunqiu":{"system":"关津重征·商贾辐辏","route":"驰道贯通","monopoly":4,"toll":5,"openness":5,"source":"《商君书》·睡虎地秦简","note":"驰道连郡县，关津盘查严密，商贾往来仍盛"},"zhanguo":{"system":"郡国市肆·均输平准","route":"驰道与漕运","monopoly":4,"toll":3,"openness":5,"source":"《史记·平准书》·《汉书·食货志》","note":"郡国设市，均输平准调远近之货，常平仓渐备"},"qin":{"system":"五均六筦·市易尽笼","route":"常安诸道","monopoly":8,"toll":6,"openness":2,"source":"《汉书·王莽传》","note":"盐铁酒铸钱名山大泽皆归官筦，市价由官府核定"},"xihan":{"system":"市里分列·金市马市","route":"驿道与河漕","monopoly":4,"toll":4,"openness":5,"source":"《后汉书》·洛阳金市","note":"洛阳金市、马市分列，西域商旅循丝路东来"},"xin":{"system":"坞堡自给·市肆萧条","route":"险道断绝","monopoly":3,"toll":5,"openness":2,"source":"《三国志》·魏晋坞堡","note":"战乱道阻，坞堡自给自足，商路时断时续"},"donghan":{"system":"草市兴起·侨商互通","route":"舟车兼行","monopoly":3,"toll":4,"openness":4,"source":"《晋书·食货志》·《宋书》","note":"城外草市渐成，南北互市与侨置商帮往来"},"sanguo":{"system":"市估和籴·关津复通","route":"水陆并进","monopoly":4,"toll":4,"openness":5,"source":"《魏书·食货志》·《隋书·食货志》","note":"三长核户、市估定直，南北商道随一统而复通"},"xijin":{"system":"东西两市·胡商云集","route":"大运河与丝路","monopoly":4,"toll":3,"openness":7,"source":"《旧唐书·食货志》·两京市制","note":"长安东西两市、扬州益州商贾云集，胡商与柜坊并存"},"dongjin":{"system":"藩镇割据·商道分段","route":"驿路榷断","monopoly":5,"toll":7,"openness":3,"source":"《旧五代史·食货志》","note":"藩镇各设税场，过境一节一税，商旅绕道而行"},"nanbeichao":{"system":"草市镇市·行会初兴","route":"汴河与海运","monopoly":3,"toll":4,"openness":7,"source":"《宋史·食货志》·《梦粱录》","note":"草市镇市遍布，行会团行议定市价，区域粮价差靠漕运抹平"},"sui":{"system":"市舶司·海商大兴","route":"海舶与江浙漕运","monopoly":4,"toll":5,"openness":8,"source":"《宋会要辑稿》·市舶司","note":"泉州广州设市舶司，香药瓷器泛海往来，沿海物产价格渐异于内地"},"tang":{"system":"榷场互市·钞引通商","route":"驿站与运河","monopoly":6,"toll":6,"openness":5,"source":"《金史·食货志》·《元史·食货志》","note":"边境榷场与宋金元互市，盐茶引票可兑，驿道贯通南北"},"wudai":{"system":"盐铁专卖·商帮兴起","route":"运河与晋商驼道","monopoly":7,"toll":5,"openness":5,"source":"《明史·食货志》·盐引开中","note":"盐引开中、茶马互市，晋商徽商以运道起家，海禁时限通时塞"},"beisong":{"system":"十三行与通商口岸","route":"江海轮船与铁路初兴","monopoly":5,"toll":7,"openness":8,"source":"《清史稿·食货志》·五口通商","note":"广州十三行独口通商，五口开埠后洋货涌入，沿海与内地价差拉开"},"nansong":{"system":"厘金林立·洋货倾市","route":"铁路轮运并行","monopoly":4,"toll":9,"openness":8,"source":"民国《财政年鉴》·厘金","note":"厘金逢卡即抽，洋布洋火遍入乡市，土货日受挤压"},"yuan":{"system":"统购统销·计划供市","route":"国营商业与供销社","monopoly":9,"toll":1,"openness":1,"source":"1953 统购统销·供销合作社","note":"粮布油统购统销，凭票定量供应，价格长期平抑而无自由贩卖"},"ming":{"system":"价格双轨·集市复开","route":"公路与铁路货运","monopoly":4,"toll":2,"openness":5,"source":"1980 年代价格改革","note":"计划价与市场价并行，集市与个体摊贩复起，区域差价重现"},"qing":{"system":"商潮南下·劳务与物流","route":"高速公路与集装箱","monopoly":2,"toll":2,"openness":8,"source":"1992 后市场经济·打工潮","note":"南货北运、民工南下，批发市场与物流园连成全国市网"},"republic":{"system":"电商快递·全国同价","route":"快递网与冷链","monopoly":1,"toll":1,"openness":10,"source":"现行商贸体制","note":"网线连起城乡，生鲜次日可达，区域价差被大幅抹平"},"voucher":{"system":"平台经济·即时配送","route":"即时物流与仓储","monopoly":1,"toll":1,"openness":10,"source":"现行商贸体制","note":"下单即送，价格随平台补贴与促销起伏，市集退为街巷烟火"},"reform":{"system":"社区团购·线上线下","route":"末端配送网格","monopoly":1,"toll":1,"openness":10,"source":"现行商贸体制","note":"菜场、超市与手机下单并存，物价透明而少有贩运套利"},"rush":{"system":"民生市井·物价温和","route":"城乡物流一体","monopoly":1,"toll":1,"openness":10,"source":"现行商贸体制","note":"日用所需随处可买，运道通达，寻常人家少受区域缺货之苦"},"now":{"system":"街巷如常·买卖随心","route":"四通八达","monopoly":0,"toll":1,"openness":10,"source":"现行商贸体制","note":"买卖全凭自愿，粮布盐铁随时可得，市价随行就市"}},"events":[{"id":"mk_rizhong","title":"日中为市","market_var":"market","main":"日头到正中，四乡的人挑着担子聚到{market}上，换盐换布，也换几句远近的消息。","sub":"散市时鞋底沾了黄土，筐里多了一撮盐，回家的路便觉得短些。","age_range":[16,70],"era_ids":["xia","shang","xizhou"],"weight":96,"require_market":["mkt_stable"]},{"id":"mk_guanjin","title":"过关验传","market_var":"pass","main":"货担走到关津，吏卒验过符节才放行，{market}里挑着的盐与布都要开筐看一遍。","sub":"过关耽搁了半日，日头偏西才望见城门，担子压得肩头发木。","age_range":[18,65],"era_ids":["chunqiu","zhanguo","qin"],"weight":90,"require_market":["mkt_toll"]},{"id":"mk_junshu","title":"均输平准","market_var":"junshu","main":"官府按丰歉调运远近之货，{market}的粮价被平准之法压得起伏不大，商贾只赚个脚力钱。","sub":"听说官仓一开，市上的粮价果然落回旧数，挑担的人松了口气。","age_range":[18,70],"era_ids":["xihan"],"weight":88,"require_market":["mkt_monopoly"]},{"id":"mk_wujun","title":"五均市易","market_var":"wujun","main":"五均官按月定出市价，{market}里每样货都挂着官定的等第，私自抬价便要受笞。","sub":"价牌写得齐整，可货却常常缺，问遍几铺才凑齐一斗盐。","age_range":[18,70],"era_ids":["xin"],"weight":94,"require_market":["mkt_monopoly"]},{"id":"mk_jinshi","title":"东西两市","market_var":"jinshi","main":"西市胡商列肆，东市绢铺相连，{market}一开，驼铃与算盘声混作一片。","sub":"在市门站了半晌，见着从安西来的驼队，货色是家里从没见过的。","age_range":[18,65],"era_ids":["tang"],"weight":104,"require_market":["mkt_stable"]},{"id":"mk_fanzhen","title":"榷税分段","market_var":"quanshui","main":"过一镇抽一道商税，{market}上的布匹转手三回便涨了三回，行商宁可绕开大道。","sub":"算盘拨到最后，利钱全填了沿路的税卡，只剩一身乏。","age_range":[18,70],"era_ids":["wudai"],"weight":92,"require_market":["mkt_toll"]},{"id":"mk_caoshi","title":"草市镇市","market_var":"caoshi","main":"城外官道旁自发聚成草市，{market}逢集才开，酒旗与米摊一路铺到桥头。","sub":"离城十里也能买到针线，乡人不必再为一点盐跑进府城。","age_range":[18,70],"era_ids":["dongjin","nanbeichao","sui","beisong"],"weight":96},{"id":"mk_hanghui","title":"行会议价","market_var":"hanghui","main":"同业的铺户聚在行会里议市价，{market}上米铺布铺各定规矩，外人插不进手。","sub":"想入行得先拜会首，交了份子钱才准在街边支起摊子。","age_range":[18,70],"era_ids":["beisong","nansong","ming","qing"],"weight":90,"require_market":["mkt_guild"]},{"id":"mk_shibo","title":"市舶番货","market_var":"shibo","main":"市舶司抽解之后，番香与瓷器在{market}上流转，海船一靠岸，半条街都闻见沉香。","sub":"码头搬货的脚夫排成长队，洋货的价钱比往年又便宜了一成。","age_range":[18,70],"era_ids":["nansong","yuan","ming","qing"],"weight":102,"require_market":["mkt_port"]},{"id":"mk_quechang","title":"榷场互市","market_var":"quechang","main":"边界榷场开市，{market}里以茶换马、以绢易皮，两边官吏隔界盯着称量。","sub":"隔着一道界河做买卖，话听不懂，手势却都使唤得明白。","age_range":[18,70],"era_ids":["beisong","nansong","yuan","ming"],"weight":94,"require_market":["mkt_frontier"]},{"id":"mk_yinjia","title":"盐引开中","market_var":"yinjia","main":"纳粮换盐引，凭引到盐场支盐，{market}里的盐价便随着引票的紧俏起落。","sub":"引票攥在手里像攥着一纸田契，兑得上便是一年吃用，兑不上就压在箱底。","age_range":[18,70],"era_ids":["ming","qing"],"weight":98,"require_market":["mkt_monopoly"]},{"id":"mk_likim","title":"厘金过卡","market_var":"lijin","main":"货船每过一卡便缴一次厘金，{market}上的米从产地到城里，一路被刮去好几层。","sub":"船家把账摊在舱板上，一路的厘票比货单还厚。","age_range":[18,70],"era_ids":["qing","republic"],"weight":96,"require_market":["mkt_toll"],"min_year":1853},{"id":"mk_kouan","title":"五口开埠","market_var":"kouan","main":"口岸一开，洋布洋火顺着海船涌进{market}，老布铺的梭子声一天比一天稀。","sub":"柜台上的洋布白得晃眼，摸上去薄，价钱却比自家织的还低。","age_range":[18,70],"era_ids":["qing"],"weight":108,"require_market":["mkt_port"],"min_year":1842},{"id":"mk_yanghuo","title":"洋货入乡","market_var":"yanghuo","main":"火柴、洋钉、煤油摆上{market}的货架，乡里人头一回见着不用打火石点亮的灯。","sub":"孩子围着柜台看洋灯，老人捏着煤油瓶反复闻，半晌才舍得买一合。","age_range":[18,70],"era_ids":["qing","republic"],"weight":100,"require_market":["mkt_port"]},{"id":"mk_tonggou","title":"统购统销","market_var":"tonggou","main":"粮布油归了供销社，{market}不再自由买卖，凭票按定量领，价钱多年不动。","sub":"柜台后挂着一排票样，家里把粮票夹在户口本里，比钱还仔细。","age_range":[18,70],"era_ids":["voucher"],"weight":106,"require_market":["mkt_state_shop"]},{"id":"mk_shuanggui","title":"价格双轨","market_var":"shuanggui","main":"同一袋化肥，计划内平价、集市上高价，{market}里两个价钱并排摆着，谁有门路谁占便宜。","sub":"为一张平价票托了两回人情，回来时集市上的价又抬了一截。","age_range":[18,70],"era_ids":["reform"],"weight":102,"min_year":1980,"max_year":1994},{"id":"mk_pifa","title":"批发市场","market_var":"pifa","main":"城郊立起一片批发市场，{market}上的南北货一车车卸下，摊主半夜就起来点货。","sub":"天没亮灯泡就亮成一片，讨价声混着车轮声，一天从半夜开始。","age_range":[18,70],"era_ids":["reform","rush"],"weight":98,"min_year":1992},{"id":"mk_dianshang","title":"网购快递","market_var":"dianshang","main":"手指在屏幕上点几下，{market}里的东西隔日便送到门前，连赶集都省了。","sub":"包裹堆在门房，签字时才发现买的菜比楼下摊子还便宜几毛。","age_range":[16,70],"era_ids":["rush","now"],"weight":104,"require_market":["mkt_online"]},{"id":"mk_gujia","title":"粮价腾贵","market_var":"gujia","main":"年景坏，运道又断，{market}上的粮价一天抬过一天，米铺门口一早便排了长队。","sub":"掂了掂钱袋，昨夜还够买两升的数目，今早只够一升。","age_range":[18,70],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":112,"require_market":["mkt_famine_price"]},{"id":"mk_chajia","title":"区域差价","market_var":"chajia","main":"听说邻府粮贱、这边布贵，{market}的价差够跑一趟脚力，便有人结伴贩货过去。","sub":"来回走了半个月，赚的钱不多，倒把邻府的市声听了个熟。","age_range":[18,65],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":100,"require_market":["mkt_arbitrage"]},{"id":"mk_zoushang","title":"走商在途","market_var":"zoushang","main":"挑着货担沿商路走州过县，{market}的行情全凭一路打听，住店也挑能寄存货的脚店。","sub":"夜里把扁担靠在墙根，盘算这一趟若能脱手，年底便添得起的棉袄。","age_range":[18,60],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":92,"require_market":["mkt_trader"]},{"id":"mk_sisi","title":"夹带走私","market_var":"smuggle","main":"关卡太密，索性绕小道走私货，{market}上那批盐连夜卸进了后院的地窖。","sub":"风声紧时连夜转移，货是保住了，往后再不敢走那条近路。","age_range":[18,65],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":80,"require_market":["mkt_smuggle"]},{"id":"mk_shiping","title":"买卖如常","market_var":"stable","main":"{market}照旧开市，米盐布匹都是老价钱，称过一斤便各自散去，谁也不觉着这有什么可记。","sub":"太平年月的市场就是这样：不缺货、不涨价，也就没人特意提起。","age_range":[18,70],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":98,"require_market":["mkt_stable"]}]}</script>
+    <script type="application/json" id="credit-data">{"version":"v1.82","note":"信贷、典当与债务：借粮／典当／押田逐级升级，义庄官仓低息可截断","flags":["crd_shield","crd_fragile","crd_need","crd_borrow_grain","crd_pawn","crd_pawn_land","crd_usury","crd_compound","crd_relief_loan","crd_foreclose","crd_bondage","crd_inherit","crd_bankrupt","crd_settled"],"eraRules":{"paleo":{"channel":"随群共食·无借贷","rate":0,"pawn":0,"usury":0,"relief":0,"bond":"无","source":"旧石器聚落考古","note":"无积蓄亦无债，共食共担，欠与还都无从说起"},"neolithic":{"channel":"邻里互助·有无相通","rate":1,"pawn":0,"usury":0,"relief":2,"bond":"共担","source":"仰韶半坡聚落考古","note":"聚落内以余粮济不足，凭人情相还，不计息"},"xia":{"channel":"社钱合会·宗族相赒","rate":2,"pawn":1,"usury":1,"relief":4,"bond":"力役相抵","source":"《周礼·地官》·乡党相赒","note":"同族同里凑社钱，荒岁互通有无，还不起则以工代偿"},"shang":{"channel":"邑里相赒·贝货初通","rate":2,"pawn":1,"usury":2,"relief":4,"bond":"力役相抵","source":"二里头遗址·商代贝币","note":"邑落之间借粟借力，贝币初行，偿多以粮与工"},"xizhou":{"channel":"乡党相赒·质剂止讼","rate":3,"pawn":2,"usury":2,"relief":5,"bond":"力役相抵","source":"《周礼·地官》·质剂","note":"乡党以质剂立约，禁重利，贫者借谷秋后还，违则以工抵"},"chunqiu":{"channel":"贷粟于官·田赋豫借","rate":3,"pawn":2,"usury":2,"relief":5,"bond":"力役抵债","source":"《孟子·梁惠王下》·《左传》","note":"春借秋还或向官仓贷粟，豪右放贷则渐取倍息"},"zhanguo":{"channel":"民间倍息·质剂立契","rate":5,"pawn":3,"usury":6,"relief":2,"bond":"卖身为佣","source":"睡虎地秦简·《史记·货殖列传》","note":"民间借贷立质剂为凭，子母相权，偿不清则没入佣作"},"qin":{"channel":"秦律禁重利·质券有凭","rate":4,"pawn":3,"usury":4,"relief":3,"bond":"罚役抵偿","source":"睡虎地秦简·《秦律》","note":"秦律禁民间借贷取倍息，立券须明本息，欠债以罚役相抵"},"xihan":{"channel":"豪右放贷·典田为质","rate":6,"pawn":4,"usury":8,"relief":2,"bond":"佃身抵债","source":"《汉书·食货志》·《后汉书》","note":"豪强以粟贷贫户，本息滚重，田契与人身一并押入"},"xin":{"channel":"五均赊贷·官贷抑兼","rate":3,"pawn":3,"usury":3,"relief":7,"bond":"力役相抵","source":"《汉书·王莽传》·五均六筦","note":"官府设赊贷，祭祀丧葬无息、经营取薄息，欲以官贷扼豪右"},"donghan":{"channel":"豪右兼贷·役使贫户","rate":6,"pawn":4,"usury":8,"relief":2,"bond":"佃身抵债","source":"《后汉书·食货志》","note":"东汉豪强兼放贷，贫户典田未几便沦为佃客，债与役缠作一处"},"sanguo":{"channel":"坞堡赒济·兼并与贷","rate":6,"pawn":3,"usury":7,"relief":4,"bond":"部曲相缚","source":"《三国志》·魏晋坞堡","note":"坞堡主赒济部曲亦兼放贷，依附渐深，债与役缠在一处"},"xijin":{"channel":"宗族义仓·低息相赒","rate":4,"pawn":3,"usury":5,"relief":6,"bond":"族规处置","source":"《晋书·食货志》·义仓","note":"宗族置义仓义谷，荒年低息借给族人，以族规约束偿还"},"dongjin":{"channel":"士族赒济·佃客相缚","rate":4,"pawn":3,"usury":5,"relief":5,"bond":"佃身抵债","source":"《宋书》·《南齐书》","note":"士族以仓谷赒济佃客，借粮转成人身依附，赎身不易"},"nanbeichao":{"channel":"义仓社仓·官民合赒","rate":3,"pawn":3,"usury":4,"relief":7,"bond":"力役相抵","source":"《魏书·食货志》·《隋书·食货志》","note":"义仓社仓遍设，春贷秋偿取息极薄，可稍扼豪右兼并"},"sui":{"channel":"义仓社仓·官民合赒","rate":3,"pawn":3,"usury":4,"relief":7,"bond":"力役相抵","source":"《隋书·食货志》·社仓","note":"义仓社仓遍设，春贷秋偿取息极薄，可稍扼豪右兼并"},"tang":{"channel":"常平仓赒·质库初盛","rate":3,"pawn":4,"usury":5,"relief":7,"bond":"佣作抵债","source":"《旧唐书·食货志》·柜坊质库","note":"常平仓平籴赈贷，寺观与富室开质库典当，衣物田契皆可质"},"wudai":{"channel":"寺观质库·军需借贷","rate":5,"pawn":5,"usury":7,"relief":3,"bond":"卖身抵债","source":"《旧五代史·食货志》","note":"藩镇军需浩繁，寺观质库兼放重利，典当与卖身并见"},"beisong":{"channel":"青苗官贷·行会钱会","rate":4,"pawn":4,"usury":6,"relief":5,"bond":"佣作抵债","source":"《宋史·食货志》·行会","note":"青苗钱春贷秋收，市肆有行会钱会，然官贷本息与私债并逼"},"nansong":{"channel":"钱会折借·典铺遍市","rate":4,"pawn":6,"usury":6,"relief":5,"bond":"典身抵债","source":"《梦粱录》·《宋会要辑稿》","note":"典铺解库林立，衣物田产皆可质钱，会子折价又添一层"},"yuan":{"channel":"斡脱钱·羊羔儿息","rate":7,"pawn":5,"usury":9,"relief":2,"bond":"驱口抵债","source":"《元史·食货志》·斡脱钱","note":"官商放斡脱钱，羊羔儿息岁岁翻番，还不上便没为驱口"},"ming":{"channel":"质库当铺·印子钱","rate":6,"pawn":7,"usury":9,"relief":4,"bond":"卖身抵债","source":"《明史·食货志》·典当业","note":"当铺遍城乡，印子钱按日抽息，利滚利最能蚀尽小农家底"},"qing":{"channel":"典当田契·义庄低息","rate":6,"pawn":8,"usury":8,"relief":7,"bond":"佃身抵债","source":"《清史稿·食货志》·义庄","note":"典当与押田并行，宗族义庄低息可截断债务，却非人人得济"},"republic":{"channel":"钱庄票号·高利与农贷","rate":6,"pawn":6,"usury":8,"relief":4,"bond":"卖身／破产","source":"民国《财政年鉴》","note":"钱庄票号汇兑兼放款，乡间印子钱仍烈，抵债或失田或沦为雇工"},"voucher":{"channel":"信用社·集体工分预支","rate":2,"pawn":1,"usury":1,"relief":6,"bond":"集体负担","source":"1950 年代农村信用社","note":"信用社小额低息，队里可预支工分，几乎无民间借贷与典当"},"reform":{"channel":"农贷与民间借贷并行","rate":3,"pawn":3,"usury":5,"relief":6,"bond":"担保代偿","source":"1980 年代农村金融","note":"农行信用社放款，亲友拆借与民间抬会并起，婚丧置产多由此举债"},"rush":{"channel":"按揭与信用卡·消费贷","rate":3,"pawn":4,"usury":4,"relief":5,"bond":"征信与破产","source":"1990 年代后金融体系","note":"买房按揭、信用卡消费分期，房贷绑定半生收入，违约入征信"},"now":{"channel":"小额贷·普惠金融并行","rate":3,"pawn":3,"usury":7,"relief":7,"bond":"征信重整","source":"现行金融监管与普惠政策","note":"手机一点即借，日息看似轻微，滚起来仍可压垮薄收之家；普惠贷与展期重整亦可截断"}},"events":[{"id":"cr_sheqian","title":"社钱相赒","credit_var":"sheqian","main":"手头紧时向同里社钱凑了一笔，{credit}不立文契、不计重息，只记着来年再补上。","sub":"凑钱的人家彼此都熟，还不上时也不过是帮着多担两日水。","age_range":[18,70],"era_ids":["neolithic","xia","shang","xizhou"],"weight":92,"require_credit":["crd_relief_loan"]},{"id":"cr_daisu","title":"春借秋还","credit_var":"daisu","main":"青黄不接，向官仓或乡富借了些粟，{credit}说定秋后加一两成利一并还。","sub":"借粮那日觉得是救了命，等秋收过秤时才觉出那一两成的分量。","age_range":[18,70],"era_ids":["chunqiu","zhanguo","qin","xihan","donghan"],"weight":98,"require_credit":["crd_borrow_grain"]},{"id":"cr_zhiji","title":"质剂立契","credit_var":"zhiji","main":"借了粟米，{credit}要立一纸质剂，写明本息与抵偿，画押时旁边站着两个中人。","sub":"字不认得几个，只听中人念了一遍，便按了手印，纸边磨得发毛。","age_range":[18,70],"era_ids":["zhanguo","qin","xihan","xin"],"weight":90,"require_credit":["crd_need"]},{"id":"cr_diantian","title":"典田抵债","credit_var":"diantian","main":"本息滚到还不起，{credit}逼着把田契押出去，田仍由自家种，收成却先尽着债主。","sub":"地里的庄稼照旧长，可过秤时先量给人家，剩下的才归自家锅灶。","age_range":[18,70],"era_ids":["donghan","sanguo","tang","ming","qing"],"weight":104,"require_credit":["crd_pawn_land"]},{"id":"cr_yicang","title":"义仓低息","credit_var":"yicang","main":"荒岁里宗族开了义仓，{credit}借出的谷子息钱极薄，只叮嘱秋后记得归还、接济下一户。","sub":"领谷时管仓的族老只记了一笔账，没要田契，也没叫画押。","age_range":[18,70],"era_ids":["xijin","dongjin","nanbeichao","sui","tang","ming","qing"],"weight":100,"require_credit":["crd_relief_loan"]},{"id":"cr_qingmiao","title":"青苗借贷","credit_var":"qingmiao","main":"春耕前官府贷钱给散户，{credit}秋后连本带息一并催缴，说是抑兼并，也成了常例。","sub":"借时是 谷种 与钱一并到手，还时却嫌催得比收获还急。","age_range":[18,70],"era_ids":["beisong"],"weight":96,"require_credit":["crd_borrow_grain"]},{"id":"cr_dianpu","title":"典铺质衣","credit_var":"dianpu","main":"揭不开锅，抱了棉袄到质库，{credit}压了半价兑现，写明几月不赎便归铺里。","sub":"当票捏在手心，出门时日头正好，身上却比来时薄了一层。","age_range":[18,70],"era_ids":["tang","beisong","nansong","yuan","ming","qing"],"weight":102,"require_credit":["crd_pawn"]},{"id":"cr_woduo","title":"羊羔儿息","credit_var":"woduo","main":"借的是一锭钞，{credit}按斡脱钱的例一年翻一番，利钱滚成了本钱，怎么还也还不清。","sub":"账房把旧票换新票，数字一年比一年长，人却一年比一年瘦。","age_range":[18,70],"era_ids":["yuan"],"weight":108,"require_credit":["crd_compound"]},{"id":"cr_yinzhi","title":"印子钱","credit_var":"yinzhi","main":"借了印子钱，{credit}按日抽息，每还一回便在折子上盖一个印，钱还没焐热就又少一截。","sub":"折子盖满了印，本金却像没动过，讨债的隔三日便上门一次。","age_range":[18,70],"era_ids":["ming","qing","republic"],"weight":106,"require_credit":["crd_usury"]},{"id":"cr_zhuang","title":"钱庄拆借","credit_var":"zhuang","main":"周转不开，到钱庄立据借了一笔，{credit}认的是铺面与保人，利息按月结清。","sub":"账房先生看了保人一眼才拨算盘，这笔钱救了铺子，也拴住了来年的货。","age_range":[18,70],"era_ids":["qing","republic"],"weight":92,"require_credit":["crd_need"]},{"id":"cr_maishen","title":"卖身抵债","credit_var":"maishen","main":"田也押尽、债也滚足，{credit}最后落到以人身抵偿，签下契约便再不是自由身。","sub":"按手印那刻没人说话，只听见笔尖在纸上刮过，往后的名字改不改都由人了。","age_range":[16,60],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":86,"require_credit":["crd_bondage"]},{"id":"cr_yizhu","title":"债务继承","credit_var":"yizhu","main":"父辈留下的欠据还没销，{credit}便跟着户册一并转到了名下，兄弟几个为分摊吵了几夜。","sub":"分家时田亩摊得薄，债却一分不少，老账本翻到最后仍压着一笔。","age_range":[18,70],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":90,"require_credit":["crd_inherit"]},{"id":"cr_nongdai","title":"合作社农贷","credit_var":"nongdai","main":"春耕缺本钱，社里批了一笔低息农贷，{credit}秋后随公粮一并扣还，不必求人担保。","sub":"这笔钱来得清净，没有中人、没有田契，只在本子上记了个工分账。","age_range":[18,70],"era_ids":["republic","voucher"],"weight":96,"require_credit":["crd_relief_loan"],"min_year":1930},{"id":"cr_yuzhi","title":"预支工分","credit_var":"yuzhi","main":"家里暂紧，向队里预支了些工分粮，{credit}记在账上，往后慢慢做工抵回来。","sub":"会计拨了两下算盘便记下，年底分红时扣去那几行，日子也就过来了。","age_range":[18,70],"era_ids":["voucher"],"weight":96,"require_credit":["crd_relief_loan"]},{"id":"cr_hunzang","title":"婚丧举债","credit_var":"hunzang","main":"办一场婚事或丧事，{credit}一下掏空了积蓄，只好向亲戚抬钱，说好来年慢慢还。","sub":"席面散了，亲戚的账却记在了心里，往后见面总先提起那笔钱。","age_range":[18,70],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":100,"require_credit":["crd_need"]},{"id":"cr_anjie","title":"按揭买房","credit_var":"anjie","main":"置办住处，{credit}签了十几年的按揭，每月发钱第一件事便是先划走那一笔。","sub":"钥匙拿到手那天很高兴，往后每月看日历却都先想着还款日。","age_range":[22,65],"era_ids":["rush","now"],"weight":106,"require_credit":["crd_pawn_land"],"min_year":1998},{"id":"cr_fenqi","title":"分期消费","credit_var":"fenqi","main":"买件大件分了期，{credit}每月只还一小笔，几期下来算总账却比标价多出一截。","sub":"当初只算了每月的数，没算过加起来的数，账单翻到末页才觉出贵。","age_range":[18,65],"era_ids":["rush","now"],"weight":94,"require_credit":["crd_usury"]},{"id":"cr_xiaodai","title":"小额网贷","credit_var":"xiaodai","main":"手头一时转不开，手机上点了几下便借到{credit}，日息看着轻，拖久了却滚成一团。","sub":"提醒短信一条接一条，越急越容易再借一笔去填上一笔。","age_range":[18,60],"era_ids":["now"],"weight":98,"require_credit":["crd_compound"]},{"id":"cr_zhongzheng","title":"展期重整","credit_var":"zhongzheng","main":"实在还不上，按新规申请了展期，{credit}重新议定还款，总算没把一家子拖垮。","sub":"谈妥那日松了口气，账还是要还，却不再是一条望不到头的死路。","age_range":[22,70],"era_ids":["now"],"weight":92,"require_credit":["crd_relief_loan"],"min_year":2021},{"id":"cr_qingchang","title":"按期清偿","credit_var":"qingchang","main":"借的那笔到秋后如数还了，{credit}的折子划了一道注销线，来年再借也还开得出口。","sub":"还完钱手里一下空了，心里却踏实，下回遇事也还敢开口相借。","age_range":[18,70],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":104,"require_credit":["crd_settled"]},{"id":"cr_shoujin","title":"赈济截断","credit_var":"zhenji","main":"正要典田续命，官仓与义庄先开了赈，{credit}没再滚下去，田契好歹留在了匣里。","sub":"领粥排到队尾时还想不通，回头看那张没押出去的田契，才觉出侥幸。","age_range":[18,70],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":96,"require_credit":["crd_relief_loan"]},{"id":"cr_jilei","title":"利滚利成灾","credit_var":"jilei","main":"一季还不上便并进本钱，{credit}滚过两三回，连中人都不肯再作保了。","sub":"债主上门时不再提利息，只问田契和房梁，屋里一下静得发冷。","age_range":[18,70],"era_ids":["paleo","neolithic","xia","shang","xizhou","chunqiu","zhanguo","qin","xihan","xin","donghan","sanguo","xijin","dongjin","nanbeichao","sui","tang","wudai","beisong","nansong","yuan","ming","qing","republic","voucher","reform","rush","now"],"weight":100,"require_credit":["crd_compound"]}]}</script>
     <script id="engine">
     "use strict";
 
@@ -836,7 +838,8 @@
     }
     function statusLedgerOf(state) {
       const out = { school: new Set(), law: new Set(), mil: new Set(), econ: new Set(),
-        land: new Set(), hukou: new Set(), tax: new Set(), currency: new Set() };
+        land: new Set(), hukou: new Set(), tax: new Set(), currency: new Set(),
+        market: new Set(), credit: new Set() };
       if (!state?.status?.tier) return out;
       const ledger = STATUS_TIERS[state.status.tier]?.ledger ?? {};
       for (const key of Object.keys(out)) if (ledger[key]) out[key].add(ledger[key]);
@@ -916,7 +919,8 @@
     }
     function ethnicInstLedgerOf(state) {
       const out = { school: new Set(), law: new Set(), mil: new Set(), econ: new Set(),
-        land: new Set(), hukou: new Set(), tax: new Set(), currency: new Set() };
+        land: new Set(), hukou: new Set(), tax: new Set(), currency: new Set(),
+        market: new Set(), credit: new Set() };
       const inst = ethnicInstOf(state);
       if (!inst) return out;
       const r = inst.rules;
@@ -1006,10 +1010,10 @@
     // 纲 · 一生二：状态词条真实牵动哪块账本、改变什么。与 TAG_EFFECTS 同源，
     // 由 tagLedgerOf 统一消费，不改四维、不耗主随机流、不另立风险乘子档位。
     const TAG_LEDGER = Object.freeze({
-      wealthy:    { econ: "家资护垫", school: "求学有成", land: "田产有靠", hukou: "上户可依", tax: "优免可依", currency: "储蓄有靠", note: "手头宽裕，荒岁不易欠租，田产易守、户等靠前，完赋有缓冲、积蓄也经得起折价" },
-      juanna:     { econ: "家资护垫", school: "求学有成", land: "田产有靠", hukou: "上户可依", tax: "优免可依", currency: "储蓄有靠", note: "捐纳家底厚，荒岁有缓冲，田契户册都稳，加派与改币也难一下掏空" },
-      guanyou:    { econ: "家资护垫", school: "求学有成", land: "田产有靠", hukou: "官籍优容", tax: "优免可依", currency: "储蓄有靠", note: "父俸供养，荒岁不轻至欠租流离，名籍优免、俸银按月，师席亦开阔" },
-      poor:       { econ: "家计单薄", school: "求学受阻", land: "易失田产", hukou: "下户单薄", tax: "容易欠赋", currency: "积蓄单薄", note: "手头拮据，荒岁更易欠租卖田、遇加派先欠赋，一点通胀便蚀尽薄蓄" },
+      wealthy:    { econ: "家资护垫", school: "求学有成", land: "田产有靠", hukou: "上户可依", tax: "优免可依", currency: "储蓄有靠", market: "市价有缓冲", credit: "低息可借", note: "手头宽裕，荒岁不易欠租，田产易守、户等靠前，完赋有缓冲、积蓄经得起折价，粮贵时仍周转得开、举债也能走低息" },
+      juanna:     { econ: "家资护垫", school: "求学有成", land: "田产有靠", hukou: "上户可依", tax: "优免可依", currency: "储蓄有靠", market: "市价有缓冲", credit: "低息可借", note: "捐纳家底厚，荒岁有缓冲，田契户册都稳，加派改币难一下掏空，贩运与借贷皆有余地" },
+      guanyou:    { econ: "家资护垫", school: "求学有成", land: "田产有靠", hukou: "官籍优容", tax: "优免可依", currency: "储蓄有靠", market: "市价有缓冲", credit: "低息可借", note: "父俸供养，荒岁不轻至欠租流离，名籍优免、俸银按月，师席开阔、周转亦宽" },
+      poor:       { econ: "家计单薄", school: "求学受阻", land: "易失田产", hukou: "下户单薄", tax: "容易欠赋", currency: "积蓄单薄", market: "粮贵先受", credit: "易陷高利", note: "手头拮据，荒岁更易欠租卖田、遇加派先欠赋，一点通胀便蚀尽薄蓄，粮价一抬先受其害、举债容易滚进高利" },
       xiucai:     { law: "功名优容", hukou: "官籍优容", tax: "功名优免", note: "秀才免差徭、见官不跪，名籍另列优免，刑责多得一分周旋" },
       juren:      { law: "功名优容", hukou: "官籍优容", tax: "功名优免", note: "举人入士绅，籍与赋役优免，连坐流放之际堪以身份相抵" },
       jinshi:     { law: "功名优容", hukou: "官籍优容", tax: "功名优免", note: "进士清望，律例优容更厚，名籍与赋役所系亦重一分" },
@@ -1022,10 +1026,11 @@
     });
     function tagLedgerOf(state) {
       const out = { econ: new Set(), law: new Set(), mil: new Set(), school: new Set(),
-        land: new Set(), hukou: new Set(), tax: new Set(), currency: new Set() };
+        land: new Set(), hukou: new Set(), tax: new Set(), currency: new Set(),
+        market: new Set(), credit: new Set() };
       for (const tag of state?.tags ?? []) {
         const entry = TAG_LEDGER[tag];
-        if (entry) for (const key of ["econ", "law", "mil", "school", "land", "hukou", "tax", "currency"]) {
+        if (entry) for (const key of ["econ", "law", "mil", "school", "land", "hukou", "tax", "currency", "market", "credit"]) {
           if (entry[key]) out[key].add(entry[key]);
         }
       }
@@ -1517,6 +1522,8 @@
     const HUKOU_DATA = JSON.parse(document.getElementById("hukou-data").textContent);
     const TAX_DATA = JSON.parse(document.getElementById("tax-data").textContent);
     const CURRENCY_DATA = JSON.parse(document.getElementById("currency-data").textContent);
+    const MARKET_DATA = JSON.parse(document.getElementById("market-data").textContent);
+    const CREDIT_DATA = JSON.parse(document.getElementById("credit-data").textContent);
     const HEALTH_DATA = JSON.parse(document.getElementById("health-data").textContent);
     const SCHOOL_DATA = JSON.parse(document.getElementById("school-data").textContent);
     const ECHO_DATA = JSON.parse(document.getElementById("echo-data").textContent);
@@ -2575,6 +2582,215 @@
       };
       return map[key] ?? (t.system ?? "赋役");
     }
+    // 市场、物价与商道：以城市为节点派生运道通达、区域粮价差与商路兴衰。
+    // 出生一次由独立 marketHash 锁定节点通达度与价差，marketStatus 随所在地、货币、家计、
+    // 户籍、民族制度与历史开埠／榷场／统购锚点实时求值，纯资格与措辞分叉、不改四维、历史轨零骰子。
+    function marketHash(seed, worldId, identityId, birthYear, key) {
+      return hashText(String(seed ?? 0) + "|" + String(worldId ?? "") + "|market|" +
+        String(identityId ?? "") + "|" + String(birthYear ?? 0) + "|" + key);
+    }
+    function marketRuleOf(eraId) {
+      const rules = MARKET_DATA.eraRules;
+      return (eraId && rules[eraId]) || rules["now"] || Object.values(rules)[0];
+    }
+    function marketOf(state, seed, worldId, birthPoint) {
+      const rule = marketRuleOf(state.eraId);
+      const h = (key) => marketHash(seed, worldId, state.identityId, state.birthYear, key);
+      const pt = birthPoint || state.location || {};
+      const region = pt.region ?? state.location?.region ?? "";
+      const remote = ["northwest", "southwest", "northeast", "taiwan"].includes(region) ? 1 : 0;
+      const coastal = ["east", "south", "taiwan"].includes(region) ? 1 : 0;
+      const access = Math.min(10, Math.max(1,
+        Math.round(rule.openness * 0.65 + (coastal ? 1 : 0) - (remote ? 1 : 0)) + (h("access") % 3) - 1));
+      const premium = Math.min(10, Math.max(0,
+        Math.round((10 - rule.openness) * 0.5 + (remote ? 3 : 0) - (coastal ? 1 : 0)) + (h("premium") % 3) - 1));
+      return { region, access, premium, priceIndex: 90 + (h("price") % 26),
+        system: rule.system, route: rule.route, rule };
+    }
+    function marketStatus(state) {
+      const flags = new Set();
+      const m = state?.market;
+      if (!m) return { flags, rule: null, access: 0, premium: 0, priceIndex: 100 };
+      const age = state.age ?? 0;
+      const adult = age >= 16;
+      const year = Number.isFinite(state.birthYear) ? state.birthYear + (state.age ?? 0) : null;
+      const r = m.rule ?? marketRuleOf(state.eraId);
+      const region = state.location?.region ?? m.region ?? "";
+      const place = state.location?.place ?? state.world?.world_name ?? "";
+      const es = economyStatus(state).flags;
+      const cf = currencyStatus(state).flags;
+      const hs = hukouStatus(state).flags;
+      const tl = tagLedgerOf(state);
+      const sl = statusLedgerOf(state);
+      const il = ethnicInstLedgerOf(state);
+      const shieldHit = (k) => tl.market.has(k) || (sl.market?.has(k) ?? false) || (il.market?.has(k) ?? false);
+      const fragileHit = (k) => tl.market.has(k) || (sl.market?.has(k) ?? false) || (il.market?.has(k) ?? false);
+      if (shieldHit("市价有缓冲")) flags.add("mkt_shield");
+      if (fragileHit("粮贵先受")) flags.add("mkt_fragile");
+      if (r.monopoly >= 7) flags.add("mkt_monopoly");
+      if (r.toll >= 6) flags.add("mkt_toll");
+      if (state.eraId === "voucher") flags.add("mkt_state_shop");
+      if (["rush", "now"].includes(state.eraId) && r.openness >= 8) flags.add("mkt_online");
+      if (["beisong", "nansong", "yuan", "ming", "qing"].includes(state.eraId) &&
+        !flags.has("mkt_state_shop")) flags.add("mkt_guild");
+      // 市舶司与五口通商：沿海城市 + 历史开埠锚点，零骰子
+      const coastal = ["east", "south", "taiwan"].includes(region);
+      const treatyPorts = ["广州", "厦门", "福州", "宁波", "上海"];
+      const shiboPorts = ["泉州", "广州", "明州", "宁波"];
+      const shibo = coastal && shiboPorts.includes(place) && year !== null &&
+        year >= 960 && year <= 1644 && r.openness >= 7;
+      const treaty = coastal && year !== null && year >= 1842 && r.openness >= 8 &&
+        (treatyPorts.includes(place) || r.openness >= 9);
+      if (shibo || treaty) flags.add("mkt_port");
+      // 边境榷场与互市：边疆 + 特定年代或民族制度在治
+      const frontierRegion = ["northwest", "northeast", "southwest"].includes(region);
+      const frontierEra = ["beisong", "nansong", "yuan", "ming", "qing"].includes(state.eraId);
+      if (frontierRegion && frontierEra && r.monopoly >= 5 && !!ethnicInstOf(state)) flags.add("mkt_frontier");
+      // 灾年／恶性通胀推高粮价
+      if (adult && (es.has("grain_high") || cf.has("cur_hyperinflation") ||
+        (cf.has("cur_inflation") && (es.has("rent_arrears") || flags.has("mkt_fragile"))))) {
+        flags.add("mkt_famine_price");
+      }
+      if (adult && !flags.has("mkt_state_shop") && m.premium >= 6 && m.access >= 4 &&
+        r.openness >= 4) flags.add("mkt_arbitrage");
+      if (adult && !flags.has("mkt_state_shop") && (hs.has("hk_absent") || hs.has("hk_pass"))) {
+        flags.add("mkt_trader");
+      }
+      const smuggleRoll = hashText(String(state.birthYear ?? 0) + "|" + String(state.identityId ?? "") +
+        "|mksmuggle|" + String(age)) % 100;
+      if (adult && flags.has("mkt_toll") && !flags.has("mkt_shield") &&
+        (flags.has("mkt_fragile") || es.has("rent_arrears")) && smuggleRoll < 45) {
+        flags.add("mkt_smuggle");
+      }
+      if (adult && !flags.has("mkt_famine_price") && !flags.has("mkt_smuggle") &&
+        !flags.has("mkt_toll") && m.access >= 5 && (flags.has("mkt_state_shop") || r.monopoly <= 4)) {
+        flags.add("mkt_stable");
+      }
+      return { flags, rule: r, access: m.access, premium: m.premium,
+        priceIndex: Math.round((Number(m.priceIndex) || 100) *
+          (flags.has("mkt_famine_price") ? 1.8 : flags.has("mkt_arbitrage") ? 1.1 : 1)) };
+    }
+    function marketRiskMultiplier(state) {
+      const flags = marketStatus(state).flags;
+      if (!state || (state.age ?? 0) < 16) return 1;
+      if (flags.has("mkt_smuggle")) return 1.2;
+      if (flags.has("mkt_famine_price")) return 1.15;
+      if (flags.has("mkt_trader")) return 1.1;
+      return 1;
+    }
+    function marketTerm(ms, key, state) {
+      const m = state?.market ?? {};
+      const map = {
+        market: m.system ?? "市集", pass: "关津符节", junshu: "均输平准",
+        wujun: "五均官定市价", jinshi: "东西两市", quanshui: "分段榷税",
+        caoshi: "城外草市", hanghui: "行会", shibo: "市舶番货",
+        quechang: "边境榷场", yinjia: "盐引", lijin: "厘金税卡",
+        kouan: "通商口岸", yanghuo: "洋货", tonggou: "统购统销",
+        shuanggui: "计划价与市场价", pifa: "批发市场", dianshang: "网购快递",
+        gujia: "腾贵的粮价", chajia: "两地价差", zoushang: "走商货担",
+        smuggle: "夹带的私货", stable: "照常开市的买卖", route: m.route ?? "运道"
+      };
+      return map[key] ?? (m.system ?? "市集");
+    }
+
+    // 信贷、典当与债务：按时代派生可借渠道与利率，借粮→典当→押田→利滚利→失田抵债逐级升级，
+    // 宗族义庄与官仓低息可截断，单向读取土地／家计／赋役／市场／货币账本，无环、不改四维、历史轨零骰子。
+    function creditHash(seed, worldId, identityId, birthYear, key) {
+      return hashText(String(seed ?? 0) + "|" + String(worldId ?? "") + "|credit|" +
+        String(identityId ?? "") + "|" + String(birthYear ?? 0) + "|" + key);
+    }
+    function creditRuleOf(eraId) {
+      const rules = CREDIT_DATA.eraRules;
+      return (eraId && rules[eraId]) || rules["now"] || Object.values(rules)[0];
+    }
+    function creditOf(state, seed, worldId) {
+      const rule = creditRuleOf(state.eraId);
+      const h = (key) => creditHash(seed, worldId, state.identityId, state.birthYear, key);
+      return { channel: rule.channel, rate: rule.rate, pawn: rule.pawn, usury: rule.usury,
+        relief: rule.relief, bond: rule.bond, creditLine: 80 + (h("line") % 41), rule };
+    }
+    function creditStatus(state) {
+      const flags = new Set();
+      const c = state?.credit;
+      if (!c) return { flags, rule: null, rate: 0, relief: 0 };
+      const age = state.age ?? 0;
+      const adult = age >= 16;
+      const year = Number.isFinite(state.birthYear) ? state.birthYear + (state.age ?? 0) : null;
+      const wealth = state.stats?.wealth ?? 5;
+      const es = economyStatus(state).flags;
+      const ts = taxStatus(state).flags;
+      const ms = marketStatus(state).flags;
+      const ls = landStatus(state).flags;
+      const cs = currencyStatus(state).flags;
+      const tl = tagLedgerOf(state);
+      const sl = statusLedgerOf(state);
+      const il = ethnicInstLedgerOf(state);
+      const shieldHit = (k) => tl.credit.has(k) || (sl.credit?.has(k) ?? false) || (il.credit?.has(k) ?? false);
+      const fragileHit = (k) => tl.credit.has(k) || (sl.credit?.has(k) ?? false) || (il.credit?.has(k) ?? false);
+      if (shieldHit("低息可借")) flags.add("crd_shield");
+      if (fragileHit("易陷高利")) flags.add("crd_fragile");
+      const needRoll = hashText(String(state.birthYear ?? 0) + "|" + String(state.identityId ?? "") +
+        "|crneed|" + String(age)) % 100;
+      const need = adult && (es.has("rent_arrears") || ts.has("tax_arrears") ||
+        cs.has("cur_savings_wiped") ||
+        (ms.has("mkt_famine_price") && wealth <= 5) ||
+        (es.has("stable") && !flags.has("crd_shield") &&
+          needRoll < (flags.has("crd_fragile") ? 22 : 8)));
+      if (need) flags.add("crd_need");
+      // 宗族义庄／官仓低息可截断债务链
+      const reliefOpen = flags.has("crd_shield") ||
+        (c.relief >= 6 && (es.has("clan_buffer") || es.has("econ_shield")));
+      if (need && reliefOpen) flags.add("crd_relief_loan");
+      if (need && !reliefOpen) {
+        if (c.rate <= 3 || c.relief >= 5) flags.add("crd_borrow_grain");
+        if (c.pawn >= 3 && (hashText(String(state.birthYear ?? 0) + "|" + String(state.identityId ?? "") +
+          "|crpawn|" + String(age)) % 100) < 65) flags.add("crd_pawn");
+        if (c.pawn >= 6 && (es.has("rent_arrears") || ts.has("tax_arrears")) &&
+          ls.has("land_sold")) flags.add("crd_pawn_land");
+        if (c.usury >= 7) flags.add("crd_usury");
+        if (flags.has("crd_usury") && (wealth <= 3 || es.has("famine_dire") ||
+          ts.has("tax_surcharge") || ms.has("mkt_famine_price"))) flags.add("crd_compound");
+      }
+      if (flags.has("crd_compound") && (es.has("rent_arrears") || ts.has("tax_arrears"))) {
+        flags.add("crd_foreclose");
+        if (c.usury >= 8 && !es.has("clan_buffer") && !flags.has("crd_shield")) flags.add("crd_bondage");
+        if (["rush", "now"].includes(state.eraId)) flags.add("crd_bankrupt");
+        if (year !== null && year < 1949) flags.add("crd_inherit");
+      }
+      if (flags.has("crd_relief_loan")) {
+        for (const f of ["crd_usury", "crd_compound", "crd_foreclose", "crd_bondage", "crd_bankrupt"]) {
+          flags.delete(f);
+        }
+      }
+      if (adult && !need && (es.has("stable") || flags.has("crd_shield") || c.relief >= 6)) {
+        flags.add("crd_settled");
+      }
+      return { flags, rule: c.rule ?? creditRuleOf(state.eraId), rate: c.rate, relief: c.relief };
+    }
+    function creditRiskMultiplier(state) {
+      const flags = creditStatus(state).flags;
+      if (!state || (state.age ?? 0) < 16) return 1;
+      if (flags.has("crd_bondage")) return 1.3;
+      if (flags.has("crd_foreclose")) return 1.25;
+      if (flags.has("crd_bankrupt")) return 1.2;
+      if (flags.has("crd_compound")) return 1.15;
+      if (flags.has("crd_usury")) return 1.1;
+      return 1;
+    }
+    function creditTerm(cs, key, state) {
+      const c = state?.credit ?? {};
+      const map = {
+        credit: c.channel ?? "借贷", sheqian: "社钱", daisu: "春借秋还的粟",
+        zhiji: "质剂文契", diantian: "押出去的田契", yicang: "义仓低息借谷",
+        qingmiao: "青苗官贷", dianpu: "质库当票", woduo: "羊羔儿息",
+        yinzhi: "印子钱", zhuang: "钱庄借据", maishen: "抵债身契",
+        yizhu: "父辈留下的欠据", nongdai: "合作社农贷", yuzhi: "预支的工分",
+        hunzang: "婚丧抬来的钱", anjie: "按揭", fenqi: "消费分期",
+        xiaodai: "手机网贷", zhongzheng: "展期重整", qingchang: "按期清偿的旧账",
+        shoujin: "赈济截断的债", jilei: "利滚利的旧债", bond: c.bond ?? "抵债"
+      };
+      return map[key] ?? (c.channel ?? "借贷");
+    }
     function conditionsMet(requirements, state) {
       if (!requirements) return true;
       const vy = Number.isFinite(state.birthYear) ? state.birthYear + (state.age ?? 0)
@@ -2673,6 +2889,16 @@
         const cs = currencyStatus(state).flags;
         if ((requirements.require_currency ?? []).some((f) => !cs.has(f))) return false;
         if ((requirements.exclude_currency ?? []).some((f) => cs.has(f))) return false;
+      }
+      if (requirements.require_market || requirements.exclude_market) {
+        const ms = marketStatus(state).flags;
+        if ((requirements.require_market ?? []).some((f) => !ms.has(f))) return false;
+        if ((requirements.exclude_market ?? []).some((f) => ms.has(f))) return false;
+      }
+      if (requirements.require_credit || requirements.exclude_credit) {
+        const cs = creditStatus(state).flags;
+        if ((requirements.require_credit ?? []).some((f) => !cs.has(f))) return false;
+        if ((requirements.exclude_credit ?? []).some((f) => cs.has(f))) return false;
       }
       if (!linkGate(requirements, state)) return false;
       return (requirements.require_tags ?? []).every((tag) => state.tags.includes(tag)) &&
@@ -2896,6 +3122,8 @@
       validateHukou();
       validateCurrency();
       validateTax();
+      validateMarket();
+      validateCredit();
       validateLaw();
       validateMilitary();
       validateHealth();
@@ -3612,8 +3840,9 @@
         assert(TAG_EFFECTS[tag], "账本触手词条不在实效总表：" + tag);
         assert(typeof entry.note === "string" && entry.note.trim(), "账本触手缺少说明：" + tag);
         const books = Object.keys(entry).filter((k) => k !== "note");
-        assert(books.length >= 1 && books.length <= 7 &&
-          books.every((k) => ["econ", "law", "mil", "school", "land", "hukou", "tax", "currency"].includes(k)),
+        assert(books.length >= 1 && books.length <= 9 &&
+          books.every((k) => ["econ", "law", "mil", "school", "land", "hukou", "tax", "currency",
+            "market", "credit"].includes(k)),
           "账本触手须指向已登记的账本：" + tag);
       }
       const econProbe = { birthYear: -624, age: 30, eraId: "chunqiu", stats: { wealth: 4 },
@@ -3703,6 +3932,32 @@
         "容易欠赋未生效");
       assert(taxStatus({ ...taxProbe, tags: ["xiucai"] }).flags.has("tax_exempt"),
         "功名优免未生效");
+      const mktProbe = { birthYear: 1650, age: 30, eraId: "ming", stats: { wealth: 5 },
+        tags: [], location: { place: "泉州", region: "east" },
+        econ: { tenure: "owner", landMu: 10, relief: "" },
+        hukou: hukouOf({ eraId: "ming", birthYear: 1650, identityId: "x", stats: { wealth: 5 } },
+          "s", "w", { place: "泉州", region: "福建" }),
+        currency: currencyOf({ eraId: "ming", birthYear: 1650, identityId: "x", stats: { wealth: 5 } }, "s", "w"),
+        market: marketOf({ eraId: "ming", birthYear: 1650, identityId: "x" }, "s", "w",
+          { place: "泉州", region: "east" }) };
+      assert(!marketStatus({ ...mktProbe, tags: ["poor"] }).flags.has("mkt_shield"),
+        "市价有缓冲探针基准有误");
+      assert(marketStatus({ ...mktProbe, tags: ["wealthy"] }).flags.has("mkt_shield"),
+        "市价有缓冲未生效");
+      assert(marketStatus({ ...mktProbe, tags: ["poor"] }).flags.has("mkt_fragile"),
+        "粮贵先受未生效");
+      assert(!marketStatus({ ...mktProbe, tags: ["poor"] }).flags.has("mkt_famine_price"),
+        "安稳年代不应无端粮价腾贵");
+      const crdProbe = { ...mktProbe,
+        land: landOf({ eraId: "ming" }, "s", "w", null, { landMu: 10 }),
+        tax: taxOf({ eraId: "ming", birthYear: 1650, identityId: "x" }, "s", "w"),
+        credit: creditOf({ eraId: "ming", birthYear: 1650, identityId: "x" }, "s", "w") };
+      assert(!creditStatus({ ...crdProbe, tags: ["poor"] }).flags.has("crd_shield"),
+        "低息可借探针基准有误");
+      assert(creditStatus({ ...crdProbe, tags: ["wealthy"] }).flags.has("crd_shield"),
+        "低息可借未生效");
+      assert(creditStatus({ ...crdProbe, tags: ["poor"] }).flags.has("crd_fragile"),
+        "易陷高利未生效");
       const schProbe = { birthYear: 1052, age: 30, eraId: "beisong", gender: "male",
         stats: { wealth: 5 }, tags: [], school: schoolOf({ birthYear: 1052, eraId: "beisong",
           gender: "male", stats: { wealth: 5 }, tags: [] }, "s", "w") };
@@ -4006,6 +4261,139 @@
       assert(!taxStatus(abolished).flags.has("tax_due") && taxStatus(abolished).burden === 0,
         "2006 后田赋未归零");
       assert(taxRiskMultiplier({ ...base, age: 10 }) === 1, "未成年误抬升赋役风险");
+    }
+    function validateMarket() {
+      const assert = (condition, description) => { if (!condition) throw new Error(description); };
+      const eraIds = new Set(ERA_MACROS.all);
+      const validFlags = new Set(MARKET_DATA.flags ?? []);
+      const rules = MARKET_DATA.eraRules ?? {};
+      assert(Object.keys(rules).length === eraIds.size, "市场时代规则缺少年代");
+      for (const id of eraIds) {
+        const r = rules[id];
+        assert(r && r.system && r.route && r.source && r.note, "市场时代规则缺项：" + id);
+        for (const k of ["monopoly", "toll", "openness"]) {
+          assert(Number.isInteger(r[k]) && r[k] >= 0 && r[k] <= 10, "市场制度强度无效：" + id + " / " + k);
+        }
+      }
+      const events = MARKET_DATA.events ?? [];
+      assert(events.length >= 15, "市场事件池过少");
+      const ids = new Set();
+      const varKeyRe = /\{(market|kin|person|place|year|yearNum|age|era|eraId|ruler|who|city|birthplace|nearCounty|econ|law|mil|health|school|echo|admin|status|ethnicInst|land|hukou|tax|currency|credit)\}/g;
+      for (const ev of events) {
+        assert(typeof ev.id === "string" && ev.id && !ids.has(ev.id), "市场事件 ID 缺失或重复：" + ev.id);
+        ids.add(ev.id);
+        const [lo, hi] = ev.age_range ?? [];
+        assert(Number.isInteger(lo) && Number.isInteger(hi) && lo >= 0 && hi >= lo, "市场事件年龄范围无效：" + ev.id);
+        assert(Number.isFinite(weightOf(ev)) && weightOf(ev) > 0, "市场事件权重无效：" + ev.id);
+        assert(Array.isArray(ev.era_ids) && ev.era_ids.length, "市场事件缺时代范围：" + ev.id);
+        for (const id of ev.era_ids) assert(eraIds.has(id), "市场事件年代无效：" + ev.id + " / " + id);
+        for (const f of [...(ev.require_market ?? []), ...(ev.exclude_market ?? [])]) {
+          assert(validFlags.has(f), "市场事件引用未登记状态：" + ev.id + " / " + f);
+        }
+        for (const forbidden of ["options", "stat_mod", "add_tags", "remove_tags", "marital",
+          "death", "trigger_ending", "move", "choice", "femaleOfficeMode", "kejuMode"]) {
+          assert(ev[forbidden] === undefined, "市场事件不得含互动或副作用字段 " + forbidden + "：" + ev.id);
+        }
+        const raw = String(ev.main ?? "") + String(ev.sub ?? "");
+        const bare = raw.replace(varKeyRe, "");
+        assert(!/\{[a-zA-Z_]+\}/.test(bare), "市场事件文本含未登记变量：" + ev.id);
+        assert(raw.includes("{market}"), "市场事件文本未绑定市场称谓：" + ev.id);
+      }
+      // 派生确定性：城市节点通达度与区域价差同种子逐字节一致
+      const probe = { eraId: "nansong", birthYear: 1200, identityId: "shi_m" };
+      const pt = { place: "泉州", region: "east" };
+      const a = marketOf(probe, "seed-1", "slot_113", pt);
+      const b = marketOf(probe, "seed-1", "slot_113", pt);
+      assert(JSON.stringify(a) === JSON.stringify(b), "市场派生不确定");
+      assert(a.system === MARKET_DATA.eraRules.nansong.system && a.access >= 1 && a.access <= 10,
+        "市场派生与时代／通达度不符");
+      // 通口岸、统购统销、粮价腾贵、区域差价与风险探针
+      const port = { ...probe, age: 30, stats: { wealth: 5 }, tags: [],
+        location: pt, econ: { tenure: "owner", landMu: 6, relief: "" },
+        currency: currencyOf({ eraId: "nansong", birthYear: 1200, identityId: "x", stats: { wealth: 5 } }, "s", "w"),
+        hukou: hukouOf({ eraId: "nansong", birthYear: 1200, identityId: "x", stats: { wealth: 5 } }, "s", "w", pt),
+        market: a };
+      assert(marketStatus(port).flags.has("mkt_port"), "南宋泉州未识别市舶口岸");
+      const voucher = { ...port, eraId: "voucher", birthYear: 1965, age: 30, location: { place: "西安", region: "northwest" },
+        market: marketOf({ eraId: "voucher", birthYear: 1965, identityId: "x" }, "s", "w",
+          { place: "西安", region: "northwest" }) };
+      assert(marketStatus(voucher).flags.has("mkt_state_shop"), "统购统销未识别");
+      const famine = { ...port, econ: { tenure: "owner", landMu: 6, relief: "" },
+        birthYear: 1610, age: 30, eraId: "ming",
+        market: marketOf({ eraId: "ming", birthYear: 1610, identityId: "x" }, "s", "w", pt) };
+      assert(marketStatus(famine).flags.has("mkt_famine_price") && marketRiskMultiplier(famine) === 1.15,
+        "明末灾年粮价腾贵未进市场账本与风险");
+      assert(marketStatus({ ...port, tags: ["wealthy"] }).flags.has("mkt_shield"), "市价有缓冲未生效");
+      assert(marketStatus({ ...port, tags: ["poor"] }).flags.has("mkt_fragile"), "粮贵先受未生效");
+      assert(marketRiskMultiplier({ ...port, age: 10 }) === 1, "未成年误抬升市场风险");
+    }
+    function validateCredit() {
+      const assert = (condition, description) => { if (!condition) throw new Error(description); };
+      const eraIds = new Set(ERA_MACROS.all);
+      const validFlags = new Set(CREDIT_DATA.flags ?? []);
+      const rules = CREDIT_DATA.eraRules ?? {};
+      assert(Object.keys(rules).length === eraIds.size, "信贷时代规则缺少年代");
+      for (const id of eraIds) {
+        const r = rules[id];
+        assert(r && r.channel && r.bond && r.source && r.note, "信贷时代规则缺项：" + id);
+        for (const k of ["rate", "pawn", "usury", "relief"]) {
+          assert(Number.isInteger(r[k]) && r[k] >= 0 && r[k] <= 10, "信贷制度强度无效：" + id + " / " + k);
+        }
+      }
+      const events = CREDIT_DATA.events ?? [];
+      assert(events.length >= 15, "信贷事件池过少");
+      const ids = new Set();
+      const varKeyRe = /\{(credit|kin|person|place|year|yearNum|age|era|eraId|ruler|who|city|birthplace|nearCounty|econ|law|mil|health|school|echo|admin|status|ethnicInst|land|hukou|tax|currency|market)\}/g;
+      for (const ev of events) {
+        assert(typeof ev.id === "string" && ev.id && !ids.has(ev.id), "信贷事件 ID 缺失或重复：" + ev.id);
+        ids.add(ev.id);
+        const [lo, hi] = ev.age_range ?? [];
+        assert(Number.isInteger(lo) && Number.isInteger(hi) && lo >= 0 && hi >= lo, "信贷事件年龄范围无效：" + ev.id);
+        assert(Number.isFinite(weightOf(ev)) && weightOf(ev) > 0, "信贷事件权重无效：" + ev.id);
+        assert(Array.isArray(ev.era_ids) && ev.era_ids.length, "信贷事件缺时代范围：" + ev.id);
+        for (const id of ev.era_ids) assert(eraIds.has(id), "信贷事件年代无效：" + ev.id + " / " + id);
+        for (const f of [...(ev.require_credit ?? []), ...(ev.exclude_credit ?? [])]) {
+          assert(validFlags.has(f), "信贷事件引用未登记状态：" + ev.id + " / " + f);
+        }
+        for (const forbidden of ["options", "stat_mod", "add_tags", "remove_tags", "marital",
+          "death", "trigger_ending", "move", "choice", "femaleOfficeMode", "kejuMode"]) {
+          assert(ev[forbidden] === undefined, "信贷事件不得含互动或副作用字段 " + forbidden + "：" + ev.id);
+        }
+        const raw = String(ev.main ?? "") + String(ev.sub ?? "");
+        const bare = raw.replace(varKeyRe, "");
+        assert(!/\{[a-zA-Z_]+\}/.test(bare), "信贷事件文本含未登记变量：" + ev.id);
+        assert(raw.includes("{credit}"), "信贷事件文本未绑定信贷称谓：" + ev.id);
+      }
+      // 派生确定性：可借渠道与利率同种子逐字节一致
+      const probe = { eraId: "ming", birthYear: 1600, identityId: "shi_m" };
+      const a = creditOf(probe, "seed-1", "slot_113");
+      const b = creditOf(probe, "seed-1", "slot_113");
+      assert(JSON.stringify(a) === JSON.stringify(b), "信贷派生不确定");
+      assert(a.channel === CREDIT_DATA.eraRules.ming.channel && a.usury >= 7 && a.creditLine >= 80,
+        "信贷派生与时代不符");
+      // 借粮→典当→利滚利→失田抵债、义庄低息截断与风险探针
+      const pt = { place: "泉州", region: "east" };
+      const base = { birthYear: 1630, age: 30, eraId: "ming", stats: { wealth: 2 }, tags: ["poor"],
+        location: pt, econ: { tenure: "owner", landMu: 8, relief: "" },
+        kin: { clan: "weak", siblings: [] },
+        currency: currencyOf({ eraId: "ming", birthYear: 1630, identityId: "x", stats: { wealth: 2 } }, "s", "w"),
+        hukou: hukouOf({ eraId: "ming", birthYear: 1630, identityId: "x", stats: { wealth: 2 } }, "s", "w", pt),
+        market: marketOf({ eraId: "ming", birthYear: 1630, identityId: "x" }, "s", "w", pt),
+        land: landOf({ eraId: "ming" }, "s", "w", null, { landMu: 8 }),
+        tax: taxOf({ eraId: "ming", birthYear: 1630, identityId: "x" }, "s", "w"),
+        credit: creditOf({ eraId: "ming", birthYear: 1630, identityId: "x" }, "s", "w") };
+      const dire = { ...base, econ: { tenure: "owner", landMu: 8, relief: "" },
+        birthYear: 1610, age: 30 };
+      const cf = creditStatus(dire).flags;
+      assert(cf.has("crd_need") && cf.has("crd_usury") && cf.has("crd_compound") &&
+        (cf.has("crd_foreclose") || cf.has("crd_bondage")), "明末荒岁债务阶梯未滚到失田抵债");
+      assert(creditRiskMultiplier(dire) >= 1.15, "债务滚雪球未抬升风险");
+      const shield = { ...dire, tags: ["wealthy"] };
+      assert(creditStatus(shield).flags.has("crd_relief_loan") &&
+        !creditStatus(shield).flags.has("crd_bondage"), "低息渠道未截断债务链");
+      assert(creditStatus({ ...base, tags: ["wealthy"] }).flags.has("crd_shield"), "低息可借未生效");
+      assert(creditStatus({ ...base, tags: ["poor"] }).flags.has("crd_fragile"), "易陷高利未生效");
+      assert(creditRiskMultiplier({ ...base, age: 10 }) === 1, "未成年误抬升信贷风险");
     }
     function validateLand() {
       const assert = (condition, description) => { if (!condition) throw new Error(description); };
@@ -4724,6 +5112,8 @@
         this.playerState.hukou = hukouOf(this.playerState, this.seed, world.world_id, birthPoint);
         this.playerState.currency = currencyOf(this.playerState, this.seed, world.world_id);
         this.playerState.tax = taxOf(this.playerState, this.seed, world.world_id);
+        this.playerState.market = marketOf(this.playerState, this.seed, world.world_id, birthPoint);
+        this.playerState.credit = creditOf(this.playerState, this.seed, world.world_id);
         this.playerState.law = lawOf(this.playerState);
         this.playerState.mil = militaryOf(this.playerState);
         this.playerState.health = healthOf(this.playerState, this.seed, world.world_id);
@@ -4868,7 +5258,7 @@
         const tags = st.tags ?? [];
         m *= effectOf(tags, "risk", "product");
         const ill = MORTALITY.illnessTags.filter((tag) => tags.includes(tag)).length;
-        return m * Math.min(3, 1 + ill * 0.35) * econRiskMultiplier(st) * lawRiskMultiplier(st) * milRiskMultiplier(st) * healthRiskMultiplier(st) * landRiskMultiplier(st) * hukouRiskMultiplier(st) * taxRiskMultiplier(st) * currencyRiskMultiplier(st);
+        return m * Math.min(3, 1 + ill * 0.35) * econRiskMultiplier(st) * lawRiskMultiplier(st) * milRiskMultiplier(st) * healthRiskMultiplier(st) * landRiskMultiplier(st) * hukouRiskMultiplier(st) * taxRiskMultiplier(st) * currencyRiskMultiplier(st) * marketRiskMultiplier(st) * creditRiskMultiplier(st);
       }
       baseDeathRisk(rule, age) {
         if (age <= 4) return rule.infant;
@@ -4988,7 +5378,7 @@
         const ar = this.accidentRandom();
         const luckyMul = tags.includes("lucky") ? 0.6 : 1;
         let risk = (age <= 9 ? rule.child : age < 20 ? rule.youth : age < 55 ? rule.adult : rule.elder) *
-          luckyMul * econRiskMultiplier(st) * lawRiskMultiplier(st) * milRiskMultiplier(st) * healthRiskMultiplier(st) * landRiskMultiplier(st) * hukouRiskMultiplier(st) * taxRiskMultiplier(st) * currencyRiskMultiplier(st);
+          luckyMul * econRiskMultiplier(st) * lawRiskMultiplier(st) * milRiskMultiplier(st) * healthRiskMultiplier(st) * landRiskMultiplier(st) * hukouRiskMultiplier(st) * taxRiskMultiplier(st) * currencyRiskMultiplier(st) * marketRiskMultiplier(st) * creditRiskMultiplier(st);
         if (ar() < risk) {
           const ev = this.pickAccident(st, ar);
           if (ev) return ev;
@@ -5624,6 +6014,66 @@
           vars: { tax: term } } };
       }
 
+      // 独立 marketRandom：从 seed 派生，不扰动任何主随机流
+      marketRandom() {
+        let n = 0;
+        const base = this.seed + "|market_event|" + (this.historyCtx?.birthYear ?? 0) + "|" + this.playerState.age;
+        return () => (hashText(base + "|" + (n++)) % 1000000) / 1000000;
+      }
+      // 市场白描事件：一年至多一条、无选项无好感无数值加成，
+      // 按「市场状态 × 城市节点 × 时代 × 年龄」筛选，独立哈希派生，历史轨零骰子。
+      planMarketEvent() {
+        const st = this.playerState;
+        if (!st?.market) return null;
+        const year = Number.isFinite(st.birthYear) ? st.birthYear + (st.age ?? 0)
+          : (this.historyCtx?.birthYear ?? 0) + (st.age ?? 0);
+        const mr = this.marketRandom();
+        const cands = MARKET_DATA.events.filter((ev) =>
+          !st.triggeredEvents.includes(ev.id) &&
+          st.age >= ev.age_range[0] && st.age <= ev.age_range[1] &&
+          ev.era_ids.includes(st.eraId) &&
+          (ev.min_year == null || year >= ev.min_year) &&
+          (ev.max_year == null || year <= ev.max_year) &&
+          conditionsMet(ev, st) &&
+          mr() * 1000 < (ev.weight ?? 40));
+        if (!cands.length) return null;
+        const chosen = cands[0];
+        const term = marketTerm(marketStatus(st), chosen.market_var, st);
+        return { source: "auto", event: { ...chosen, type: "auto", title: chosen.title,
+          age_range: chosen.age_range, weight: 100, stat_mod: {}, add_tags: [],
+          vars: { market: term } } };
+      }
+
+      // 独立 creditRandom：从 seed 派生，不扰动任何主随机流
+      creditRandom() {
+        let n = 0;
+        const base = this.seed + "|credit_event|" + (this.historyCtx?.birthYear ?? 0) + "|" + this.playerState.age;
+        return () => (hashText(base + "|" + (n++)) % 1000000) / 1000000;
+      }
+      // 信贷白描事件：一年至多一条、无选项无好感无数值加成，
+      // 按「债务阶梯 × 时代 × 年龄」筛选，独立哈希派生，历史轨零骰子。
+      planCreditEvent() {
+        const st = this.playerState;
+        if (!st?.credit) return null;
+        const year = Number.isFinite(st.birthYear) ? st.birthYear + (st.age ?? 0)
+          : (this.historyCtx?.birthYear ?? 0) + (st.age ?? 0);
+        const cr = this.creditRandom();
+        const cands = CREDIT_DATA.events.filter((ev) =>
+          !st.triggeredEvents.includes(ev.id) &&
+          st.age >= ev.age_range[0] && st.age <= ev.age_range[1] &&
+          ev.era_ids.includes(st.eraId) &&
+          (ev.min_year == null || year >= ev.min_year) &&
+          (ev.max_year == null || year <= ev.max_year) &&
+          conditionsMet(ev, st) &&
+          cr() * 1000 < (ev.weight ?? 40));
+        if (!cands.length) return null;
+        const chosen = cands[0];
+        const term = creditTerm(creditStatus(st), chosen.credit_var, st);
+        return { source: "auto", event: { ...chosen, type: "auto", title: chosen.title,
+          age_range: chosen.age_range, weight: 100, stat_mod: {}, add_tags: [],
+          vars: { credit: term } } };
+      }
+
       // 独立 lawRandom：从 seed 派生，不扰动任何主随机流
       lawRandom() {
         let n = 0;
@@ -5895,6 +6345,10 @@
         if (currencyStep) this.yearQueue.push(currencyStep);
         const taxStep = this.planTaxEvent();
         if (taxStep) this.yearQueue.push(taxStep);
+        const marketStep = this.planMarketEvent();
+        if (marketStep) this.yearQueue.push(marketStep);
+        const creditStep = this.planCreditEvent();
+        if (creditStep) this.yearQueue.push(creditStep);
         const lawStep = this.planLawEvent();
         if (lawStep) this.yearQueue.push(lawStep);
         const milStep = this.planMilitaryEvent();
@@ -6103,6 +6557,16 @@
     // 更新日志：新版本写在最前面，CHANGELOG[0] 即首页显示的当前版本。
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
+      {
+        version: "v1.82",
+        date: "2026-12-26",
+        title: "经济全链条 · 市场物价商道与信贷典当债务",
+        points: [
+          "新增第 42 块 market-data：28 时代市集形态、运道与官营专卖／厘金／市舶／榷场／统购口径逐代考据，以城市节点派生运道通达度与区域粮布盐铁价差；市舶开埠、边境榷场、统购统销、灾年粮贵与区域套利按历史锚点零骰子兑现，区域差价驱动走商贩卖与在途户籍，23 条白描由独立 marketRandom 派生，{market} 可点开「市场」详情卡，marketRiskMultiplier 接进死亡检定。",
+          "新增第 43 块 credit-data：28 时代可借渠道与利率（社钱互助、质剂倍息、义仓低息、质库典当、斡脱羊羔息、印子钱、农贷信用社、按揭与网络分期），按借贷阶梯逐级升级——借粮→典当→押田→利滚利→失田抵债／卖身／债务继承；宗族义庄与官仓低息可截断债务链，22 条白描由独立 creditRandom 派生，{credit} 可点开「信贷」详情卡，creditRiskMultiplier 接进死亡检定。",
+          "两块与土地、户籍、赋役、货币、家计单向成链无环：粮价随银贵与灾年腾贵、债务随欠赋与卖田升级；conditionsMet 增 require_market／exclude_market／require_credit／exclude_credit；statusLedgerOf 与 ethnicInstLedgerOf 扩入市场与信贷两键；TAG_LEDGER 扩入市价与借贷触手并补声明必消费探针；validateMarket／validateCredit 焊死 28 时代、状态门槛、变量绑定、派生确定性与截断校验，两块不进 lifeCheckpoint，旧存档缺省容忍、不改四维、不耗主随机流、历史轨零骰子。"
+        ]
+      },
       {
         version: "v1.81",
         date: "2026-12-26",
@@ -7112,11 +7576,11 @@
     const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
     const text = escapeHtml;
-    const VAR_TOKEN = /\{(from|to|place|year|yearNum|age|era|eraId|ruler|who|city|birthplace|nearCounty|beast|beastVerb|dispute|person|kin|econ|law|mil|health|school|echo|admin|status|ethnicInst|land|hukou|currency|tax)\}/g;
+    const VAR_TOKEN = /\{(from|to|place|year|yearNum|age|era|eraId|ruler|who|city|birthplace|nearCounty|beast|beastVerb|dispute|person|kin|econ|law|mil|health|school|echo|admin|status|ethnicInst|land|hukou|currency|tax|market|credit)\}/g;
     const VAR_KIND = { from: "place", to: "place", place: "place", city: "place", birthplace: "place",
       nearCounty: "place", beast: "peril", beastVerb: "peril", dispute: "dispute",
       year: "time", yearNum: "time", age: "time", ruler: "person", who: "person", person: "person", kind: "time", year: "time", age: "time", ruler: "person", who: "person", person: "person", era: "era", eraId: "era", kin: "kin", econ: "econ", law: "law", mil: "mil", health: "health", school: "school", echo: "echo", admin: "admin", status: "status", ethnicInst: "ethnicInst", land: "land", hukou: "hukou",
-      currency: "currency", tax: "tax" };
+      currency: "currency", tax: "tax", market: "market", credit: "credit" };
     const yearLabelOf = (y) => Number.isFinite(y) ? (y < 0 ? "公元前 " + Math.abs(y) + " 年" : "公元 " + y + " 年") : "";
     let ENTITY_INDEX = null;
     function varLinkHtml(label, kind, info) {
@@ -7257,6 +7721,16 @@
         }
         if (key === "tax") {
           out += varLinkHtml(String(val ?? "赋役"), "tax", { kind: "tax", label: String(val ?? "赋役") });
+          last = match.index + match[0].length;
+          continue;
+        }
+        if (key === "market") {
+          out += varLinkHtml(String(val ?? "市集"), "market", { kind: "market", label: String(val ?? "市集") });
+          last = match.index + match[0].length;
+          continue;
+        }
+        if (key === "credit") {
+          out += varLinkHtml(String(val ?? "借贷"), "credit", { kind: "credit", label: String(val ?? "借贷") });
           last = match.index + match[0].length;
           continue;
         }
@@ -7539,6 +8013,64 @@
           if (t.rule?.source) lines.push(line("史料依据 · ", t.rule.source));
           if (t.rule?.note) lines.push(line("时代风貌 · ", t.rule.note));
         }
+      } else if (info.kind === "market") {
+        title.textContent = "市场 · " + (info.label ?? "市集");
+        const st = game.playerState;
+        if (st?.market) {
+          const ms = marketStatus(st);
+          const m = st.market;
+          lines.push(line("市集形态 · ", m.system ?? ""));
+          lines.push(line("运道通达 · ", "约 " + ms.access + " 分（" + (m.route ?? "") + "）"));
+          lines.push(line("区域价差 · ", "约 " + ms.premium + " 分" +
+            (ms.flags.has("mkt_arbitrage") ? "（足以跑一趟贩运）" : "（贩运无利）")));
+          lines.push(line("粮价指数 · ", "约 " + ms.priceIndex + "（常年作百）"));
+          const chain = [];
+          if (ms.flags.has("mkt_monopoly")) chain.push("官营专卖");
+          if (ms.flags.has("mkt_toll")) chain.push("关津重征");
+          if (ms.flags.has("mkt_port")) chain.push("开埠市舶");
+          if (ms.flags.has("mkt_frontier")) chain.push("边境榷场");
+          if (ms.flags.has("mkt_guild")) chain.push("行会议价");
+          if (ms.flags.has("mkt_state_shop")) chain.push("统购统销");
+          if (ms.flags.has("mkt_online")) chain.push("网购物流");
+          if (ms.flags.has("mkt_famine_price")) chain.push("粮价腾贵");
+          if (ms.flags.has("mkt_trader")) chain.push("走商在途");
+          if (ms.flags.has("mkt_smuggle")) chain.push("夹带走私");
+          if (ms.flags.has("mkt_stable")) chain.push("买卖如常");
+          if (chain.length) lines.push(line("此刻 · ", chain.join(" → ")));
+          if (ms.flags.has("mkt_shield")) lines.push(line("状态牵动 · ", "市价有缓冲，粮贵不易伤本"));
+          if (ms.flags.has("mkt_fragile")) lines.push(line("状态牵动 · ", "粮贵先受，一涨价便先紧了嚼谷"));
+          if (m.rule?.source) lines.push(line("史料依据 · ", m.rule.source));
+          if (m.rule?.note) lines.push(line("时代风貌 · ", m.rule.note));
+        }
+      } else if (info.kind === "credit") {
+        title.textContent = "信贷 · " + (info.label ?? "借贷");
+        const st = game.playerState;
+        if (st?.credit) {
+          const cs = creditStatus(st);
+          const c = st.credit;
+          lines.push(line("可借渠道 · ", c.channel ?? ""));
+          lines.push(line("息银轻重 · ", c.rate >= 6 ? "重利盘剥" : c.rate >= 3 ? "常例取息" : "低息或互助"));
+          lines.push(line("典当风气 · ", c.pawn >= 6 ? "当铺遍市、田契可质" : c.pawn >= 3 ? "衣物可质" : "少有典当"));
+          lines.push(line("低息救济 · ", c.relief >= 6 ? "义庄官仓可截断债务" : c.relief >= 4 ? "间有赒济" : "几无官赒"));
+          lines.push(line("抵债形态 · ", c.bond ?? "无"));
+          const chain = [];
+          if (cs.flags.has("crd_borrow_grain")) chain.push("借粮救急");
+          if (cs.flags.has("crd_pawn")) chain.push("典当衣物");
+          if (cs.flags.has("crd_pawn_land")) chain.push("押出田契");
+          if (cs.flags.has("crd_usury")) chain.push("高利抽息");
+          if (cs.flags.has("crd_compound")) chain.push("利滚利");
+          if (cs.flags.has("crd_foreclose")) chain.push("失田抵债");
+          if (cs.flags.has("crd_bondage")) chain.push("卖身抵债");
+          if (cs.flags.has("crd_inherit")) chain.push("债务继承");
+          if (cs.flags.has("crd_bankrupt")) chain.push("破产入征信");
+          if (cs.flags.has("crd_relief_loan")) chain.push("低息截断");
+          if (cs.flags.has("crd_settled")) chain.push("按期清偿");
+          if (chain.length) lines.push(line("此刻 · ", chain.join(" → ")));
+          if (cs.flags.has("crd_shield")) lines.push(line("状态牵动 · ", "低息可借，荒岁也不至滚进重利"));
+          if (cs.flags.has("crd_fragile")) lines.push(line("状态牵动 · ", "易陷高利，一笔借粮便能牵出田契"));
+          if (c.rule?.source) lines.push(line("史料依据 · ", c.rule.source));
+          if (c.rule?.note) lines.push(line("时代风貌 · ", c.rule.note));
+        }
       } else if (info.kind === "law") {
         title.textContent = "律法 · " + (info.label ?? "礼法");
         const st = game.playerState;
@@ -7659,7 +8191,7 @@
         }
         const ledger = Object.entries(so.rule?.ledger ?? {}).map(([k, v]) =>
           ({ school: "求学", law: "律法", mil: "兵役", econ: "家计", land: "土地", hukou: "户籍",
-             currency: "货币", tax: "赋役" })[k] + "：" + v);
+             currency: "货币", tax: "赋役", market: "市场", credit: "信贷" })[k] + "：" + v);
         if (ledger.length) lines.push(line("牵动账本 · ", ledger.join(" · ")));
         if (st?.status?.via) lines.push(line("此名由来 · ", st.status.via +
           (st.status.year ? "（" + historyYearText(st.status.year) + "年）" : "")));
@@ -8762,7 +9294,7 @@ const mapRegions = [
     }
 
     function lifeCheckpoint(life, withGeo = false) {
-      const state = withGeo ? (({ kin, econ, land, hukou, currency, tax, law, mil, health, school, admin, status, echoQueue, echoFired, ...rest }) => rest)(life.playerState) : (({ location, visited, eraId, identityId, kin, econ, land, hukou, currency, tax, law, mil, health, school, admin, status, echoQueue, echoFired, ...rest }) => rest)(life.playerState);
+      const state = withGeo ? (({ kin, econ, land, hukou, currency, tax, market, credit, law, mil, health, school, admin, status, echoQueue, echoFired, ...rest }) => rest)(life.playerState) : (({ location, visited, eraId, identityId, kin, econ, land, hukou, currency, tax, market, credit, law, mil, health, school, admin, status, echoQueue, echoFired, ...rest }) => rest)(life.playerState);
       const json = JSON.stringify([life.phase, state, life.currentEvent?.event?.id,
         life.currentEvent?.source, life.ending?.id, life.identity.id, life.trait.id]);
       let hash = 2166136261;
