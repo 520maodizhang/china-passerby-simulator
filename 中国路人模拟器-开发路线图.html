@@ -167,6 +167,19 @@
   .papers li b{color:var(--ink)}
   .papers li a{word-break:break-all;font-size:.8rem}
 
+  /* ===== 中国史机制缺口 ===== */
+  .gap-lead{background:var(--paper);border:1px solid var(--border);border-radius:15px;padding:18px 22px;margin-bottom:22px;box-shadow:0 3px 14px rgba(46,34,94,.045)}
+  .gap-lead p{margin:0 0 10px;font-size:.93rem;color:#3b3552}
+  .gap-lead p:last-child{margin-bottom:0}
+  .gap-lead b{color:var(--ink)}
+  .plan .gap-line{display:grid;gap:5px;margin-top:9px;padding-top:9px;border-top:1px dashed var(--border)}
+  .plan .gap-line div{font-size:.855rem;color:#3b3552;line-height:1.62}
+  .plan .gap-line em{font-style:normal;font-weight:800;color:var(--purple-deep);margin-right:6px}
+  .gap-order{background:var(--paper);border:1px solid var(--border);border-radius:15px;padding:18px 22px;margin-top:18px}
+  .gap-order h3{font-size:1.02rem;font-weight:800;margin:0 0 10px}
+  .gap-order ol{margin:0;padding-left:22px;display:grid;gap:6px;font-size:.89rem;color:#3b3552}
+  .gap-order code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84em;background:var(--purple-soft);color:var(--purple-deep);padding:1px 5px;border-radius:4px}
+
   footer{margin-top:52px;padding:28px 24px 40px;text-align:center;color:var(--muted);font-size:.84rem}
   footer b{color:var(--purple-deep)}
   footer .line{width:44px;height:3px;border-radius:2px;background:var(--gold-edge);margin:0 auto 14px}
@@ -216,12 +229,13 @@
     <h1>中国路人模拟器<br><span>开发路线图</span></h1>
     <p class="sub">从一张中国地图出发，把 389 座城市、二十个时代和无数个普通人的一生，装进一场投胎抽奖里。</p>
     <div class="meta">
-      <span class="chip">当前版本 <b>v1.79</b></span>
-      <span class="chip">更新于 <b>2026-12-25</b></span>
+      <span class="chip">当前版本 <b>v1.81</b></span>
+      <span class="chip">更新于 <b>2026-12-26</b></span>
       <span class="chip">形态 <b>单文件 HTML</b></span>
       <span class="chip">制作者 <b>Flashover</b></span>
     </div>
     <a class="hero-link" href="#toc" style="margin-left:18px">查看目录 →</a>
+    <a class="hero-link" href="#gap" style="margin-left:18px">中国史机制缺口 →</a>
     <a class="hero-link" href="#keju-glance" style="margin-left:18px">科举历史速览 · 605—1905 →</a>
     <a class="hero-link" href="https://www.workbuddy.cn/space/d/SC65E5cSHM6NAvzHESDW3C" target="_blank" rel="noopener" style="margin-left:18px">打开模拟器成品 →</a>
   </div>
@@ -232,15 +246,17 @@
   <nav class="toc" id="toc" aria-label="路线图目录">
     <div class="toc-head">
       <h2>目录</h2>
-      <span>点选直达 · 全书六个板块</span>
+      <span>点选直达 · 全书七个板块</span>
     </div>
     <div class="toc-grid">
-      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M79 全部里程碑，按时间正序</span></span></a>
+      <a class="toc-item" href="#done"><span class="toc-no">01</span><span><span class="toc-t">已经做完的事</span><span class="toc-d">M1—M83 全部里程碑，按时间正序</span></span></a>
       <a class="toc-item" href="#todo"><span class="toc-no">02</span><span><span class="toc-t">未来开发计划</span><span class="toc-d">P0 核心缺口 / P1 体验深化 / P2 系统完善 / P3 下一阶段主线 / 纲 因果串联随行</span></span></a>
       <a class="toc-item" href="#trait-mech"><span class="toc-no">03</span><span><span class="toc-t">初始词条 · 现在怎么跑的</span><span class="toc-d">从抽取、词条池到展示的完整链路</span></span></a>
       <a class="toc-item" href="#identity-research"><span class="toc-no">04</span><span><span class="toc-t">中国人身份谱系 · 考据</span><span class="toc-d">四民、门阀、良贱、户籍与参考文献</span></span></a>
       <a class="toc-item" href="#history-track"><span class="toc-no">05</span><span><span class="toc-t">历史事件系统 · 三层轨道</span><span class="toc-d">时代轨、历史事件与个人事件的分工</span></span></a>
       <a class="toc-item" href="#keju-glance"><span class="toc-no">06</span><span><span class="toc-t">科举历史速览 · 605—1905</span><span class="toc-d">十五分期、十六科与入仕三途</span></span></a>
+      <a class="toc-item" href="#gap"><span class="toc-no">07</span><span><span class="toc-t">中国史机制缺口 · 下一阶段主线</span><span class="toc-d">从史学出发：户籍、土地、宗族、经济全链条、官僚易代与岁时人口</span></span></a>
+
     </div>
     <div class="toc-jump">
       <span>里程碑速查：</span>
@@ -271,6 +287,13 @@
       <a href="#m77">M77 身份变动 · 名分化</a>
       <a href="#m78">M78 民族制度 DLC · 特殊朝代特殊对待</a>
       <a href="#m79">M79 历史事件系统深化 · 近地抉择与身份分档</a>
+      <a href="#m80">M80 土地制度与人地关系</a>
+      <a href="#m81">M81 户籍与人身控制</a>
+      <a href="#g0">G0 底层结构</a>
+      <a href="#g-econ">G1 经济全链条</a>
+      <a href="#g-state">G2 国家与官僚</a>
+      <a href="#g-life">G3 时间与身体</a>
+      <a href="#g-texture">G4 内容与落点</a>
     </div>
   </nav>
 
@@ -287,7 +310,7 @@
     <div class="sec-head">
       <span class="no">01 / DONE</span>
       <h2>已经做完的事</h2>
-      <span class="desc">七十九个里程碑 M1—M79，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族账本；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63—M66 为 P3 家族账本、排行因果、双生／计划生育政策锚点与双生夭折归「你」，M67 为生计与赋役家计账本，M68 把家计因果接进死亡风险权重，M69 落地律法与刑责礼法账本，M70 把礼法资格接进死亡检定，M71 落地兵役与军功，M72 把家计／律法／兵役三块账本挂进「纲」的状态词条实效，M73 落地医疫与求医，M74 落地求学阶梯与二十六中选官制度，M75 落地二生三回响与三生万物事件联系网，M76 落地地理沿革与各朝各代地方管理制度，M77 落地身份变动 · 名分化，M78 落地民族制度 DLC（辽南北面官／金猛安谋克／元四等人制／明土司改土归流／清旗民分治），M79 落地历史事件系统深化（近地身份分档抉择／远地只冲击）</span>
+      <span class="desc">八十三个里程碑 M1—M83，从换一张地图到女性婚嫁、科举设计、民族地域分层、意外死亡史考据、历史人物浅互动与家族账本；M59—M61 为意外死亡专题，M62 为历史人物浅互动，M63—M66 为 P3 家族账本、排行因果、双生／计划生育政策锚点与双生夭折归「你」，M67 为生计与赋役家计账本，M68 把家计因果接进死亡风险权重，M69 落地律法与刑责礼法账本，M70 把礼法资格接进死亡检定，M71 落地兵役与军功，M72 把家计／律法／兵役三块账本挂进「纲」的状态词条实效，M73 落地医疫与求医，M74 落地求学阶梯与二十六中选官制度，M75 落地二生三回响与三生万物事件联系网，M76 落地地理沿革与各朝各代地方管理制度，M77 落地身份变动 · 名分化，M78 落地民族制度 DLC（辽南北面官／金猛安谋克／元四等人制／明土司改土归流／清旗民分治），M79 落地历史事件系统深化（近地身份分档抉择／远地只冲击），M80 落地土地制度与人地关系，M81 落地户籍与人身控制，M82 落地赋役与财政传导，M83 落地货币与购买力</span>
     </div>
 
     <div class="timeline">
@@ -1029,6 +1052,38 @@
             <li><b>纯净与校验</b>：剧情线不授功名与命硬标签、不碰四维天赋式加成、不耗主随机流、不改历史轨、日志与主卡不暴露轨道标签；<code>validateHistoryChoice</code> 焊死四档六类齐全、文本无残词、四维字段合法与近地／远地／年龄／性别门槛探针，旧存档缺省容忍。</li>
           </ul>
         </div>
+        <div class="card" id="m80">
+          <div class="ms-top"><h3>土地制度与人地关系</h3><span class="tag done">已完成</span><span class="tag milestone">M80</span></div>
+          <ul class="ms-list">
+            <li><b>第 38 块 land-data</b>：28 时代土地制度与产权形态（井田、授田、名田、均田、不抑兼并、鱼鳞图册、土改、承包与三权分置），逐代写明承继口径、析产强度、兼并之势与授田／征地机会，附史料依据。</li>
+            <li><b>跨代流转机制</b>：出生一次由独立 <code>landHash</code> 派生初始田产，与 <code>econ.landMu</code> 自洽；<code>landStatus</code> 实时求值诸子均分摊薄、豪强逼佃、灾年卖田、授田得田、城镇化征地与无地状态，<code>landRiskMultiplier</code> 接进年度与意外死亡检定。</li>
+            <li><b>白描与校验</b>：20 条白描由独立 <code>landRandom</code> 派生，一年至多一条、无选项无好感无数值加成，<code>{land}</code> 可点开「土地」详情卡；<code>validateLand</code> 焊死 28 时代、状态门槛、变量绑定、派生确定性与风险分叉，不进 <code>lifeCheckpoint</code>，旧存档缺省容忍。</li>
+          </ul>
+        </div>
+        <div class="card" id="m81">
+          <div class="ms-top"><h3>户籍与人身控制</h3><span class="tag done">已完成</span><span class="tag milestone">M81</span></div>
+          <ul class="ms-list">
+            <li><b>第 39 块 hukou-data</b>：28 时代户籍与人身控制（编户齐民、黄白籍土断、籍帐过所、主户客户保甲、诸色户计、黄册路引、旗民分籍、城乡二元与居住证），逐代写明登册名目、迁徙凭证与保甲连坐，附史料依据。</li>
+            <li><b>籍贯≠现居</b>：出生一次由独立 <code>hukouHash</code> 锁定籍贯与户等，<code>hukouStatus</code> 读 <code>location</code> 实时求值在籍／寄籍／客籍／脱籍／冒籍与路引合法性，保甲连坐与律法账本联动，<code>hukouRiskMultiplier</code> 接进死亡检定。</li>
+            <li><b>白描与校验</b>：20 条白描由独立 <code>hukouRandom</code> 派生，一年至多一条、无选项无好感无数值加成，<code>{hukou}</code> 可点开「户籍」详情卡；<code>conditionsMet</code> 增 <code>require_land</code>／<code>require_hukou</code>，<code>TAG_LEDGER</code> 扩入土地与户籍触手并补「声明必消费」探针，<code>validateHukou</code> 焊死派生确定性与风险分叉，不进 <code>lifeCheckpoint</code>，旧存档缺省容忍。</li>
+          </ul>
+        </div>
+        <div class="card" id="m82">
+          <div class="ms-top"><h3>赋役与财政传导</h3><span class="tag done">已完成</span><span class="tag milestone">M82</span></div>
+          <ul class="ms-list">
+            <li><b>第 40 块 tax-data</b>：28 时代赋役口径逐代考据（贡赋什一、初税亩、租庸调、两税折钱、青苗与经总制钱、科差包银、一条鞭折银、摊丁入亩火耗、田赋预征、公粮统购、2006 免农业税），逐代写明正额／加耗／杂派／力役／折色，附史料依据。</li>
+            <li><b>折色实负与逐级传导</b>：出生一次由独立 <code>taxHash</code> 派生征册等第微差，<code>taxStatus</code> 读货币银价、土地、户籍、家计与律法实时求值，折银实负随银贵抬升，加派与灾年逐级引发欠赋、卖田完赋、避赋逃籍、抗租抗赋与追比刑责，<code>taxRiskMultiplier</code> 接进死亡检定。</li>
+            <li><b>白描与校验</b>：24 条白描由独立 <code>taxRandom</code> 派生，一年至多一条、无选项无好感无数值加成，<code>{tax}</code> 可点开「赋役」详情卡；<code>conditionsMet</code> 增 <code>require_tax</code>／<code>exclude_tax</code>，<code>TAG_LEDGER</code> 扩入赋役触手并补「声明必消费」探针，<code>validateTax</code> 焊死派生确定性与风险分叉，不进 <code>lifeCheckpoint</code>，旧存档缺省容忍。</li>
+          </ul>
+        </div>
+        <div class="card" id="m83">
+          <div class="ms-top"><h3>货币与购买力</h3><span class="tag done">已完成</span><span class="tag milestone">M83</span></div>
+          <ul class="ms-list">
+            <li><b>第 41 块 currency-data</b>：28 时代货币本位与折算口径（铜钱绢帛、刀布圜钱、五铢开元、交子会子、明清白银货币化与银贵钱贱、废两改元、法币、金圆券恶性通胀、人民币与票证双轨、移动支付），逐代写明主币单位、折算口径与白银权重，附史料依据。</li>
+            <li><b>名义与实际购买力双账计</b>：出生一次由独立 <code>currencyHash</code> 派生名义储蓄与银钱比价微差，<code>currencyStatus</code> 按王莽改币、明末美洲白银流入、道光银贵、1935 法币与 1948 金圆券等历史锚点零骰子求值，改币与通胀可真实吞掉半生积蓄，银贵直接抬升赋役折银实负，<code>currencyRiskMultiplier</code> 接进死亡检定。</li>
+            <li><b>白描与校验</b>：22 条白描由独立 <code>currencyRandom</code> 派生，一年至多一条、无选项无好感无数值加成，<code>{currency}</code> 可点开「货币」详情卡；<code>conditionsMet</code> 增 <code>require_currency</code>／<code>exclude_currency</code>，<code>TAG_LEDGER</code> 扩入货币触手并补「声明必消费」探针，<code>validateCurrency</code> 焊死双账计与风险分叉，不进 <code>lifeCheckpoint</code>，旧存档缺省容忍。</li>
+          </ul>
+        </div>
       </div>
 
     </div>
@@ -1110,7 +1165,201 @@
     </div>
 
     <div class="note">
-      说明：以上为规划方向，非排期承诺；已完成条目标出对应里程碑，可到上方「已经做完的事」查看细节。<b>M77 落地身份变动 · 名分化，状态真正成为随事件流转、改变事件池与账本资格的引擎；M78 落地民族制度 DLC，五类制度性不平等只改资格与措辞、联动名分与四本账本；M79 落地历史事件系统深化，近地按身份分档给抉择、远地只冲击</b>。优先级随实际开发节奏调整，P0 剩余的民族制度 DLC 与时代 × 出身风味事件矩阵彼此耦合，将分开单独推进。优先级已调整：<b>P3 诸账本提为下一阶段主线</b>，其中「家族与代际」已于 M63 落地（生计赋役、律法刑责等块将建于其上）；「纲 · 因果串联」暂不单独抢跑框架，随 P3 内容推进逐步长出状态词条实效、回响与事件联系网——道生一，一生二，二生三，三生万物；「与历史人物的浅互动」已于 M62 落地，P3 六块（家族与代际、生计赋役、律法刑责、兵役军功、医疫求医、求学阶梯）与「纲」的二生三回响、三生万物事件联系网均已落地；六块账本在多年尺度上相互兑现、相互串联，道生一，一生二，二生三，三生万物。
+      说明：以上为规划方向，非排期承诺；已完成条目标出对应里程碑，可到上方「已经做完的事」查看细节。<b>M77 落地身份变动 · 名分化，状态真正成为随事件流转、改变事件池与账本资格的引擎；M78 落地民族制度 DLC，五类制度性不平等只改资格与措辞、联动名分与四本账本；M79 落地历史事件系统深化，近地按身份分档给抉择、远地只冲击</b>。优先级随实际开发节奏调整，P0 剩余的民族制度 DLC 与时代 × 出身风味事件矩阵彼此耦合，将分开单独推进。优先级已调整：<b>P3 诸账本提为下一阶段主线</b>，其中「家族与代际」已于 M63 落地（生计赋役、律法刑责等块将建于其上）；「纲 · 因果串联」暂不单独抢跑框架，随 P3 内容推进逐步长出状态词条实效、回响与事件联系网——道生一，一生二，二生三，三生万物；「与历史人物的浅互动」已于 M62 落地，P3 六块（家族与代际、生计赋役、律法刑责、兵役军功、医疫求医、求学阶梯）与「纲」的二生三回响、三生万物事件联系网均已落地；六块账本在多年尺度上相互兑现、相互串联，道生一，一生二，二生三，三生万物。<b>本轮从中国史研究角度重估缺口：现有机制偏「身份—资格」等级模型，尚缺户籍、土地、宗族、经济全链条等把人编进秩序的底层结构，完整盘点见下方「07 中国史机制缺口」</b>。
+    </div>
+  </section>
+
+  <!-- 中国史机制缺口 -->
+  <section id="gap">
+    <div class="sec-head">
+      <span class="no">07 / GAP</span>
+      <h2>中国史机制缺口 · 下一阶段主线</h2>
+      <span class="desc">从中国史研究出发的机制盘点 · 非排期承诺</span>
+    </div>
+
+    <div class="gap-lead">
+      <p>截至 v1.81，41 块数据已把<b>「身份—资格」等级模型</b>做得相当扎实：谁可应举、谁服哪样役、谁属哪档名分、谁受哪套律例，都有明确分叉。但从中国史研究看，真正把一代代普通人编进秩序里的，不是等级标签，而是<b>户籍、土地、宗族、文书行政与经济运行</b>这几根绳子，以及它们两千年里反复绷紧又松开的过程。</p>
+      <p>本章把全部缺口按史学层次列全，<b>经济单列 G1 一整章</b>（土地流转、赋役财政、货币购买力、市场商道、信贷债务、家计生命周期、阶级流动）。每条写明「史学依据 / 现有覆盖 / 机制设计 / 牵动账本」，先立会流转、会兑现的状态机制，再用城市风物、朝代质感与墓志铭去给它上色——<b>先立骨、后附皮，不给空壳刷漆</b>。</p>
+      <p>所有新机制一律焊死既有契约：<b>历史是骨骼不是骰子</b>、一做一推、守恒 <code>engine</code>／<code>interface</code>、双轨 <code>birthYear + age</code>、历史轨零骰子、同年历史先日常后、独立哈希派生不耗主随机流、声明必消费无死词条、只改资格与措辞不碰四维天赋、不作族群优劣、日志与主卡不暴露轨道标签、不做月份；新增账本自第 38 块起编号，各配 <code>validate*</code> 与旧存档缺省容忍。</p>
+    </div>
+
+    <div class="phase" id="g0">
+      <div class="phase-label p0"><div class="big">G0</div><div class="t">底层结构</div></div>
+      <div class="plan-list">
+        <div class="plan"><h4>① 土地制度与人地关系 <span class="pill">第 38 块 · 已完成 M80</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>授田与井田 → 战国授田制 → 秦汉名田 → 北魏隋唐均田 → 两税法后不抑兼并 → 一条鞭、摊丁入亩 → 土改 → 家庭联产承包与征地。土地产权形态决定「国家凭什么向你征税征役」。</div>
+            <div><em>现有覆盖</em><code>economy-data</code> 已有 28 时代田亩区间、租佃比例、税制分期与常平仓，但田亩按时代定死，「兼并」仅见时代注释，缺跨代动态。</div>
+            <div><em>机制设计</em>新增 <code>land-data</code>：以独立 <code>landRandom</code> 派生初始田产与产权形态，随诸子均分析产、灾年卖田、豪强兼并、赐田夺田、土改再分配、承包与征地逐代流转；「无地 / 失地」成为可迁移状态而非固定出身。</div>
+            <div><em>牵动账本</em>家计、名分（地主／自耕／佃／雇农／无产）、律法（田讼与佃仆）、兵役、逃荒与起义风险；<code>TAG_LEDGER</code> 增开土地触手，配 <code>validateLand</code>。</div>
+          </div>
+        </div>
+        <div class="plan"><h4>② 户籍与人身控制 <span class="pill">第 39 块 · 已完成 M81</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>秦汉编户齐民 → 魏晋荫户、土断与给客 → 隋唐籍帐与均田 → 宋主户客户 → 明黄册里甲 → 清保甲 → 1958 年城乡二元户籍与暂住证。中国国家「看见一个人」的方式，从来是籍而非仅仅地。</div>
+            <div><em>现有覆盖</em>「编户」「黄册」「保甲」「主户／客户」共出现数十次，多为身份释义与时代注；<code>冒籍／寄籍／客籍／户等／路引</code> 几乎为零，无独立状态。</div>
+            <div><em>机制设计</em>新增 <code>hukou-data</code>：<b>在籍／脱籍／荫籍／寄籍／冒籍／客籍</b>、<b>户等</b>、<b>籍贯 ≠ 现居</b>三轴分离；迁徙合法性按朝代过闸（路引、传符、保甲、户口迁移），脱籍与冒籍各有代价与查处，保甲邻人连坐网络成形。</div>
+            <div><em>牵动账本</em>求学（籍贯与冒籍案、应举资格）、赋役、律法连坐、婚姻户等、当代福利与城乡二元；配 <code>validateHukou</code>，旧存档缺省容忍。</div>
+          </div>
+        </div>
+        <div class="plan"><h4>③ 宗族作为法人 <span class="pill">第 40 块 · 机制</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>宗法嫡庶、大宗小宗、祠堂族田与义庄、族规家法、族内救济与私刑、立嗣过继、丁忧守制、举孝廉与孝治旌表、贞节与寡妇再嫁。中国的「家」是兼有财产、司法与救济权的准政府。</div>
+            <div><em>现有覆盖</em><code>kin-data</code> 已派生父母寿龄、排行幼夭、宗族聚散与 <code>require_kin</code>，<code>族规</code> 见律法账本，但宗族尚无独立财产与处置权，<code>丁忧</code> 只见回响与联系网，无仕途中断状态机。</div>
+            <div><em>机制设计</em>新增 <code>clan-data</code>：宗族有<b>族产／义庄／祠堂／族规</b>四项可求值资源，能兜底赈济也能行家法、逐出宗族；<b>嫡庶与立嗣过继</b>改写名分与继承，<b>丁忧守制</b>做成「去任 → 服丧 → 起复／夺情」状态机，孝行可入举荐与旌表。</div>
+            <div><em>牵动账本</em>家族、名分、家计（族产兜底与分家析产）、律法（族规与国法张力）、求学（孝廉与丁忧）；配 <code>validateClan</code>。</div>
+          </div>
+        </div>
+        <div class="plan"><h4>④ 基层治权 · 最后一公里 <span class="pill">第 41 块 · 机制</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>秦简里的乡啬夫、亭长、里魁，宋保甲、明里甲、清里长保长、民国保甲、当代村干部与网格员。普通人一辈子打交道的不是皇帝，是替国家征粮、抓丁、编审、调解、教化的那个人。</div>
+            <div><em>现有覆盖</em><code>admin-data</code> 已做 28 时代地方建制、39 城逐年隶属与属县古名，属「县以上」的行政地理；县以下的治权执行者尚缺。</div>
+            <div><em>机制设计</em>新增 <code>grassroots-data</code>：按时代派生里正／保长／胥吏／村干部等<b>基层接触面</b>，决定征税、抓壮丁、纠纷裁断、赈济发放与教化落到你身上的具体方式；出身可为基层吏役，也可与其打一辈子交道。</div>
+            <div><em>牵动账本</em>家计（征派与加耗）、兵役（抓壮丁）、律法（调解与连坐）、名分（吏役与乡绅）；纯资格与措辞分叉、不碰四维，配 <code>validateGrassroots</code>。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase" id="g-econ">
+      <div class="phase-label p0"><div class="big">G1</div><div class="t">经济全链条</div></div>
+      <div class="plan-list">
+        <div class="plan"><h4>⑤ 赋役与财政传导 <span class="pill">第 40 块 · 已完成 M82</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>租庸调 → 两税 → 青苗与经总制钱 → 一条鞭折银 → 摊丁入亩 → 火耗养廉 → 田赋公粮与提留 → 农业税取消。税不止是税率，更是「谁被登记、按什么折算、经谁的手、加派几成」。</div>
+            <div><em>现有覆盖</em><code>economy-data</code> 已列历朝税制名目与 <code>ec_flee_famine</code> 逐级因果链，但缺正税之外的杂派、折色与征收环节损耗。</div>
+            <div><em>机制设计</em>新增 <code>tax-data</code>：把<b>正额／加耗／杂派／徭役折银／实物折色</b>拆开，折色随市价与银价浮动；基层征派环节决定实际负担，欠税逐级引发卖田、逃籍、抗租与刑责。</div>
+            <div><em>牵动账本</em>土地、户籍、基层治权、家计、律法（欠赋与抗税）、意外死亡（苛敛饥荒）；配 <code>validateTax</code>。</div>
+          </div>
+        </div>
+        <div class="plan"><h4>⑥ 货币与购买力 <span class="pill">第 41 块 · 已完成 M83</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>铜钱与绢帛 → 宋代交子会子 → 明清白银货币化（美洲白银流入、银贵钱贱） → 银元与铜元 → 法币改革 → 金圆券恶性通胀 → 人民币与历次币制调整。一辈子攒下的钱，可能一夜换了口径。</div>
+            <div><em>现有覆盖</em>全文「币制」仅三处、「银贵」「通胀」为零；<code>economy-data</code> 有粮价但无货币本位与购买力变化。</div>
+            <div><em>机制设计</em>新增 <code>currency-data</code>：按时代定<b>货币本位与折算口径</b>，由独立 <code>currencyRandom</code> 派生银钱比价、物价指数与币制改制事件；储蓄按名义额与实际购买力双账计，改币与通胀可真实吞掉半生积蓄，白银外流与银贵抬升税赋实负。</div>
+            <div><em>牵动账本</em>家计（储蓄保值）、赋役（折银实负）、市场（物价）、名分（财富浮动）；不改四维天赋，配 <code>validateCurrency</code>。</div>
+          </div>
+        </div>
+        <div class="plan"><h4>⑦ 市场、物价与商道 <span class="pill">第 42 块 · 机制</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>市集与草市、盐铁官营与专卖、常平仓与义仓、区域粮价差、票号钱庄与汇兑、行会商会、走私与厘金、近代通商口岸与洋货冲击。粮价从来不是天定数字，是运道、仓廪与商路共同定的。</div>
+            <div><em>现有覆盖</em><code>economy-data</code> 有 <code>grain</code> 基线与常平仓赈济、19 个灾情锚点抬价；缺市场层、区域差价与商贸流通。</div>
+            <div><em>机制设计</em>新增 <code>market-data</code>：以城市为节点派生<b>粮布盐铁价格、运道通达度与商路兴衰</b>，区域差价驱动贩卖与迁徙，官营专卖与厘金抬高成本，通商口岸改变沿海与内地的物产与价格结构。</div>
+            <div><em>牵动账本</em>家计（粮价与营生）、迁徙（走商与下海）、户籍（行商在途）、民族制度（边贸与榷场）；配 <code>validateMarket</code>。</div>
+          </div>
+        </div>
+        <div class="plan"><h4>⑧ 信贷、典当与债务 <span class="pill">第 43 块 · 机制</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>民间借贷与社钱、典当与质库、印子钱与高利贷、义庄低息借贷、钱庄票号、近代银行与农贷、债务继承与卖身抵债。中国小农的破产多半不是一步到位，而是从一笔借粮开始。</div>
+            <div><em>现有覆盖</em>家计账本已有「交不起租 → 卖地 → 逃荒」，但缺<b>借贷环节</b>与债务滚雪球，也没有典当、债役这类中间态。</div>
+            <div><em>机制设计</em>新增 <code>credit-data</code>：按时代派生<b>可借渠道与利率</b>，借粮／典当／押田逐级升级，还不上则利滚利、失田、抵债为佃或奴婢，宗族义庄与官仓低息可截断；灾年借贷是保命也是陷阱。</div>
+            <div><em>牵动账本</em>土地（押田失地）、家计（债务链）、名分（债役与良贱）、律法（债务刑责）、家族（债务继承）；配 <code>validateCredit</code>。</div>
+          </div>
+        </div>
+        <div class="plan"><h4>⑨ 家计生命周期 <span class="pill">第 44 块 · 机制</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>出生、束脩与学费、聘礼妆奁、分家析产、置田起屋、丧葬孝服、养老送终、遗产继承。钱不是一条年度流水，而是沿着人生节点一次次大额进出。</div>
+            <div><em>现有覆盖</em><code>economy-data</code> 解决「每年过得怎么样」，<code>echo-data</code> 有 <code>ec_kin_divide</code> 分家回响；缺贯穿一生的<b>大额收支节点账</b>与代际继承。</div>
+            <div><em>机制设计</em>新增 <code>household-data</code>：把<b>聘礼、妆奁、分家、置产、丧葬、养老、继承</b>做成与家族事件同步的收支结算，诸子均分使家产逐代摊薄，独子或过继改变承继路径；贫家可因婚丧致债。</div>
+            <div><em>牵动账本</em>家族（婚丧与析产）、土地（承继与分割）、信贷（婚丧举债）、名分（门第兴衰）、结局（家道中落或起复）；配 <code>validateHousehold</code>。</div>
+          </div>
+        </div>
+        <div class="plan"><h4>⑩ 经济身份与阶级流动 <span class="pill">接名分账本 · 机制</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>四民分业 → 地主／自耕／佃农／雇农 → 土改划成分（地主／富农／中农／贫农／雇农） → 单位人与城乡二元 → 个体户、农民工、私营企业主与新社会阶层。阶级不是标签，是土地、资产与收入关系的位置。</div>
+            <div><em>现有覆盖</em><code>status-data</code> 已做 36 档名分字典与流转，<code>identity-trait-data</code> 按出身定家资；但名分档位与经济状态之间尚未双向求值。</div>
+            <div><em>机制设计</em>让<b>经济位置 ↔ 名分档位</b>双向流转：失地佃农可因置田升自耕、荒年卖田落雇农，土改与承包按资产重划成分，改革开放后个体户与农民工按经营与户籍重定位；出身不锁死一生。</div>
+            <div><em>牵动账本</em>名分、土地、户籍、赋役、求学、兵役、结局评级；<code>statusLedgerOf</code> 增开经济入口，配流动性校验。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase" id="g-state">
+      <div class="phase-label p1"><div class="big">G2</div><div class="t">国家与官僚</div></div>
+      <div class="plan-list">
+        <div class="plan"><h4>⑪ 官僚生涯与文书行政 <span class="pill">第 45 块 · 机制</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>察举与征辟 → 九品中正 → 科举及第后的铨选与守选 → 考满与京察大计 → 籍贯回避与亲族回避 → 丁忧起复、贬谪外放、致仕 → 幕友师爷与胥吏吏道 → 党争站队。进门只是开始，门里才是半辈子。</div>
+            <div><em>现有覆盖</em><code>school-data</code> 已做 28 时代求学阶梯与 26 种选官制度，解决「怎么进门」；<code>致仕／铨选／京察／回避</code> 近乎空白，入仕后仍靠通用事件推进。</div>
+            <div><em>机制设计</em>新增 <code>official-data</code>：以独立 <code>officialRandom</code> 派生<b>出身候补 → 实授 → 考满升迁／京察黜落 → 回避调任 → 贬谪 → 丁忧 → 起复／致仕</b>的完整生涯状态机；幕友、胥吏另开吏道，党争以站队改升黜，文书行政贯穿始终。</div>
+            <div><em>牵动账本</em>名分（官／吏／乡绅）、家族（丁忧与恩荫）、家计（俸禄与养廉）、律法（八议官当与黜赃）、历史事件身份分档；配 <code>validateOfficial</code>。</div>
+          </div>
+        </div>
+        <div class="plan"><h4>⑫ 国家意志与人口迁徙 <span class="pill">第 46 块 · 机制</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>明初大槐树、湖广填四川、闯关东、走西口、下南洋、军屯与移民实边、三线建设、知识青年上山下乡、三峡移民、打工潮与城镇化。中国史上大量迁徙不是个人选择，是国家把成百万人搬走。</div>
+            <div><em>现有覆盖</em>已有 14 条人生轨迁徙事件（求学／赴任／贬谪／走商／逃荒／务工／下乡／下海等），偏个人动因；<code>闯关东／填四川</code> 为零，<code>大槐树／三线／上山下乡</code> 仅零星文本。</div>
+            <div><em>机制设计</em>新增 <code>migration-state-data</code>：在历史轨按<b>确定性时段</b>播报组织性／强制性大迁徙，命中在籍人口则改写 <code>location</code> 与户籍，形成区域人口重填；个人迁徙与之叠加而非互斥，留「不愿迁／逃亡」的代价分支。</div>
+            <div><em>牵动账本</em>地理、户籍、家族（举族迁徙与离散）、土地（迁入地授田与挤占）、经济（打工潮与汇款）；历史事实零骰子，配 <code>validateMigrationState</code>。</div>
+          </div>
+        </div>
+        <div class="plan"><h4>⑬ 易代之际的身份重估 <span class="pill">第 47 块 · 机制</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>改元正朔、遗民与投诚、剃发易服、前朝功名与爵位在新朝是否获认、清算与赦免、招抚与徙民、新旧政权并立时的正统叙事。改朝换代对普通人不是背景音，是身份要重新登记的一天。</div>
+            <div><em>现有覆盖</em><code>history-choice-data</code> 已按四档身份给 6 类事件抉择；但跨朝代边界的<b>身份重估与登记</b>尚无专门机制，旧功名／旧籍在易代后默认延续。</div>
+            <div><em>机制设计</em>新增 <code>regime-transition-data</code>：在政权更替年确定性触发<b>旧身份重估</b>——前朝功名、官职、爵位、户等、籍贯按新朝政策承认为、降级或作废；派生遗民、投诚、隐逸、附从等名分流转与相应风险，正统与僭伪只改叙事不改史实。</div>
+            <div><em>牵动账本</em>名分、户籍、土地（圈地与投充）、律法（剃发与文字狱）、官僚（起复或废弃）、结局（遗民／贰臣）；历史轨零骰子，配 <code>validateRegimeTransition</code>。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase" id="g-life">
+      <div class="phase-label p2"><div class="big">G3</div><div class="t">时间与身体</div></div>
+      <div class="plan-list">
+        <div class="plan"><h4>⑭ 岁时、农时与礼俗结构 <span class="pill">第 50 块 · 机制</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>二十四节气与春耕夏耘秋收冬藏、社日与腊祭、岁朝上元、清明端午中秋重阳冬至除岁、干支生肖与生辰择吉、丧服五服与服丧期。中国的时间感是历法与礼俗织出来的，不是匀速的年份。</div>
+            <div><em>现有覆盖</em>「清明」出现五次、「节气」四次、「农时」两次、「五服」一次，皆为零散风味；已定契约「不做月份」，故不设月份交互。</div>
+            <div><em>机制设计</em>新增 <code>calendar-rite-data</code>：<b>不碰月份粒度与交互</b>，只让年度事件按农时落点（春耕、秋收、灾荒按季候），节令与人生礼俗（婚择吉、丧按五服、祭祀与团圆）给白描骨架，服丧期以年计并接丁忧。</div>
+            <div><em>牵动账本</em>家族（祭祀与五服）、宗族（祠祭与族宴）、家计（农时收支）、名分（服丧与旌表）；纯结构风味、不改四维，配 <code>validateCalendarRite</code>。</div>
+          </div>
+        </div>
+        <div class="plan"><h4>⑮ 人口再生产与生育策略 <span class="pill">第 51 块 · 机制</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>多子多福与传宗接代、重男轻女与溺女、纳妾媵妾与嫡庶、生育间隔与坐月子、婴儿高夭折率、养儿防老与宗族公养；计划生育（晚、稀、少 → 独生子女 → 单独二孩 → 全面二孩 → 三孩）与超生处罚。</div>
+            <div><em>现有覆盖</em><code>kin-data</code> 已派生兄弟姐妹排行、幼夭与双生夭折，<code>M65</code> 补了计划生育下的幺儿描述；缺把<b>生育当作家庭策略与制度配额</b>的独立机制。</div>
+            <div><em>机制设计</em>新增 <code>reproduction-data</code>：按时代与家计派生<b>生育数、性别偏好、溺女与过继、妾媵与嫡庶、婴儿夭折</b>，与养老依托联动；计划生育做成「配额 → 超生 → 罚款／引产／落户」完整制度链，不再只改描述。</div>
+            <div><em>牵动账本</em>家族（排行与养老）、名分（嫡庶与户等）、家计（抚养成本与罚款）、户籍（超生落户）、律法与意外死亡（溺女、分娩）；配 <code>validateReproduction</code>。</div>
+          </div>
+        </div>
+        <div class="plan"><h4>⑯ 物质生活与身体经验 <span class="pill">第 52 块 · 机制</span></h4><p>把这条史学结构做成会流转、会兑现的状态机制，而不是再写一批通用事件。</p>
+          <div class="gap-line">
+            <div><em>史学依据</em>衣冠服色与禁奢、饮食与粮食品类、居所形制、器物与交通、市井娱乐、疫病与卫生、伤残与衰老。一个时代落在人身上，最先是吃穿住行与身体的疼。</div>
+            <div><em>现有覆盖</em>城市已有自然／人文风景、身份词条带少量风味；但物质生活尚未按「时代 × 阶层 × 地域」成体系，日常白描密度偏薄。</div>
+            <div><em>机制设计</em>新增 <code>material-life-data</code>：按<b>时代 × 阶层 × 地域 × 性别</b>派生衣冠、饮食、居所、器物与市井白描，平民与士绅分野、禁奢令与物产流通真实可见；纯风味不改四维、不耗主随机流。</div>
+            <div><em>牵动账本</em>城市、地域、名分、岁时、家族；独立 <code>materialRandom</code> 派生，配 <code>validateMaterialLife</code>。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase" id="g-texture">
+      <div class="phase-label p3"><div class="big">G4</div><div class="t">内容与落点</div></div>
+      <div class="plan-list">
+        <div class="plan"><h4>⑰ 城市专属剧情 <span class="pill">内容 · 排在机制之后</span></h4><p>把 389 城已写好的自然 / 人文风景变成真正可触发的本地事件——在黄山看云海、在泉州赶海、在西安城墙下听秦腔。依附 <code>location</code> 与城市物产、商道、地方建制求值，机制先立、风物才有挂点。</p></div>
+        <div class="plan"><h4>⑱ 朝代专属事件 <span class="pill">内容 · 排在机制之后</span></h4><p>按年代与政权触发不同人生：科举与徭役、乱世逃荒与屯田、工厂与下乡、高考与下岗、买房与打工潮。同一座城，生在唐代和生在 1990 年应是两种人生；与土地、户籍、赋役、货币各账本同口径。</p></div>
+        <div class="plan"><h4>⑲ 时代 × 出身风味事件矩阵 <span class="pill">P0 · 四维筛选</span></h4><p>事件池从「年龄 × 时代」升级为「时代 × 出身阶层 × 性别 × 民族」四维筛选，沿用「身份考据」谱系；唐代士族子弟入弘文馆、明清寒门进私塾、宋代商人子弟转捐监、民国农家女进夜校、改革开放后个体户子女进厂或高考。</p></div>
+        <div class="plan"><h4>⑳ 结局与墓志铭 ＋ 图鉴与成就 <span class="pill">落点 · P0／P2</span></h4><p><code>endings</code> 目前仍是模板。按城市 × 时代 × 名分 × 家道写多条结局与墓志铭，和评级、389 城 × 28 年代收集册形成闭环，让每一次人生都有可回看的落点；另补人生简历卡一键导出与分享。</p></div>
+        <div class="plan"><h4>㉑ 心志归零 · 特殊事件 <span class="pill">P0 · 机制补完</span></h4><p>已取消「心志归零即离场」，补疯癫、意志消沉、看破红尘等特殊事件与持续负面效果，影响后续抉择、宗族处置与人生走向，让精神崩溃成为一段可书写的人生而非终局。</p></div>
+        <div class="plan"><h4>㉒ 体验与覆盖收尾 <span class="pill">P1／P2</span></h4><p>当代地域标签（深圳特区、浦东开发、乡镇企业、国企改制、打工潮）、补全十六国十国辽金西夏等小政权与「无政权覆盖区」的边缘叙事、名言贯穿开场合上、移动端竖屏与键盘读屏友好。</p></div>
+      </div>
+    </div>
+
+    <div class="gap-order">
+      <h3>建议推进顺序 · 先骨后皮</h3>
+      <ol>
+        <li><b>第一对：土地 ① ＋ 户籍 ②</b> —— 二者互为前提（有籍才有田、有田才编户），是所有经济与国家机制的地基，宜同批设计、分别落地。</li>
+        <li><b>经济主轴：⑤ 赋役 → ⑥ 货币 → ⑦ 市场 → ⑧ 信贷 → ⑨ 家计 → ⑩ 阶级流动</b> —— 接在①②之上，把 <code>economy-data</code> 从「年度收支」扩成贯通一生的经济机制链。</li>
+        <li><b>社会与权力：③ 宗族 → ⑪ 官僚生涯 → ④ 基层治权 → ⑬ 易代重估 → ⑫ 国家迁徙</b> —— 家、国、易代三线交汇，让名分与身份真正随历史事件流转。</li>
+        <li><b>时间与人口：⑮ 生育策略 → ⑭ 岁时礼俗 → ⑯ 物质生活</b> —— 把人口再生产与历法礼俗做成年度骨架，补足日常质感。</li>
+        <li><b>最后上色：⑰—㉒</b> —— 城市剧情、朝代事件、四维矩阵、结局墓志铭与图鉴、心志归零、体验收尾，此时文本才有真实状态可挂。</li>
+      </ol>
+    </div>
+
+    <div class="note">
+      说明：本章为史学视角下的完整缺口盘点，非排期承诺。<b>与 02 板块的关系</b>：02 记录按版本推进的实际轨迹与已完成里程碑；本章从中国史结构出发重新归拢所有「尚未成机制」的缺口，二者条目互有交叉但不重复计数——已落地部分仍以 01「已经做完的事」与 M1—M79 为准。每落地一块，即在 01 增补对应里程碑，并在此章标注「已完成」。<b>已落地：①土地（M80）、②户籍（M81）</b>，下一刀沿「先骨后皮」推进 G1 经济全链条。
     </div>
   </section>
 
