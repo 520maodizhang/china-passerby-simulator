@@ -1751,12 +1751,9 @@
       const yinFather = state.father ?? null;
       const fatherDeathAge = yinFather ? yinFather.deathAge : span("fdeath", rule.p_death);
       const motherDeathAge = span("mdeath", [rule.p_death[0] - 2, rule.p_death[1] - 1]);
-      const fatherMarryAge = span("fmarry", rule.m_age);
-      const motherMarryAge = span("mmarry", rule.f_age);
-      // 父母得子年龄：按时代婚龄加婚后一至四年；「老来得子」词条使父母年岁显著上浮
+      // 父母得子年龄稍后与胎序一并求出（初育年龄 + 你所在胎次距首胎的年距），
+      // 使父母年龄、手足间距、排行三者严格对账，杜绝「十九岁生第四胎」的错账。
       const late = traitId === "tr_late_child";
-      const fatherAgeAtBirth = fatherMarryAge + 1 + (h("fgap") % 4) + (late ? 10 + (h("latef") % 8) : 0);
-      const motherAgeAtBirth = motherMarryAge + 1 + (h("mgap") % 4) + (late ? 8 + (h("latem") % 6) : 0);
       // 计划生育以政策年份为锚点，不按时代一刀切：1978 起提倡「晚稀少」，1982 独生子女入宪，
       // 2013 单独二孩、2016 全面二孩；故政策严期绝大多数人为独生，超生须另有具体缘由。
       let onlyRate = rule.only ?? 0;
@@ -1769,11 +1766,42 @@
       const onlyRoll = h("only") % 100;
       const onlyChild = onlyRoll < onlyRate && rankMode === "any" && !twinTrait;
       const sibCount = onlyChild ? 0 : Math.max(1, span("sibcount", rule.sib));
+      const totalChildren = sibCount + 1;
+      // 你与所有手足共享一条唯一胎序：居长→第 1，幺儿→最末，其余在 1..totalChildren 独立哈希定序。
+      // 称谓（长/次/三…）、排行（第 N 个）、兄姐弟妹、父母生育年龄全部由这条胎序派生，不再各算各的。
+      const selfOrder = rankMode === "eldest" ? 1
+        : rankMode === "youngest" ? totalChildren : (1 + (h("selforder") % totalChildren));
       // 双生：先抽到「双胞胎」词条时账本必须给出孪生同胞；否则按时代活产双生率（‰），
-      // 仅无排行词条时触发，避免与「头一个／幺儿」排行冲突
+      // 仅无排行词条时触发，避免与「头一个／幺儿」排行冲突。孪生同胞与你相邻胎次、同胎而降（间隔 0）。
       const twin = twinTrait || (rankMode === "any" && sibCount >= 1 && (h("twin") % 1000 < (rule.twin ?? 0)));
-      const twinIdx = twin ? (h("twinidx") % sibCount) : -1;
-      const twinBefore = twin ? ((h("twinbefore") % 2) === 0) : false;
+      let twinBefore = twin ? ((h("twinbefore") % 2) === 0) : false;
+      let twinOrder = -1;
+      if (twin) {
+        twinOrder = selfOrder + (twinBefore ? -1 : 1);
+        if (twinOrder < 1 || twinOrder > totalChildren) {
+          twinBefore = !twinBefore;
+          twinOrder = selfOrder + (twinBefore ? -1 : 1);
+        }
+      }
+      // 每胎相对首胎的出生年距：相邻胎间隔 2～4 年，孪生同胎为 0
+      const offsets = [0];
+      for (let t = 2; t <= totalChildren; t++) {
+        const gap = (twin && t === Math.max(selfOrder, twinOrder)) ? 0 : (2 + (h("gap" + t) % 3));
+        offsets.push(offsets[t - 2] + gap);
+      }
+      const selfOffset = offsets[selfOrder - 1];
+      const birthAgeOf = (t) => offsets[t - 1] - selfOffset;
+      // 父母初育年龄由时代考据区间派生，「老来得子」整体上浮；生你时的年龄 = 初育年龄 + 你距首胎年距。
+      // 如此兄姐出生时父母年龄、你出生时父母年龄、弟妹出生时父母年龄全部对得上账。
+      const lastOffset = offsets[totalChildren - 1];
+      const motherFirstAge = Math.min(span("mfirst", rule.first) + (late ? 7 + (h("latem") % 6) : 0),
+        49 - lastOffset);
+      const fatherFirstAge = Math.min(span("ffirst", [rule.first[0] + 2, rule.first[1] + 3]) +
+        (late ? 9 + (h("latef") % 8) : 0), 62 - lastOffset);
+      const fatherAgeAtBirth = fatherFirstAge + selfOffset;
+      const motherAgeAtBirth = motherFirstAge + selfOffset;
+      const fatherMarryAge = Math.min(span("fmarry", rule.m_age), fatherFirstAge);
+      const motherMarryAge = Math.min(span("mmarry", rule.f_age), motherFirstAge);
       // 双生围产夭折概率（rule.twin_loss 考据分层）主体挂在「你」头上：
       // 先判定这对双胎是否有一胎没保住，再按 3:1 切分「你没保住」与「孪生同胞没保住」，
       // 概率守恒且互斥，出生事件只呈现结果、不再另掷骰子。
@@ -1783,17 +1811,17 @@
       const sibTwinLoss = twinLoss && !selfTwinLoss;
       const infantRate = rule.infant ?? 26;
       const siblings = [];
-      for (let i = 0; i < sibCount; i++) {
-        const older = rankMode === "eldest" ? false : rankMode === "youngest" ? true : (h("sibolder" + i) % 2) === 0;
-        const isTwin = i === twinIdx;
-        const gap = isTwin ? 0 : 1 + (h("sibgap" + i) % 9);
-        const gender = (h("sibsex" + i) % 2) === 0 ? "male" : "female";
-        const birthAge = isTwin ? 0 : (older ? -gap : gap);
+      for (let t = 1; t <= totalChildren; t++) {
+        if (t === selfOrder) continue;
+        const isTwin = t === twinOrder;
+        const birthAge = birthAgeOf(t);
+        const gender = (h("sibsex" + t) % 2) === 0 ? "male" : "female";
         const deathAge = isTwin
           ? (sibTwinLoss ? 0 : null)
-          : (((h("sibdeath" + i) % 100) < Math.min(90, infantRate)) ? (1 + (h("sibdage" + i) % 6)) : null);
-        siblings.push({ order: i + 1, gender, birthAge, deathAge, twin: isTwin, twinLoss: isTwin && sibTwinLoss });
+          : (((h("sibdeath" + t) % 100) < Math.min(90, infantRate)) ? (1 + (h("sibdage" + t) % 6)) : null);
+        siblings.push({ order: t, gender, birthAge, deathAge, twin: isTwin, twinLoss: isTwin && sibTwinLoss });
       }
+      const twinIdx = twinOrder < 0 ? -1 : siblings.findIndex((x) => x.order === twinOrder);
       const clanRoll = h("clan") % 100;
       const clan = clanRoll < 45 ? "strong" : (clanRoll < 85 ? "normal" : "weak");
       const childrenPlan = span("childcount", rule.sib);
@@ -1803,6 +1831,7 @@
         fatherAgeAtBirth, motherAgeAtBirth,
         fatherLifespan: fatherAgeAtBirth + fatherDeathAge, motherLifespan: motherAgeAtBirth + motherDeathAge,
         fatherMarryAge, motherMarryAge, firstChildAge: span("firstchild", rule.first),
+        selfOrder, totalChildren, twinOrder,
         traitId, rankMode, onlyChild, onlyRate, policyStrict,
         overbirthYoungest: policyStrict && rankMode === "youngest",
         twin, twinIdx, twinLoss, selfTwinLoss, sibTwinLoss, twinBefore, twinLossRate, childrenPlan, childGenders,
@@ -1836,13 +1865,13 @@
       if (kin.selfTwinLoss) flags.add("self_twin_loss");
       if (kin.policyStrict && flags.has("only_child")) flags.add("only_child_policy");
       if (kin.overbirthYoungest) flags.add("overbirth_youngest");
-      // 排行：比你早出生的手足 + 胎序在你之前的孪生同胞 + 1
+      // 排行：以账本唯一胎序为准（旧存档缺 selfOrder 时回退到早出手足数 + 1）
       const elderCount = siblings.filter((s) => s.birthAge < 0).length + (kin.twinBefore ? 1 : 0);
-      const rank = elderCount + 1;
+      const rank = kin.selfOrder ?? (elderCount + 1);
       const totalChildren = siblings.length + 1;
-      if (siblings.length && elderCount === 0) flags.add("is_eldest");
+      if (siblings.length && rank === 1) flags.add("is_eldest");
       const youngerCount = siblings.filter((x) => x.birthAge > 0).length + (kin.twin && !kin.twinBefore ? 1 : 0);
-      if (siblings.length && youngerCount === 0) flags.add("is_youngest");
+      if (siblings.length && rank === totalChildren) flags.add("is_youngest");
       const hasSpouse = marital === "married" || marital === "widowed";
       if (hasSpouse) flags.add("has_spouse");
       if (marital === "married") flags.add("married");
@@ -4816,6 +4845,24 @@
       for (const k of [a, eldest, youngest, twinKin, policyKin, overbirthKin]) {
         assert(k.fatherAgeAtBirth >= 14 && k.motherAgeAtBirth >= 14, "父母得子年龄无效");
         assert(k.fatherLifespan > k.fatherAgeAtBirth && k.motherLifespan > k.motherAgeAtBirth, "父母享年小于得子年龄");
+        const N = k.siblings.length + 1;
+        assert(Number.isInteger(k.selfOrder) && k.selfOrder >= 1 && k.selfOrder <= N, "你的胎次越界");
+        if (k.rankMode === "eldest") assert(k.selfOrder === 1, "居长词条未落在首胎");
+        if (k.rankMode === "youngest") assert(k.selfOrder === N, "幺儿词条未落在末胎");
+        const orders = k.siblings.map((x) => x.order);
+        assert(new Set(orders).size === orders.length && !orders.includes(k.selfOrder) &&
+          orders.every((o) => o >= 1 && o <= N), "手足胎次不唯一或与你的排行撞号");
+        const sorted = [...k.siblings].sort((x, y) => x.order - y.order);
+        for (let i = 1; i < sorted.length; i++) {
+          assert(sorted[i].birthAge >= sorted[i - 1].birthAge, "手足出生年与胎序倒置");
+        }
+        assert(sorted.every((x) => x.twin ? x.birthAge === 0
+          : ((x.order < k.selfOrder) === (x.birthAge < 0))), "手足长幼称谓与胎序不符");
+        if (sorted.length) {
+          const mFirst = k.motherAgeAtBirth + sorted[0].birthAge;
+          const mLast = k.motherAgeAtBirth + sorted[sorted.length - 1].birthAge;
+          assert(mFirst >= 14 && mLast <= 50, "母亲跨胎生育年龄越界");
+        }
       }
       for (const [id, r] of Object.entries(KIN_DATA.eraRules)) {
         assert(Number.isInteger(r.only) && r.only >= 0 && r.only <= 100, "独生率无效：" + id);
@@ -7978,6 +8025,16 @@
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
     {
+      version: "v1.90",
+      title: "修复家族胎序与生育时间线",
+      date: "2026-12-26",
+      points: [
+        "从账本根源修复家族系统错账：你与所有手足共享一条唯一胎序 selfOrder，长／次／三／四／五称谓、排行「第 N 个」、兄姐弟妹三者全部由胎序派生，杜绝「排行第 4 却有四妹、五兄」的撞号与长幼颠倒",
+        "父母生育年龄改为「初育年龄 + 你所在胎次距首胎年距」推出，相邻胎间隔 2～4 年、孪生同胎为 0，母亲跨胎生育年龄与手足出生间距严格对账，杜绝「十九岁生第四胎」",
+        "详情卡排行补「上有几兄姐、下有 M 个弟妹」；validateKin 焊死胎序唯一、出生年单调、长幼与胎序同向、母亲跨胎生育年龄合法；旧存档缺 selfOrder 时排行回退到早出手足数，兼容不崩"
+      ]
+    },
+    {
       version: "v1.89",
       title: "官僚生涯与文书行政",
       date: "2026-12-26",
@@ -9383,8 +9440,11 @@
           lines.push(line("母亲 · ", ks.motherAlive
             ? "在世（生你时约 " + st.kin.motherAgeAtBirth + " 岁，今约 " + mAge + " 岁）"
             : "已故（你 " + st.kin.motherDeathAge + " 岁时，享年约 " + st.kin.motherLifespan + " 岁）"));
+          const elderSibs = ks.siblings.filter((x) => x.order < ks.rank).length;
+          const youngerSibs = ks.siblings.filter((x) => x.order > ks.rank).length;
           lines.push(line("排行 · ", ks.totalChildren === 1 ? (ks.flags.has("only_child_policy") ? "独生（计划生育）" : "独生")
-            : "第 " + ks.rank + " 个（家中子女共 " + ks.totalChildren + " 人" + (ks.kin.twin ? "，有孪生" : "") +
+            : "第 " + ks.rank + " 个（家中子女共 " + ks.totalChildren + " 人，上有 " + elderSibs + " 个兄姐、下有 " +
+              youngerSibs + " 个弟妹" + (ks.kin.twin ? "，有孪生" : "") +
               (ks.flags.has("overbirth_youngest") ? "，计划生育超生" : "") + "）"));
           if (ks.siblings.length) {
             lines.push(line("兄弟姐妹 · ", ks.siblings.map((x) =>
