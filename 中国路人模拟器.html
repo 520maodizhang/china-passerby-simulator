@@ -641,10 +641,16 @@
 
     .life-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 2px; }
     .life-controls .button { min-width: 148px; }
-    .history-choice { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--purple);
-      border-radius: 12px; background: var(--paper); }
-    .history-choice .event-kicker { margin: 0 0 6px; font-size: .74rem; color: var(--purple); font-weight: 700; }
-    .history-choice .event-title { margin: 0 0 8px; font-size: 1.08rem; }
+    .history-choice .year-event { border-left-color: var(--purple); background: rgba(76,55,173,.06);
+      border-radius: 5px; }
+    .history-choice .event-main { font-size: .8125rem; line-height: 1.5; }
+    .history-choice .choices { display: grid; gap: 4px; margin-top: 6px; }
+    .history-choice .choice { min-height: 30px; padding: 4px 9px; font-size: .8rem;
+      line-height: 1.4; border-radius: 7px; text-align: left; justify-content: flex-start;
+      background: rgba(255,255,255,.78); }
+    .history-choice .choice:hover { background: #f2effd; }
+    [data-theme="dark"] .history-choice .year-event { background: #34284d; border-left-color: #9b82d6; }
+    [data-theme="dark"] .history-choice .choice { background: #2b223c; }
     .history-death { margin-top: 12px; padding: 12px 14px; border: 1px solid #d8a9ad;
       border-radius: 12px; background: #fff3f1; }
     [data-theme="dark"] .history-death { background: #392133; border-color: #764756; }
@@ -12494,6 +12500,16 @@
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
     {
+      version: "v1.118",
+      title: "人生抉择收进清单",
+      date: "2027-01-01",
+      points: [
+        "把「人生抉择」从独立紫色大卡收成「人生大事」清单末行：沿用左列年龄年份、右列事件条目的同一版式，去掉重复的 kicker 与大标题，白描与选项字号一并收小",
+        "选项按钮由 48px 大按钮改为 30px 紧凑小按钮，仍带名物高亮与完整选项文案；抉择刚出现时清单自动滚到底部，选项始终可见。",
+        "抉择仍走原有 data-action=choose、单条 step 回放、固定种子守恒与历史轨零骰子口径不变。"
+      ]
+    },
+    {
       version: "v1.117",
       title: "推演框去重与底部提示清理",
       date: "2027-01-01",
@@ -13850,6 +13866,7 @@
     let pendingPickWorldId = null;
     let pickWorldState = null;
     let lastRenderedLog = null;
+    let lastChoiceKey = null;
 
     const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
@@ -17342,16 +17359,18 @@ const mapRegions = [
       const options = game.visibleOptions().map((option, i) =>
           '<button type="button" data-action="choose" data-choice="' + i + '" class="choice rounded-xl">' +
           richText(optionLabel(option, game.playerState), sceneVars) + '</button>').join("");
-      // 「人生大事」是唯一的推演框：已发生的事、待续的一段、需要拍板的抉择同框呈现，
-      // 不再有「经过的一年」「刚经过的一年」和「人生履历」的分屏。
-      // 待续的一段直接由清单里最新一条承载，不另叠一张重复的「待续」卡。
+      // 「人生大事」是唯一的推演框：已发生的事、待续的一段、需要拍板的抉择同框呈现。
+      // 待续的一段由清单最新一条承载；待拍板的抉择也收成清单末行，不再单起一张大卡。
+      const choiceY = (game.historyCtx?.birthYear ?? NaN) + state.age;
+      const choiceYearText = Number.isFinite(choiceY) ? historyYearText(choiceY) + "年" : yearOfAge(state.age);
       const choiceBlock = !waiting && source !== "auto" && options.length ?
-        '<div class="history-choice" id="history-choice"><p class="event-kicker" data-kind="' + source + '">' +
-        EVENT_LABELS[source] + ' · ' + ages(state.age) + '</p>' +
-        '<h2 class="event-title" id="view-title" tabindex="-1">' +
-        text(displayEventTitle(event.title.replace(/^【[^】]+】\s*/, ""))) + '</h2>' +
-        '<p class="event-desc">' + richText(event.female_desc && state.gender === "female" ? event.female_desc : event.desc, sceneVars) + '</p>' +
-        '<div class="choices">' + options + '</div></div>' : '';
+        '<li class="year-row choice-row history-choice" id="history-choice" data-kind="' + source + '">' +
+        '<div class="year-cell"><b>' + ages(state.age) + '</b><span>' + choiceYearText + '</span></div>' +
+        '<div class="year-body"><div class="year-event choice-log">' +
+        '<b class="event-title" id="view-title" tabindex="-1">' +
+        text(displayEventTitle(event.title.replace(/^【[^】]+】\s*/, ""))) + '</b>' +
+        '<p class="event-main">' + richText(event.female_desc && state.gender === "female" ? event.female_desc : event.desc, sceneVars) + '</p>' +
+        '<div class="choices">' + options + '</div></div></div></li>' : '';
       const deathBlock = game.deathPending ?
         '<div class="history-death"><p class="eyebrow">最后一幕已至 · ' + ages(latest?.age ?? state.age) + '</p>' +
         '<p>这一世已经走到尽头。先读完上面的最后一幕，再决定直接开启下一世，或先看这一生的墓志铭与收集物。</p></div>' : '';
@@ -17374,10 +17393,10 @@ const mapRegions = [
         '<div class="inset page stack gameplay">' + hiddenTitle +
         '<details class="card feed-wrap" id="history" ' + (historyOpen ? 'open' : '') + '>' +
         '<summary>人生大事（' + state.historyLogs.length + ' 条）</summary>' +
-        (state.historyLogs.length ? '<ol class="feed" id="feed"' + (waiting ? ' data-step-auto="1"' : '') + '>' +
-          yearTableHtml(state.historyLogs, game.lastLog !== lastRenderedLog ? game.lastLog : null) + '</ol>' :
+        (state.historyLogs.length || choiceBlock ? '<ol class="feed" id="feed"' + (waiting ? ' data-step-auto="1"' : '') + '>' +
+          yearTableHtml(state.historyLogs, game.lastLog !== lastRenderedLog ? game.lastLog : null) + choiceBlock + '</ol>' :
           '<p class="small muted">完成第一次选择后，这里会留下记录。</p>') +
-        choiceBlock + deathBlock + '</details>' +
+        deathBlock + '</details>' +
         '<div class="life-controls">' + control + '</div></div>';
     }
 
@@ -17465,8 +17484,11 @@ const mapRegions = [
       app.innerHTML = screen({ tagsOpen, historyOpen });
       app.dataset.phase = screenPhase;
       const feed = document.getElementById("feed");
+      const choiceKey = game.currentEvent?.event?.id ?? null;
+      const choiceAppeared = !!choiceKey && choiceKey !== lastChoiceKey;
+      lastChoiceKey = choiceKey;
       if (feed && feedOffset) feed.scrollTop = feedOffset;
-      if (feed && newLog && game.phase === "playing") {
+      if (feed && (newLog || choiceAppeared) && game.phase === "playing") {
         feed.scrollTo?.({ top: feed.scrollHeight,
           behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       }
