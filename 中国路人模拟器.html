@@ -3211,6 +3211,18 @@
     function ageGateOf(eraId) {
       return { choice: CHOICE_MIN_AGE, self: ERA_SELF_DECISION_AGE[eraId] ?? SELF_DECISION_AGE };
     }
+    function validateAutoPace() {
+      const assert = (condition, description) => { if (!condition) throw new Error(description); };
+      const p = AUTO_PACE_MS;
+      for (const key of ["year", "history", "event", "choice"]) {
+        assert(Number.isInteger(p[key]) && p[key] > 0, "自动推进节奏缺少有效延时：" + key);
+      }
+      assert(p.year < p.history && p.history < p.event && p.event < p.choice,
+        "自动推进节奏须保持跨年 < 历史 < 同年事实 < 抉择结算的层次");
+      assert(p.year <= 450 && p.history <= 500 && p.event <= 650 && p.choice <= 950,
+        "自动推进节奏不得回退到原先的慢速档");
+    }
+
     function validateAgeGates() {
       for (const era of ERA_MACROS.all) {
         const g = ageGateOf(era);
@@ -5809,6 +5821,7 @@
       validateUpbringing();
       validateMatrix();
       validateAgeGates();
+      validateAutoPace();
       validateLaw();
       validateMilitary();
       validateHealth();
@@ -9928,6 +9941,10 @@
       };
     }
 
+    // 自动推进节奏：跨年最快、历史轨次之、同年事实再留一拍、拍板后余味最长。
+    // 层次分明而不再拖沓；点击推进与单条 step 回放完全绕过这些延时。
+    const AUTO_PACE_MS = { year: 400, history: 440, event: 600, choice: 880 };
+
     class LifeEngine {
       constructor(worlds, random = Math.random, schedule = (callback, delay) => setTimeout(callback, delay)) {
         this.worlds = worlds;
@@ -10198,7 +10215,7 @@
         }
         if (this.checkTerminal()) return;
         // 同一年可播多条独立事件：本条结算后继续消费当年队列，队列空才推进年龄
-        this.deferPlayback(1200, () => this.drainYear());
+        this.deferPlayback(AUTO_PACE_MS.event, () => this.drainYear());
       }
 
       deferPlayback(delay, advance) {
@@ -10772,7 +10789,7 @@
         const paused = this.settleHistory([hm]);
         if (paused || this.currentEvent || this.phase !== "playing") return;
         if (this.checkTerminal()) return;
-        this.deferPlayback(900, () => this.drainHistory());
+        this.deferPlayback(AUTO_PACE_MS.history, () => this.drainHistory());
       }
 
       // 历史轨结算完毕后，规划并开播本年人生轨队列（疾病风险、主事件、状态补足）。
@@ -12208,7 +12225,7 @@
         if (!step) {
           this.playerState.age++;
           if (this.checkTerminal()) return;
-          this.deferPlayback(900, () => this.startYear());
+          this.deferPlayback(AUTO_PACE_MS.year, () => this.startYear());
           return;
         }
         if (step.source === "auto") this.settleAuto(step.event);
@@ -12297,7 +12314,7 @@
             (() => (this.historyQueue !== null ? this.drainHistory() :
               (this.yearQueue === null ? this.startYear() : this.drainYear())));
           if (this.checkTerminal()) return true;
-          if (automatic || this.pace === "manual" || this.autoPaused) this.deferPlayback(2200, advance);
+          if (automatic || this.pace === "manual" || this.autoPaused) this.deferPlayback(AUTO_PACE_MS.choice, advance);
           else {
             this.currentEvent = null;
             advance();
@@ -12501,6 +12518,16 @@
     // 更新日志：新版本写在最前面，CHANGELOG[0] 即首页显示的当前版本。
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
+    {
+      version: "v1.120",
+      title: "自动推进提速",
+      date: "2027-01-01",
+      points: [
+        "自动推进整体约提速一倍，仍保留节奏层次：跨年 400ms、历史轨条目 440ms、同年事实 600ms、拍板结算 880ms（原为 900／900／1200／2200ms），由集中节奏表 AUTO_PACE_MS 统一驱动",
+        "年年之间、事事之间的快慢差异按「跨年 < 历史 < 同年事实 < 抉择结算」拉开，翻年轻快、读完一事再进下一事、拍板后留一拍看结果",
+        "validateAutoPace 焊死四档延时有效、严格递增且不回退到慢速档；点击推进、单条 step 回放、固定种子守恒与历史轨零骰子口径不变"
+      ]
+    },
     {
       version: "v1.119",
       title: "死因直书与查看你的一生",
