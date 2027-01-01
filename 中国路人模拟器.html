@@ -641,11 +641,6 @@
 
     .life-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 2px; }
     .life-controls .button { min-width: 148px; }
-    .history-pending { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--border);
-      border-radius: 12px; background: rgba(76,55,173,.05); }
-    .history-pending .event-kicker { margin: 0 0 6px; font-size: .74rem; color: var(--purple); font-weight: 700; }
-    .history-pending .event-title { margin: 0 0 8px; font-size: 1.08rem; }
-    .history-step-hint { margin-top: 10px; font-size: .82rem; opacity: .86; }
     .history-choice { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--purple);
       border-radius: 12px; background: var(--paper); }
     .history-choice .event-kicker { margin: 0 0 6px; font-size: .74rem; color: var(--purple); font-weight: 700; }
@@ -12499,6 +12494,16 @@
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
     {
+      version: "v1.117",
+      title: "推演框去重与底部提示清理",
+      date: "2027-01-01",
+      points: [
+        "删「人生大事」框里与清单最新一条重复的「待续」预览卡：待续的一段只由清单里的最新一条承载，同一段话不再连读两遍，框内也不再叠第二张标题卡",
+        "删自动按钮旁那行说明文字，框下只留「开启自动／关闭自动」一枚按钮；推进仍是点击人生大事任意非交互处，遇抉择照旧停",
+        "清掉随之失效的 auto-next 按钮、step-auto 动作与 history-pending 样式；点击推进、自动开关、单条 step 回放与固定种子守恒口径不变"
+      ]
+    },
+    {
       version: "v1.116",
       title: "时代 × 出身风味事件矩阵",
       date: "2026-12-29",
@@ -17339,16 +17344,7 @@ const mapRegions = [
           richText(optionLabel(option, game.playerState), sceneVars) + '</button>').join("");
       // 「人生大事」是唯一的推演框：已发生的事、待续的一段、需要拍板的抉择同框呈现，
       // 不再有「经过的一年」「刚经过的一年」和「人生履历」的分屏。
-      const waitingCard = waiting && latest ?
-        '<div class="history-pending" id="history-pending"><p class="event-kicker">' +
-        ageYear(latest.age, latest.throughAge) + ' · 待续</p>' +
-        '<h2 class="event-title" id="view-title" tabindex="-1">' +
-        text(displayEventTitle((latest.title ?? "人生推进中").replace(/^【[^】]+】\s*/, ""))) + '</h2>' +
-        (latest.choice ? '<p class="small muted">你的选择 · ' + richText(latest.choice, latest.vars) + '</p>' : '') +
-        '<p class="event-desc">' + richText(latest.main ?? latest.log, latest.vars) + '</p>' +
-        (latest.sub ? '<p class="event-sub">' + richText(latest.sub, latest.vars) + '</p>' : '') +
-        (logChanges(latest) ? '<p class="small muted">' + logChangesHtml(latest) + '</p>' : '') +
-        '<button type="button" id="auto-next" data-action="step-auto" class="button history-step-hint">点击人生大事任意处 · 继续下一段</button></div>' : '';
+      // 待续的一段直接由清单里最新一条承载，不另叠一张重复的「待续」卡。
       const choiceBlock = !waiting && source !== "auto" && options.length ?
         '<div class="history-choice" id="history-choice"><p class="event-kicker" data-kind="' + source + '">' +
         EVENT_LABELS[source] + ' · ' + ages(state.age) + '</p>' +
@@ -17359,15 +17355,13 @@ const mapRegions = [
       const deathBlock = game.deathPending ?
         '<div class="history-death"><p class="eyebrow">最后一幕已至 · ' + ages(latest?.age ?? state.age) + '</p>' +
         '<p>这一世已经走到尽头。先读完上面的最后一幕，再决定直接开启下一世，或先看这一生的墓志铭与收集物。</p></div>' : '';
-      const hiddenTitle = (waitingCard || choiceBlock) ? '' : '<h1 class="assistive" id="view-title" tabindex="-1">人生大事</h1>';
+      const hiddenTitle = choiceBlock ? '' : '<h1 class="assistive" id="view-title" tabindex="-1">人生大事</h1>';
       const control = game.deathPending ?
         '<button type="button" id="auto-toggle" data-action="restart" class="button primary rounded-xl font-bold">重来一世</button>' +
         '<button type="button" data-action="epitaph" class="button rounded-xl">先看墓志铭</button>' +
         '<span class="small muted">直接开下一世，或先读完上一世的墓志铭与收集物</span>' :
         '<button type="button" id="auto-toggle" data-action="toggle-auto" class="button ' + (autoOn ? '' : 'primary') + ' rounded-xl font-bold">' +
-        (autoOn ? '关闭自动' : '开启自动') + '</button>' +
-        (autoOn ? '<span class="small muted">自动推进中 · 点击人生大事任意处可手动推进，遇抉择会停</span>' :
-          '<span class="small muted">点击人生大事任意处推进下一段，或开启自动</span>');
+        (autoOn ? '关闭自动' : '开启自动') + '</button>';
       return '<header class="sticky inset">' +
         '<div class="row flex justify-between"><p class="playing-world">人生进行中</p>' +
         '<p><span class="age">' + ages(state.age) + '</span> <span class="year">' + yearOfAge(state.age) + '</span>' +
@@ -17380,10 +17374,10 @@ const mapRegions = [
         '<div class="inset page stack gameplay">' + hiddenTitle +
         '<details class="card feed-wrap" id="history" ' + (historyOpen ? 'open' : '') + '>' +
         '<summary>人生大事（' + state.historyLogs.length + ' 条）</summary>' +
-        (state.historyLogs.length ? '<ol class="feed" id="feed">' +
+        (state.historyLogs.length ? '<ol class="feed" id="feed"' + (waiting ? ' data-step-auto="1"' : '') + '>' +
           yearTableHtml(state.historyLogs, game.lastLog !== lastRenderedLog ? game.lastLog : null) + '</ol>' :
           '<p class="small muted">完成第一次选择后，这里会留下记录。</p>') +
-        waitingCard + choiceBlock + deathBlock + '</details>' +
+        choiceBlock + deathBlock + '</details>' +
         '<div class="life-controls">' + control + '</div></div>';
     }
 
@@ -17481,7 +17475,7 @@ const mapRegions = [
         const title = document.getElementById("view-title");
         title?.focus({ preventScroll: true });
         if (screenPhase !== previousPhase) window.scrollTo(0, 0);
-      } else if (activeId === "auto-next" || activeId === "auto-toggle") {
+      } else if (activeId === "auto-toggle") {
         document.getElementById(activeId)?.focus({ preventScroll: true });
       }
       if (game.lastLog) {
@@ -17839,10 +17833,6 @@ const mapRegions = [
       if (action === "skip-era") { skipEraMotion?.(); return; }
       if (action === "enter-seed" || action === "share-seed") {
         showSeedDialog(action === "share-seed");
-        return;
-      }
-      if (action === "step-auto") {
-        if (applyLifeAction(game, "step")) { lifeActions.push("step"); render(game.phase === "ending"); }
         return;
       }
       if (action === "toggle-auto") {
