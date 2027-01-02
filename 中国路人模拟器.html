@@ -124,9 +124,9 @@
     .city-note { margin-top: 10px; line-height: 1.75; }
     .city-sites { margin-top: 8px; }
     .quote-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
-    .quote-next { border: 1px solid var(--border); background: transparent; color: inherit; border-radius: 999px; padding: 2px 10px; font: inherit; font-size: .78rem; cursor: pointer; }
-    .quote-next:hover { border-color: #5834ab; }
-    .quote-next:focus-visible { outline: 2px solid #5834ab; outline-offset: 2px; }
+    .quote-line #life-quote { cursor: pointer; border-radius: 4px; text-decoration: underline dotted var(--border); text-underline-offset: 3px; }
+    .quote-line #life-quote:hover { text-decoration-style: solid; }
+    .quote-line #life-quote:focus-visible { outline: 2px solid #5834ab; outline-offset: 3px; }
     .draw h2 { margin-top: 3px; font-weight: 850; font-size: 1.125rem; }
     .ssr { border-color: var(--gold-edge); background: var(--gold-bg); color: var(--gold-ink); animation: ssr .75s ease-out both; }
     @keyframes ssr { from { box-shadow: 0 0 0 7px #df9a30a0; } to { box-shadow: 0 0 0 0 #df9a3000; } }
@@ -245,6 +245,10 @@
     .poster-age { display: inline-block; margin: 0 0 15px; padding: 2px 8px; background: #ffdd8c; color: #322346; font-weight: 900; border-radius: 6px; }
     .poster-quote { padding-block: 14px; margin-top: 13px; border-block: 1px solid #a69bbd; }
     .poster-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 14px; }
+    .poster-eras { margin-top: 12px; font-size: .875rem; font-weight: 700; color: #e8e1ff; }
+    .death-banner { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: #8f2f3d; color: #fff4f3;
+      font-weight: 800; font-size: .95rem; border: 1px solid #e89aa0; }
+    [data-theme="dark"] .death-banner { background: #5d1d2b; border-color: #d47381; }
     .poster .tag { background: #493965; color: #fff; white-space: normal; }
     .poster-score { margin-top: 15px; font-size: .875rem; }
     .poster-score b { color: #ffdd8c; }
@@ -13335,6 +13339,16 @@
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
     {
+      version: "v1.129",
+      title: "结算与死亡提示校正",
+      date: "2027-01-03",
+      points: [
+        "首页去掉「换一句」按钮，改为直接点击古人名言换句（可键盘聚焦、回车/空格换句）；删去地图页与结算页的「投胎坐标」字样与坐标行",
+        "结算卡在状态标签下、人生评分上加一行「经历朝代」（按出生年至终年与 28 时代区间求交，跨朝代以「 → 」相连，离线 PNG 同步绘制）；结算卡署名改「出身：X」，不再并列词条／天赋",
+        "死亡缓冲不再让人以为停在 n-1 年：顶部加醒目「你死了 · 死因 · 享年 X 岁（公元 Y 年）」横幅，与墓志铭死因同源；首次进入死亡缓冲时自动展开并滚到「人生大事」末条死亡事件，再滚到横幅，不再需要自己往下拉"
+      ]
+    },
+    {
       version: "v1.128",
       title: "竖屏与读屏",
       date: "2027-01-03",
@@ -14803,6 +14817,7 @@
     let pickWorldState = null;
     let lastRenderedLog = null;
     let lastChoiceKey = null;
+    let deathFeedShown = false;
 
     const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
@@ -17107,9 +17122,10 @@
     }, true);
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Enter" && e.key !== " ") return;
-      const el = e.target.closest?.(".var-link");
+      const el = e.target.closest?.(".var-link, #life-quote");
       if (!el) return;
       e.preventDefault(); e.stopPropagation();
+      if (el.id === "life-quote") { el.textContent = nextLifeQuote(); return; }
       try { showVarDetail(JSON.parse(decodeURIComponent(el.dataset.vinfo))); } catch {}
     }, true);
     document.addEventListener("click", (e) => { if (e.target.id === "var-detail") e.target.close(); });
@@ -17207,7 +17223,7 @@ const mapRegions = [
         return '<i class="county-anchor" data-cx="' + left.toFixed(2) + '" data-cy="' + top.toFixed(2) + '"></i>';
       }).join("");
       return '<section class="birth-atlas" aria-labelledby="view-title"><header class="atlas-header">' +
-        '<div><p class="atlas-kicker">中国地图 · 市 → 区县连续抽取</p><h1 id="view-title" tabindex="-1">投胎坐标</h1></div>' +
+        '<div><p class="atlas-kicker">中国地图 · 市 → 区县连续抽取</p><h1 id="view-title" tabindex="-1">选择出生城市</h1></div>' +
         '<button class="atlas-skip" type="button" data-action="skip-birth-map">跳过动效</button></header>' +
         '<div class="atlas-viewport" aria-hidden="true">' +
         '<div class="atlas-stage" id="atlas-stage">' +
@@ -18481,8 +18497,7 @@ const mapRegions = [
         button("enter-seed", "用城市种子开局") +
         button("pick-world", "指定城市投胎") + '</div>' +
         '<p class="small muted" id="save-feedback" role="status"></p>' +
-        '<p class="world-note small muted quote-line"><span id="life-quote">' + text(nextLifeQuote()) + '</span>' +
-        '<button type="button" class="quote-next" data-action="next-quote" aria-label="换一句古人名言">换一句</button></p>' +
+        '<p class="world-note small muted quote-line"><span id="life-quote" role="button" tabindex="0" title="点击换一句" aria-label="点击换一句古人名言">' + text(nextLifeQuote()) + '</span></p>' +
         '<p class="credit muted">官方人生模拟 · 制作者 · Flashover</p>' +
         '<p class="version-line"><button type="button" data-action="changelog">更新日志</button> · 版本 ' +
         text(CHANGELOG[0].version) + '</p></div>';
@@ -18696,7 +18711,11 @@ const mapRegions = [
         '<details id="tags" class="tagbar" ' + (tagsOpen ? 'open' : '') + '><summary class="small">状态标签 · ' + visibleTags.length +
         '</summary><div class="tag-list">' +
         (visibleTags.length ? visibleTags.map(tag => tagLink(tag, "tag")).join("") : '<span class="small muted">暂无标签</span>') +
-        '</div></details></header>' +
+        '</div></details>' +
+        (game.deathPending ? '<div class="death-banner" role="alert">你死了 · ' +
+          text(causeOfDeath(game.lastLog, state)?.name ?? "死因未详") + ' · 享年 ' + text(ages(state.age)) +
+          '（' + text(yearOfAge(state.age)) + '）</div>' : '') +
+        '</header>' +
         '<div class="inset page stack gameplay">' + hiddenTitle +
         '<details class="card feed-wrap" id="history" ' + (historyOpen ? 'open' : '') + '>' +
         '<summary>人生大事（' + state.historyLogs.length + ' 条）</summary>' +
@@ -18705,6 +18724,15 @@ const mapRegions = [
           '<p class="small muted">完成第一次选择后，这里会留下记录。</p>') +
         '</details>' +
         '<div class="life-controls">' + control + '</div></div>';
+    }
+
+    function experiencedDynasties() {
+      const birth = game.playerState.birthYear;
+      if (!Number.isFinite(birth)) return ERAS.find(e => e.id === game.playerState.eraId)?.short || "不详";
+      const end = birth + displayedAge(game.playerState.age);
+      const eras = ERAS.filter(e => e.max >= birth && e.min <= end).sort((a, b) => a.min - b.min);
+      const names = [...new Set(eras.map(e => e.short || e.name))];
+      return names.length ? names.join(" → ") : (ERAS.find(e => e.id === game.playerState.eraId)?.short || "不详");
     }
 
     function posterData() {
@@ -18719,7 +18747,8 @@ const mapRegions = [
       return {
         world: game.world.world_name, title: ep ? ep.title : ending.title,
         epitaph: ep ? ep.cause.epitaph + ' ' + EPITAPH_DATA.eraStyles[game.playerState.eraId || 'now'].close : ending.epitaph,
-        ageText, identity: game.identity.name, trait: game.trait.name, tags: managedTags, rating
+        ageText, eras: experiencedDynasties(), identity: game.identity.name, trait: game.trait.name,
+        tags: managedTags, rating
       };
     }
 
@@ -18760,9 +18789,9 @@ const mapRegions = [
         '<h2 class="poster-title">' + text(data.title) + '</h2>' +
         '<p class="poster-quote">' + text(data.epitaph) + '</p>' +
         '<div class="poster-tags">' + (data.tags.length ? data.tags.map(tag => tagLink(tag, "tag")).join("") : badge("没有额外标签")) + '</div>' +
+        '<p class="poster-eras">经历朝代 · ' + text(data.eras) + '</p>' +
         renderPosterRating(data.rating) +
-        '<p class="poster-footer">' + text(data.identity) + ' · ' + text(data.trait) + '<br>中国路人模拟器</p></article>' +
-        (point ? '<p class="small muted">投胎坐标 ' + mapNumber(point) + ' · ' + text(point.place) + '（' + text(point.relation) + '）</p>' : '') +
+        '<p class="poster-footer">出身：' + text(data.identity) + '<br>中国路人模拟器</p></article>' +
         (game.playerState.visited?.length > 1 ? '<p class="small muted">一生足迹 · ' + richText(game.playerState.visited.join(" → "), baseVars()) + '</p>' : '') +
         renderCityTraits(game.world) +
         '<details class="card"><summary>评级依据</summary><p class="small">生存 ' + data.rating.safety +
@@ -18895,6 +18924,13 @@ const mapRegions = [
           behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       }
       lastRenderedLog = game.lastLog;
+      if (game.deathPending && !deathFeedShown) {
+        deathFeedShown = true;
+        const hist = document.getElementById("history");
+        if (hist) hist.open = true;
+        if (feed) feed.scrollTop = feed.scrollHeight;
+        document.querySelector(".death-banner")?.scrollIntoView?.({ block: "center", behavior: "instant" });
+      } else if (!game.deathPending) deathFeedShown = false;
       if (focusHeading) {
         const title = document.getElementById("view-title");
         title?.focus({ preventScroll: true });
@@ -19185,10 +19221,11 @@ const mapRegions = [
       ctx.fillStyle = "#a69bbd";
       ctx.fillRect(left, y, right - left, 2);
       y = wrapped(data.tags.join(" · ") || "没有额外标签", y + 32, 30, "#efe7ff") + 22;
+      y = wrapped("经历朝代 · " + data.eras, y, 28, "#e8e1ff") + 10;
       y = wrapped("结局评级 " + data.rating.score + "/100", y, 35, "#ffdd8c", 800) + 8;
       y = wrapped("本城市超越 " + ratingPercent(data.rating.local) + " · 所有城市超越 " + ratingPercent(data.rating.global),
         y, 29, "#e8e1ff") + 18;
-      y = wrapped(data.identity + " · " + data.trait, y, 30, "#e8e1ff") + 11;
+      y = wrapped("出身：" + data.identity, y, 30, "#e8e1ff") + 11;
       line("中国路人模拟器", y, 30, "#e8e1ff", 800);
       const card = document.createElement("canvas");
       card.width = canvas.width;
@@ -19256,6 +19293,11 @@ const mapRegions = [
         (document.getElementById("view-title") || app).focus({ preventScroll: false });
         return;
       }
+      if (target.closest("#life-quote")) {
+        const quoteEl = document.getElementById("life-quote");
+        if (quoteEl) quoteEl.textContent = nextLifeQuote();
+        return;
+      }
       const control = target.closest("button[data-action]");
       // 点击「人生大事」框内任意非交互处即推进下一段（与「继续」同源、同一回放动作）
       if (!control && game.phase === "playing" && game.pendingPlayback && !game.deathPending) {
@@ -19294,11 +19336,6 @@ const mapRegions = [
           globalThis.Rankings?.finish();
         }
         render();
-        return;
-      }
-      if (action === "next-quote") {
-        const quoteEl = document.getElementById("life-quote");
-        if (quoteEl) quoteEl.textContent = nextLifeQuote();
         return;
       }
       if (action === "unlock-map") { showUnlockMap(); return; }
