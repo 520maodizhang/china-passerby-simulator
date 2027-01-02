@@ -124,7 +124,7 @@
     .city-note { margin-top: 10px; line-height: 1.75; }
     .city-sites { margin-top: 8px; }
     .quote-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
-    .quote-line #life-quote { cursor: pointer; border-radius: 4px; text-decoration: underline dotted var(--border); text-underline-offset: 3px; }
+    .quote-line #life-quote { cursor: pointer; border-radius: 4px; text-decoration: underline dotted var(--border); text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
     .quote-line #life-quote:hover { text-decoration-style: solid; }
     .quote-line #life-quote:focus-visible { outline: 2px solid #5834ab; outline-offset: 3px; }
     .draw h2 { margin-top: 3px; font-weight: 850; font-size: 1.125rem; }
@@ -13447,6 +13447,15 @@
     // 每次发版在这里加一条，version 自增，date 用北京时间。
     const CHANGELOG = [
     {
+      version: "v1.134",
+      title: "死亡直达底部·点击诗句无蓝块",
+      date: "2027-01-03",
+      points: [
+        "修正死亡后仍要手动拉「人生大事」的问题：吸顶死亡横幅本就常驻可见，原先把它 scrollIntoView 反而把页面拉回上方；现在死亡瞬间展开「人生大事」并把日志容器与整页一起直达最底部，死亡那一幕与「查看你的一生」同屏可见",
+        "首页点击诗句换句不再出现移动端蓝色点按高亮块：禁用 -webkit-tap-highlight-color 与文字选中，鼠标点击后清除焦点，键盘 Enter／Space 仍保留焦点描边"
+      ]
+    },
+    {
       version: "v1.133",
       title: "评分回归中国历史本位",
       date: "2027-01-03",
@@ -19114,18 +19123,11 @@ const mapRegions = [
       const choiceAppeared = !!choiceKey && choiceKey !== lastChoiceKey;
       lastChoiceKey = choiceKey;
       if (feed && feedOffset) feed.scrollTop = feedOffset;
-      if (feed && (newLog || choiceAppeared) && game.phase === "playing") {
+      if (feed && (newLog || choiceAppeared) && game.phase === "playing" && !game.deathPending) {
         feed.scrollTo?.({ top: feed.scrollHeight,
           behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       }
       lastRenderedLog = game.lastLog;
-      if (game.deathPending && !deathFeedShown) {
-        deathFeedShown = true;
-        const hist = document.getElementById("history");
-        if (hist) hist.open = true;
-        if (feed) feed.scrollTop = feed.scrollHeight;
-        document.querySelector(".death-banner")?.scrollIntoView?.({ block: "center", behavior: "instant" });
-      } else if (!game.deathPending) deathFeedShown = false;
       if (focusHeading) {
         const title = document.getElementById("view-title");
         title?.focus({ preventScroll: true });
@@ -19133,6 +19135,20 @@ const mapRegions = [
       } else if (activeId === "auto-toggle") {
         document.getElementById(activeId)?.focus({ preventScroll: true });
       }
+      // 死亡横幅在吸顶头部始终可见，不要 scrollIntoView 它（会把页面拉回上方）：
+      // 直接把「人生大事」与整页拉到最底部，让死亡那一幕与「查看你的一生」同屏可见。
+      if (game.deathPending && !deathFeedShown) {
+        deathFeedShown = true;
+        const hist = document.getElementById("history");
+        if (hist) hist.open = true;
+        const toBottom = () => {
+          const f = document.getElementById("feed");
+          if (f) f.scrollTop = f.scrollHeight;
+          window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+        };
+        toBottom();
+        requestAnimationFrame(toBottom);
+      } else if (!game.deathPending) deathFeedShown = false;
       // 读屏播报：切视图时报视图名，有日志时优先播日志
       const phaseNames = {
         home: "首页：中国路人模拟器", "birth-map": "选择出生城市：在地图上抽取落点",
@@ -19490,7 +19506,11 @@ const mapRegions = [
       }
       if (target.closest("#life-quote")) {
         const quoteEl = document.getElementById("life-quote");
-        if (quoteEl) quoteEl.textContent = nextLifeQuote();
+        if (quoteEl) {
+          quoteEl.textContent = nextLifeQuote();
+          window.getSelection?.()?.removeAllRanges?.();
+          if (event.detail > 0) quoteEl.blur(); // 鼠标／触屏点击不留焦点块，键盘操作仍保留焦点
+        }
         return;
       }
       const control = target.closest("button[data-action]");
